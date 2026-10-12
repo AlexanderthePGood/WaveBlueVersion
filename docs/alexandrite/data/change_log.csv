@@ -1,0 +1,35 @@
+Date,Pokémon,Change,Reason
+2026-10-11,Swablu,Type: Flying/Flying -> Normal/Flying,Alexander
+2026-10-11,Nosepass,375 -> 60/55/145/55/105/40 = 460,"Agreed in chat, never applied"
+2026-10-11,Parasect,405 -> 75/110/90/45/95/40 = 455,"Agreed in chat, never applied"
+2026-10-11,Lombre,350 -> 65/55/60/75/75/50 = 380,Mid-stage buff
+2026-10-11,Nuzleaf,350 -> 65/85/50/70/50/60 = 380,Mid-stage buff
+2026-10-11,Kirlia,350 -> 55/45/45/85/75/75 = 380,Mid-stage buff
+2026-10-11,Skiploom,350 -> 60/45/55/60/70/90 = 380,Mid-stage buff
+2026-10-11,Persian,65/90/65/45/65/120 -> 65/95/55/45/70/120 (450),Redistribution
+2026-10-11,Venomoth,70/65/70/90/75/90 -> 70/45/65/105/75/100 (460),Redistribution
+2026-10-11,Sunflora,75/55/60/120/100/60 -> 90/45/70/120/100/45 (470),Redistribution
+2026-10-11,Pupitar,440 -> 80/95/90/50/80/55 = 450,Pseudo-mid target 445-450; split chosen by Claude
+2026-10-11,Qwilfish,450 -> 70/100/80/45/65/100 = 460,Target 460; split chosen by Claude
+2026-10-11,Dragonair,Evolves Lv. 45 -> Lv. 50,Pseudo evolution levels
+2026-10-11,Pupitar,Evolves Lv. 45 -> Lv. 50,Pseudo evolution levels
+2026-10-11,Seadra,Evolves Lv. 42 -> Lv. 48,Pseudo evolution levels
+2026-10-11,Vibrava,Evolves Lv. 42 -> Lv. 48,Pseudo evolution levels
+2026-10-12,Electabuzz,Type: Electric -> Electric/Fighting,Alexander
+2026-10-12,Blissey,Type: Normal -> Normal/Fairy,Alexander
+2026-10-12,Graveler,Type: Rock/Ground -> Rock,Alexander
+2026-10-12,Golem,Type: Rock/Ground -> Rock,Alexander
+2026-10-12,Snubbull,Type: Normal -> Normal/Fairy,Alexander
+2026-10-12,Granbull,Type: Normal -> Normal/Fairy,Alexander
+2026-10-12,Jynx,Type: Ice/Psychic -> Ice/Fairy,Alexander
+2026-10-12,Magmar,Type: Fire -> Fire/Psychic,Alexander
+2026-10-12,Volbeat,Type: Bug -> Bug/Electric,Alexander
+2026-10-12,Illumise,Type: Bug -> Bug/Electric,Alexander
+2026-10-12,Aerodactyl,Type: Rock/Flying -> Rock/Dragon,Alexander
+2026-10-12,Houndour,Type: Dark/Fire -> Fire/Dark,Alexander
+2026-10-12,Poochyena,Type: Dark/Normal -> Dark,Alexander
+2026-10-12,Lunatone,Type: Rock/Fairy -> Rock/Psychic,Alexander
+2026-10-12,Noctowl,Type: Flying/Ghost -> Flying/Psychic,Alexander
+2026-10-12,Masquerain,Type: Bug/Flying -> Bug/Fairy,Alexander
+2026-10-12,(type chart),Bug -> Fairy: 0.5x -> 2x,Alexander
+2026-10-12,(type chart),Bug -> Bug: 1x -> 0.5x,Alexander
