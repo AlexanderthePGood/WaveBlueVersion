@@ -4,9 +4,9 @@ Run on the VANILLA May palettes (restore them from upstream first).
 
   green (10, 11)     -> dark purple
   red   (12, 13)     -> lilac
-  brown (7, 8 hair; 4 darkest skin shade) -> indigo
-Everything else stays vanilla. May's front sprite has no free colour slot, so its
-Poke Ball follows the red -> lilac swap.
+Everything else stays vanilla (hair stays brown). The front battle sprite gets its own
+palette: pure white (14, 20 px) merges into the near-white (9) and slot 14 becomes a
+red used only by the Poke Ball and her mouth.
 """
 import sys
 sys.path.insert(0, 'tools/alexandrite')
@@ -15,7 +15,6 @@ from dark_player_palettes import rd, wr, gba, mix
 SWAPS = {
     10: (96, 52, 144), 11: (64, 30, 104),       # green -> dark purple
     12: (206, 170, 240), 13: (164, 124, 210),    # red -> lilac
-    7: (96, 78, 176), 8: (48, 32, 100), 4: (62, 42, 122),   # brown -> indigo
 }
 
 def recolour(path, reflection=False):
@@ -29,4 +28,19 @@ def recolour(path, reflection=False):
 recolour('graphics/object_events/palettes/may.pal')
 recolour('graphics/object_events/palettes/may_reflection.pal', reflection=True)
 recolour('graphics/trainers/palettes/may.pal')
+
+from PIL import Image
+cols = rd('graphics/trainers/palettes/may.pal')
+cols[14] = gba((232, 80, 72))
+wr('graphics/trainers/palettes/may_front.pal', cols)
+FRONT = 'graphics/trainers/front_pics/may.png'
+im = Image.open(FRONT); px = im.load()
+for y in range(64):
+    for x in range(64):
+        v = px[x, y]
+        if v == 14:
+            px[x, y] = 9                                    # white -> near-white
+        elif v in (12, 13) and (x <= 16 and 26 <= y <= 31 or 26 <= x <= 29 and 21 <= y <= 22):
+            px[x, y] = 14                                   # Poke Ball and mouth stay red
+im.save(FRONT)
 print('done')
