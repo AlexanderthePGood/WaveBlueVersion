@@ -12,7 +12,8 @@ from dark_player_palettes import rd, wr, gba
 GEN, SEC = 'data/tilesets/primary/general/', 'data/tilesets/secondary/petalburg/'
 NEW_PAL = 11
 pal = rd(GEN + 'palettes/02.pal')
-for s, c in {9: (124, 82, 176), 10: (96, 52, 144), 11: (64, 30, 104)}.items():
+# 9 = petal outside (dark), 10 = mid, 11 = inside (light)
+for s, c in {9: (64, 30, 104), 10: (96, 52, 144), 11: (124, 82, 176)}.items():
     pal[s] = gba(c)
 wr(SEC + 'palettes/%02d.pal' % NEW_PAL, pal)
 
