@@ -612,6 +612,7 @@ enum
 #endif //OW_FOLLOWERS_POKEBALLS
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_ZINNIA                  0x11A0
+#define OBJ_EVENT_PAL_TAG_PROF_BIRCH              0x11A1 // Alexandrite: own palette
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611
 #define OBJ_EVENT_PAL_TAG_LIGHT                   0x8001
 #define OBJ_EVENT_PAL_TAG_LIGHT_2                 0x8002
