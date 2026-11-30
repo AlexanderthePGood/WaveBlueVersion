@@ -10,7 +10,7 @@ sys.path.insert(0, 'tools/alexandrite')
 from PIL import Image
 from dark_player_palettes import rd, wr, gba
 
-PURPLE_LIGHT, PURPLE = (150, 104, 206), (110, 70, 165)
+PURPLE_LIGHT, PURPLE = (96, 52, 144), (64, 30, 104)   # same dark purple as Brendan and May
 
 # --- intro picture (own palette inside the png)
 INTRO = 'graphics/birch_speech/birch.png'
