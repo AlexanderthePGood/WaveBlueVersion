@@ -2,8 +2,8 @@
 """May's Alexandrite colours, one vanilla colour at a time (Alexander, 2026-11-30).
 Run on the VANILLA May palettes (restore them from upstream first).
 
-  green (10, 11)     -> dark purple
-  red   (12, 13)     -> lilac
+  green (10, 11)     -> lilac
+  red   (12, 13)     -> dark purple (torso)
 Everything else stays vanilla (hair stays brown). The front battle sprite gets its own
 palette: pure white (14, 20 px) merges into the near-white (9) and slot 14 becomes a
 red used only by the Poke Ball and her mouth.
@@ -13,8 +13,8 @@ sys.path.insert(0, 'tools/alexandrite')
 from dark_player_palettes import rd, wr, gba, mix
 
 SWAPS = {
-    10: (96, 52, 144), 11: (64, 30, 104),       # green -> dark purple
-    12: (206, 170, 240), 13: (164, 124, 210),    # red -> lilac
+    10: (206, 170, 240), 11: (164, 124, 210),    # green -> lilac
+    12: (96, 52, 144), 13: (64, 30, 104),        # red (torso) -> dark purple
 }
 
 def recolour(path, reflection=False):
