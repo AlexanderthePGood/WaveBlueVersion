@@ -1,61 +1,52 @@
 #!/usr/bin/env python3
-"""Brendan outfit (Alexander, 2026-11-30): hat and torso dark purple, trousers purple,
-shoes brown. Overworld/back sprites share slots, so they are recoloured by palette; the
-front battle sprite has its own palette and is re-indexed by body region.
-Run from the repo root after the earlier palette scripts: python3 tools/alexandrite/brendan_outfit.py
+"""Brendan's Alexandrite outfit, applied to the VANILLA sprite and palettes
+(restore them from upstream first; the script refuses to run twice).
+
+Palette-only, keeping vanilla shading:
+  white hat (9, 14)        -> dark purple (a step lighter than the shirt)
+  navy shirt/trousers (5-8) -> dark purple
+  green band/bag (10, 11)  -> purple
+  red accents (12, 13)     -> brown (shoes, gloves, shirt panel)
+Front battle sprite (own palette): trousers re-indexed onto the purple slots,
+eye whites onto the lightest skin colour, and a red Poke Ball in free slot 7.
 """
 import sys
 sys.path.insert(0, 'tools/alexandrite')
 from PIL import Image
 from dark_player_palettes import rd, wr, gba, mix
 
-DP = [(124, 82, 176), (100, 60, 150), (78, 42, 124), (56, 26, 96), (40, 16, 72)]   # dark purple, light->dark
-P = [(150, 104, 206), (122, 78, 180), (96, 56, 150)]                               # purple (trousers)
-BR = [(150, 98, 56), (104, 64, 36)]                                                # brown (shoes)
-LILAC = (205, 172, 238)
+HAT = {14: (104, 70, 150), 9: (84, 52, 128)}
+SHIRT = {5: (88, 54, 130), 6: (68, 38, 108), 7: (52, 26, 88), 8: (38, 16, 68)}
+PURPLE = {10: (150, 104, 206), 11: (112, 70, 168)}
+BROWN = {12: (156, 102, 60), 13: (108, 66, 38)}
+OUTFIT = {**HAT, **SHIRT, **PURPLE, **BROWN}
+RED = (255, 98, 90)
 
-# overworld: hat 9/14 (+5 outline, 10/11 band), torso 8 (+13), legs 13/10/4, wristband 12
-OW = {14: DP[0], 9: DP[1], 5: DP[3], 8: DP[2], 11: DP[4], 6: DP[2], 7: DP[3],
-      13: P[1], 10: P[2], 12: BR[0], 4: BR[1]}
-# back sprite (hat and torso only)
-BACK = {14: DP[0], 9: DP[1], 5: DP[2], 6: DP[3], 7: DP[4], 8: DP[4],
-        10: DP[1], 11: DP[2], 12: DP[1], 13: DP[3]}
-
-def recolour(path, slots, reflection=False):
+def recolour(path, reflection=False):
     cols = rd(path)
-    for s, c in slots.items():
+    if cols[9] != (222, 230, 238) and cols[9] != (238, 238, 255):
+        sys.exit('%s is not the vanilla palette; restore it first' % path)
+    for s, c in OUTFIT.items():
         cols[s] = gba(mix(c, 0.3) if reflection else c)
     wr(path, cols)
+    return cols
 
-recolour('graphics/object_events/palettes/brendan.pal', OW)
-recolour('graphics/object_events/palettes/brendan_reflection.pal', OW, reflection=True)
-recolour('graphics/trainers/palettes/brendan.pal', BACK)
+recolour('graphics/object_events/palettes/brendan.pal')
+recolour('graphics/object_events/palettes/brendan_reflection.pal', reflection=True)
+cols = recolour('graphics/trainers/palettes/brendan.pal')
+cols[7] = gba(RED)
+wr('graphics/trainers/palettes/brendan_front.pal', cols)
 
-# front sprite: own palette, pixels re-indexed by region
 FRONT = 'graphics/trainers/front_pics/brendan.png'
-PAL = 'graphics/trainers/palettes/brendan_front.pal'
-cols = rd(PAL)
-for s, c in {5: DP[1], 6: DP[2], 8: DP[3], 9: P[0], 10: P[1], 11: P[2], 12: BR[0], 13: BR[1], 14: LILAC}.items():
-    cols[s] = gba(c)
-wr(PAL, cols)
-# vanilla meaning of the old slots: 9/14 white, 5>6>7>8 navy, 10>11 green, 12>13 red
-LIGHT, MID, DARK = {9, 14}, {5, 10, 12}, {6, 7, 8, 11, 13}
 im = Image.open(FRONT); px = im.load()
-if any(px[x, y] == 12 for x in range(64) for y in range(51, 64)):
-    sys.exit('front sprite already re-indexed (run once only)')
 for y in range(64):
     for x in range(64):
         v = px[x, y]
-        if v in (0, 1, 2, 3, 4, 7, 15):   # transparent, skin, red Poke Ball, outline
-            continue
-        band = 0 if v in LIGHT else 1 if v in MID else 2
-        if 18 <= y <= 19 and v in LIGHT:
-            px[x, y] = 14                      # eye whites
-        elif y >= 51:
-            px[x, y] = (12, 12, 13)[band]      # shoes
-        elif y >= 38:
-            px[x, y] = (9, 10, 11)[band]       # trousers
-        else:
-            px[x, y] = (5, 6, 8)[band]         # hat, torso, arms
+        if 38 <= y <= 50 and v in (5, 6, 7, 8):
+            px[x, y] = 10 if v == 5 else 11            # trousers -> purple
+        elif 18 <= y <= 19 and v in (9, 14):
+            px[x, y] = 1                               # eye whites stay light
+for x, y in [(45, 29), (46, 29), (45, 30), (46, 30), (47, 30)]:
+    px[x, y] = 7                                       # red Poke Ball
 im.save(FRONT)
 print('done')
