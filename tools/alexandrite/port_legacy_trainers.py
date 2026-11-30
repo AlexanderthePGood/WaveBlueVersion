@@ -17,6 +17,7 @@ AI = {'AI_SCRIPT_CHECK_BAD_MOVE': 'Check Bad Move', 'AI_SCRIPT_TRY_TO_FAINT': 'T
       'AI_SCRIPT_HP_AWARE': 'HP Aware', 'AI_SCRIPT_PREFER_POWER_EXTREMES': 'Try To 2HKO'}
 # Legacy-only trainer classes; mapped to the closest existing class until new classes are added.
 CLASS_FALLBACK = {'TRAINER_CLASS_WALLY': 'TRAINER_CLASS_RIVAL', 'TRAINER_CLASS_CHAMPION_STEVEN': 'TRAINER_CLASS_CHAMPION'}  # LOREKEEPER is added to trainers.h
+FEMALE = {'TRAINER_ZINNIA', 'TRAINER_COURTNEY_1', 'TRAINER_COURTNEY_2'}  # Legacy leaves these unflagged
 STATS = ['HP', 'Atk', 'Def', 'Spe', 'SpA', 'SpD']  # pret order
 
 
@@ -91,12 +92,15 @@ def main():
         if eid not in idx:  # Legacy-only trainer: its id is added to opponents.h, append a new block
             missing.append(tid); blocks.append(''); idx[eid] = len(blocks) - 1
         old = blocks[idx[eid]]
+        if not old:  # new Elite Four / Wallace rematch ids reuse the original's mugshot
+            base = re.sub(r'_2(_SINGLE)?$', '', eid)
+            if base in idx: old = ''.join(l + '\n' for l in blocks[idx[base]].split('\n') if l.startswith('Mugshot:'))
         keep = dict(re.findall(r'(?m)^(Gender|Music|Mugshot|Starting Status|Battle Type): (.*)$', old))
         party = P.get(re.search(r'TRAINER_MON\((\w+)\)', t.get('party', '')).group(1), []) if 'TRAINER_MON' in t.get('party', '') else []
         name = re.search(r'_\("(.*)"\)', t.get('trainerName', '_("")')).group(1)
         lines = ['=== %s ===' % eid, 'Name: %s' % name, 'Class: %s' % title(CLASS_FALLBACK.get(t['trainerClass'], t['trainerClass']), 'TRAINER_CLASS_'), 'Pic: %s' % title(t['trainerPic'], 'TRAINER_PIC_')]
         mus = t.get('encounterMusic_gender', '')
-        lines.append('Gender: %s' % ('Female' if 'F_TRAINER_FEMALE' in mus else keep.get('Gender', 'Male')))
+        lines.append('Gender: %s' % ('Female' if 'F_TRAINER_FEMALE' in mus or eid in FEMALE else keep.get('Gender', 'Male')))
         mm = re.search(r'TRAINER_ENCOUNTER_MUSIC_\w+', mus)
         lines.append('Music: %s' % (title(mm.group(0), 'TRAINER_ENCOUNTER_MUSIC_') if mm else keep.get('Music', 'Male')))
         items = [x.strip() for x in t.get('items', '{}').strip('{}').split(',') if x.strip() and x.strip() != 'ITEM_NONE']

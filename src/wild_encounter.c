@@ -418,6 +418,54 @@ u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, en
     }
 }
 
+// Emerald Legacy: maps whose encounter table switches with a VAR_*_WILD_SET var.
+// The alternate tables follow the base table in wild_encounters.json.
+static const struct { u16 map; u16 var; } sWildSetVars[] =
+{
+    {MAP_ROUTE101, VAR_ROUTE101_WILD_SET},
+    {MAP_ROUTE102, VAR_ROUTE102_WILD_SET},
+    {MAP_ROUTE103, VAR_ROUTE103_WILD_SET},
+    {MAP_ROUTE104, VAR_ROUTE104_WILD_SET},
+    {MAP_ROUTE110, VAR_ROUTE110_WILD_SET},
+    {MAP_ROUTE111, VAR_ROUTE111_WILD_SET},
+    {MAP_ROUTE112, VAR_ROUTE112_WILD_SET},
+    {MAP_ROUTE114, VAR_ROUTE114_WILD_SET},
+    {MAP_ROUTE116, VAR_ROUTE116_WILD_SET},
+    {MAP_ROUTE117, VAR_ROUTE117_WILD_SET},
+    {MAP_PETALBURG_WOODS, VAR_PETALBURG_WOODS_WILD_SET},
+    {MAP_RUSTURF_TUNNEL, VAR_RUSTURF_TUNNEL_WILD_SET},
+    {MAP_GRANITE_CAVE_1F, VAR_GRANITE_CAVE_1F_WILD_SET},
+    {MAP_GRANITE_CAVE_B1F, VAR_GRANITE_CAVE_B1F_WILD_SET},
+    {MAP_VICTORY_ROAD_1F, VAR_VICTORY_ROAD_1F_WILD_SET},
+    {MAP_FIERY_PATH, VAR_FIERY_PATH_WILD_SET},
+    {MAP_JAGGED_PASS, VAR_JAGGED_PASS_WILD_SET},
+    {MAP_ROUTE107, VAR_ROUTE107_WILD_SET},
+    {MAP_ROUTE115, VAR_ROUTE115_WILD_SET},
+    {MAP_NEW_MAUVILLE_INSIDE, VAR_NEW_MAUVILLE_INSIDE_WILD_SET},
+    {MAP_ROUTE119, VAR_ROUTE119_WILD_SET},
+    {MAP_ROUTE120, VAR_ROUTE120_WILD_SET},
+    {MAP_ROUTE121, VAR_ROUTE121_WILD_SET},
+    {MAP_ROUTE122, VAR_ROUTE122_WILD_SET},
+    {MAP_ROUTE123, VAR_ROUTE123_WILD_SET},
+    {MAP_MT_PYRE_2F, VAR_MT_PYRE_2F_WILD_SET},
+    {MAP_MT_PYRE_3F, VAR_MT_PYRE_3F_WILD_SET},
+    {MAP_MT_PYRE_4F, VAR_MT_PYRE_4F_WILD_SET},
+    {MAP_MT_PYRE_5F, VAR_MT_PYRE_5F_WILD_SET},
+    {MAP_MT_PYRE_EXTERIOR, VAR_MT_PYRE_EXTERIOR_WILD_SET},
+    {MAP_ROUTE131, VAR_ROUTE131_WILD_SET},
+    {MAP_ROUTE133, VAR_ROUTE133_WILD_SET},
+    {MAP_VICTORY_ROAD_B1F, VAR_VICTORY_ROAD_B1F_WILD_SET},
+    {MAP_VICTORY_ROAD_B2F, VAR_VICTORY_ROAD_B2F_WILD_SET},
+    {MAP_METEOR_FALLS_1F_1R, VAR_METEOR_FALLS_1F_1R_WILD_SET},
+    {MAP_SLATEPORT_CITY, VAR_SLATEPORT_CITY_WILD_SET},
+    {MAP_MOSSDEEP_CITY, VAR_MOSSDEEP_CITY_WILD_SET},
+    {MAP_PETALBURG_CITY, VAR_PETALBURG_CITY_WILD_SET},
+    {MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM, VAR_SHOAL_CAVE_LOW_TIDE_ICE_ROOM_WILD_SET},
+    {MAP_SOOTOPOLIS_CITY, VAR_SOOTOPOLIS_CITY_WILD_SET},
+    {MAP_ARTISAN_CAVE_B1F, VAR_ARTISAN_CAVE_B1F_WILD_SET},
+    {MAP_SHOAL_CAVE_LOW_TIDE_INNER_ROOM, VAR_SHOAL_CAVE_LOW_TIDE_INNER_ROOM_WILD_SET},
+};
+
 u16 GetCurrentMapWildMonHeaderId(void)
 {
     u16 i;
@@ -439,6 +487,24 @@ u16 GetCurrentMapWildMonHeaderId(void)
                     alteringCaveId = 0;
 
                 i += alteringCaveId;
+            }
+            else
+            {
+                u32 j;
+                u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+                for (j = 0; j < ARRAY_COUNT(sWildSetVars); j++)
+                {
+                    if (sWildSetVars[j].map == map)
+                    {
+                        u16 set = VarGet(sWildSetVars[j].var);
+                        // only switch when that alternate table exists for this map
+                        if (set != 0
+                         && gWildMonHeaders[i + set].mapGroup == gSaveBlock1Ptr->location.mapGroup
+                         && gWildMonHeaders[i + set].mapNum == gSaveBlock1Ptr->location.mapNum)
+                            i += set;
+                        break;
+                    }
+                }
             }
 
             return i;

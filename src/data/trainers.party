@@ -19151,6 +19151,7 @@ Gender: Male
 Music: Male
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
+Mugshot: Yellow
 
 SPECIES_WAILORD @ ITEM_QUICK_CLAW
 Level: 77
@@ -19533,6 +19534,7 @@ Gender: Male
 Music: Elite Four
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability / Force Setup First Turn / Prefer Baton Pass / HP Aware
+Mugshot: Purple
 
 SPECIES_NINJASK @ ITEM_PETAYA_BERRY
 Level: 67
@@ -19596,6 +19598,7 @@ Gender: Female
 Music: Elite Four
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability / HP Aware
+Mugshot: Green
 
 SPECIES_MISDREAVUS @ ITEM_QUICK_CLAW
 Level: 68
@@ -19659,6 +19662,7 @@ Gender: Female
 Music: Elite Four
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability / HP Aware
+Mugshot: Pink
 
 SPECIES_LAPRAS @ ITEM_LEFTOVERS
 Level: 72
@@ -19722,6 +19726,7 @@ Gender: Male
 Music: Elite Four
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability / HP Aware
+Mugshot: Blue
 
 SPECIES_FERALIGATR @ ITEM_QUICK_CLAW
 Level: 72
@@ -20190,6 +20195,7 @@ Gender: Male
 Music: Elite Four
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability / Force Setup First Turn / Prefer Baton Pass / HP Aware
+Mugshot: Purple
 
 SPECIES_NINJASK @ ITEM_PETAYA_BERRY
 Level: 67
@@ -20253,6 +20259,7 @@ Gender: Female
 Music: Elite Four
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability / HP Aware
+Mugshot: Green
 
 SPECIES_MISDREAVUS @ ITEM_QUICK_CLAW
 Level: 68

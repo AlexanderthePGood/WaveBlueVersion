@@ -1,4 +1,5 @@
 #include "global.h"
+#include "gym_leader_rematch.h"
 #include "battle_setup.h"
 #include "bike.h"
 #include "coord_event_weather.h"
@@ -239,6 +240,25 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
 
     if (input->pressedRButton && TryStartDexNavSearch())
         return TRUE;
+
+    // Emerald Legacy: R switches between Mach and Acro Bike once unlocked
+    if (input->pressedRButton && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE) && FlagGet(FLAG_UNLOCKED_BIKE_SWITCHING))
+    {
+        if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_MACH_BIKE)
+        {
+            gPlayerAvatar.flags -= PLAYER_AVATAR_FLAG_MACH_BIKE;
+            gPlayerAvatar.flags += PLAYER_AVATAR_FLAG_ACRO_BIKE;
+            SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_ACRO_BIKE);
+            PlaySE(SE_BIKE_HOP);
+        }
+        else
+        {
+            gPlayerAvatar.flags -= PLAYER_AVATAR_FLAG_ACRO_BIKE;
+            gPlayerAvatar.flags += PLAYER_AVATAR_FLAG_MACH_BIKE;
+            SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_MACH_BIKE);
+            PlaySE(SE_BIKE_BELL);
+        }
+    }
 
     if (input->input_field_1_2 && DEBUG_OVERWORLD_MENU && !DEBUG_OVERWORLD_IN_MENU)
     {
@@ -800,6 +820,14 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
         if (ShouldDoRoxanneCall() == TRUE)
         {
             ScriptContext_SetupScript(RustboroCity_Gym_EventScript_RegisterRoxanne);
+            return TRUE;
+        }
+        if (ShouldUpdateGymLeaderRematches() == TRUE)
+            UpdateGymLeaderRematch();
+        if (ShouldDoNormanRematchCall() == TRUE)
+        {
+            UpdateGymLeaderRematch();
+            ScriptContext_SetupScript(PetalburgCity_Gym_EventScript_NormanRematchCall);
             return TRUE;
         }
         if (ShouldDoRivalRayquazaCall() == TRUE)

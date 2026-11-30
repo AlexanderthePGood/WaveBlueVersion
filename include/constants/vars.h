@@ -278,7 +278,7 @@
 #define VAR_NORMAN_REMATCH_CALL_STEP_COUNTER             0x4100
 #define VAR_SHOW_ZINNIA                                  0x4101
 
-#define VARS_END                                         0x4100
+#define VARS_END                                         0x4101 // covers Legacy VAR_SHOW_ZINNIA
 #define VARS_COUNT                                       (VARS_END - VARS_START + 1)
 
 #define SPECIAL_VARS_START            0x8000
