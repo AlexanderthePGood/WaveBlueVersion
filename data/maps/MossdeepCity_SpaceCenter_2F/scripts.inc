@@ -1,3 +1,15 @@
+.set LOCALID_RICH_BOY, 1
+.set LOCALID_GENTLEMAN, 2
+.set LOCALID_SCIENTIST, 3
+.set LOCALID_STEVEN, 4
+@ Grunt names numbered like their Trainer values (which are for the full Space Center)
+.set LOCALID_GRUNT_6, 5
+.set LOCALID_GRUNT_5, 6
+.set LOCALID_GRUNT_7, 7
+.set LOCALID_TABITHA, 8
+.set LOCALID_MAXIE, 9
+.set LOCALID_COURTNEY, 10
+
 MossdeepCity_SpaceCenter_2F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, MossdeepCity_SpaceCenter_2F_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, MossdeepCity_SpaceCenter_2F_OnFrame
@@ -43,6 +55,11 @@ MossdeepCity_SpaceCenter_2F_EventScript_ThreeMagmaGrunts::
 	warp MAP_MOSSDEEP_CITY_SPACE_CENTER_1F, 13, 1
 	waitstate
 	releaseall
+	end
+
+MossdeepCity_SpaceCenter_2F_EventScript_Courtney::
+	trainerbattle_single TRAINER_COURTNEY_2, MossdeepCity_SpaceCenter_2F_Text_CourtneyIntro, MossdeepCity_SpaceCenter_2F_Text_CourtneyDefeated
+	msgbox MossdeepCity_SpaceCenter_2F_Text_CourtneyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 MossdeepCity_SpaceCenter_2F_Movement_PlayerExit:
@@ -113,7 +130,7 @@ MossdeepCity_SpaceCenter_2F_EventScript_ScientistMagma::
 MossdeepCity_SpaceCenter_2F_EventScript_Gentleman::
 	lock
 	faceplayer
-	goto_if_set FLAG_SYS_GAME_CLEAR, MossdeepCity_SpaceCenter_2F_EventScript_GentlemanNormal
+	goto_if_set FLAG_SYS_GAME_CLEAR, MossdeepCity_SpaceCenter_2F_EventScript_GentlemanMart
 	goto_if_eq VAR_MOSSDEEP_CITY_STATE, 2, MossdeepCity_SpaceCenter_2F_EventScript_GentlemanMagma
 	goto_if_lt VAR_MOSSDEEP_CITY_STATE, 2, MossdeepCity_SpaceCenter_2F_EventScript_GentlemanNormal
 	goto MossdeepCity_SpaceCenter_2F_EventScript_GentlemanMagma
@@ -126,6 +143,22 @@ MossdeepCity_SpaceCenter_2F_EventScript_GentlemanNormal::
 
 MossdeepCity_SpaceCenter_2F_EventScript_GentlemanMagma::
 	msgbox MossdeepCity_SpaceCenter_2F_Text_MagmaCantGetAwayWithThis, MSGBOX_DEFAULT
+	release
+	end
+
+MossdeepCity_SpaceCenter_2F_EventScript_GentlemanMart::
+	message MossdeepCity_SpaceCenter_2F_EventScript_GentlemanMartText
+	waitmessage
+	pokemart MossdeepCity_SpaceCenter_2F_Pokemart_EvoStoneMart
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+MossdeepCity_SpaceCenter_2F_Pokemart_EvoStoneMart:
+	.2byte ITEM_MOON_STONE
+	.2byte ITEM_SUN_STONE
+	.2byte ITEM_NONE
 	release
 	end
 
@@ -272,17 +305,18 @@ MossdeepCity_SpaceCenter_2F_EventScript_DefeatedMaxieTabitha::
 	setflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_TEAM_MAGMA
 	setflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_2F_TEAM_MAGMA
 	setflag FLAG_HIDE_MOSSDEEP_CITY_TEAM_MAGMA
-	removeobject LOCALID_SPACE_CENTER_GRUNT_6
-	removeobject LOCALID_SPACE_CENTER_GRUNT_7
-	removeobject LOCALID_SPACE_CENTER_GRUNT_5
-	removeobject LOCALID_SPACE_CENTER_TABITHA
-	removeobject LOCALID_SPACE_CENTER_MAXIE
-	setobjectxy LOCALID_SPACE_CENTER_2F_SCIENTIST, 5, 6
-	turnobject LOCALID_SPACE_CENTER_2F_SCIENTIST, DIR_SOUTH
-	setobjectxy LOCALID_SPACE_CENTER_2F_GENTLEMAN, 11, 8
-	turnobject LOCALID_SPACE_CENTER_2F_GENTLEMAN, DIR_NORTH
-	setobjectxy LOCALID_SPACE_CENTER_2F_RICH_BOY, 6, 2
-	turnobject LOCALID_SPACE_CENTER_2F_RICH_BOY, DIR_NORTH
+	removeobject LOCALID_GRUNT_6
+	removeobject LOCALID_GRUNT_7
+	removeobject LOCALID_GRUNT_5
+	removeobject LOCALID_TABITHA
+	removeobject LOCALID_MAXIE
+	removeobject LOCALID_COURTNEY
+	setobjectxy LOCALID_SCIENTIST, 5, 6
+	turnobject LOCALID_SCIENTIST, DIR_SOUTH
+	setobjectxy LOCALID_GENTLEMAN, 11, 8
+	turnobject LOCALID_GENTLEMAN, DIR_NORTH
+	setobjectxy LOCALID_RICH_BOY, 6, 2
+	turnobject LOCALID_RICH_BOY, DIR_NORTH
 	call MossdeepCity_SpaceCenter_2F_EventScript_StevenFacePlayer
 	fadescreen FADE_FROM_BLACK
 	msgbox MossdeepCity_SpaceCenter_2F_Text_StevenThankYouComeSeeMeAtHome, MSGBOX_DEFAULT
@@ -346,8 +380,8 @@ MossdeepCity_SpaceCenter_2F_Text_MossdeepIdealForRockets:
 	.string "rockets.$"
 
 MossdeepCity_SpaceCenter_2F_Text_WhyWouldMagmaStealRocketFuel:
-	.string "Why would TEAM MAGMA want to steal\n"
-	.string "our rocket fuel in the first place?$"
+	.string "Why would TEAM MAGMA be here\n"
+	.string "at our SPACE CENTER in the first place?$"
 
 MossdeepCity_SpaceCenter_2F_Text_WouldveLikedToBeAstronaut:
 	.string "If only I was a little younger, I would\n"
@@ -356,10 +390,11 @@ MossdeepCity_SpaceCenter_2F_Text_WouldveLikedToBeAstronaut:
 	.string "I can and will try!$"
 
 MossdeepCity_SpaceCenter_2F_Text_MagmaCantGetAwayWithThis:
-	.string "If TEAM MAGMA takes the rocket fuel,\n"
-	.string "I won't be able to go to space!\p"
-	.string "They can't be allowed to get away\n"
-	.string "with such an outrage!$"
+	.string "If TEAM MAGMA takes over our satellite\n"
+	.string "systems, we won't be able to continue\l"
+	.string "our research!\p"
+	.string "They can't be allowed to get away with\n"
+	.string "such a violation!$"
 
 MossdeepCity_SpaceCenter_2F_Text_WishOrdinaryPeopleCouldGoIntoSpace:
 	.string "I wish ordinary people could go into\n"
@@ -416,30 +451,29 @@ MossdeepCity_SpaceCenter_2F_Text_Grunt5PostBattle:
 
 MossdeepCity_SpaceCenter_2F_Text_WellTakeCareOfYou:
 	.string "Hehehe!\p"
-	.string "We come all the way here to get some\n"
-	.string "fuel, and we're interfered with again!\p"
+	.string "We come all the way here for our mission,\n"
+	.string "and we're interfered with again!\p"
 	.string "If you're going to mess with us too,\n"
 	.string "we'll take care of you at the same time!$"
 
 MossdeepCity_SpaceCenter_2F_Text_MaxieDontInterfere:
-	.string "MAXIE: Clear out of the way!\n"
-	.string "Don't you dare interfere!$"
+	.string "MAXIE: Out of my way!\n"
+	.string "I don't have time for this!$"
 
 MossdeepCity_SpaceCenter_2F_Text_StevenWhyStealRocketFuel:
 	.string "STEVEN: TEAM MAGMA…\p"
-	.string "What's the point of stealing rocket\n"
-	.string "fuel?$"
+	.string "What are you doing here?$"
 
 MossdeepCity_SpaceCenter_2F_Text_MaxieUseFuelToEruptVolcano:
-	.string "MAXIE: Fufufu… Since you're so\n"
-	.string "curious, you deserve an explanation.\p"
-	.string "We're going to jettison the entire\n"
-	.string "load into MT. CHIMNEY!\p"
-	.string "With GROUDON gone, we have no need\n"
-	.string "for that slag heap of a mountain!\p"
-	.string "So we'll use the fuel's power to make\n"
-	.string "the volcano erupt!\p"
-	.string "It will be savage!$"
+	.string "MAXIE: Hmph… You're persistent, but\n"
+	.string "you cannot comprehend the scale of our\l"
+	.string "mission.\p"
+	.string "I don't have time to explain myself to\n"
+	.string "you. You're meddling in something far\l"
+	.string "beyond your understanding.\p"
+	.string "We are on the verge of something\n"
+	.string "critical…\p"
+	.string "and you won't stand in our way.$"
 
 MossdeepCity_SpaceCenter_2F_Text_StevenAreYouReadyToBattle:
 	.string "STEVEN: {PLAYER}{KUN}!\n"
@@ -453,38 +487,41 @@ MossdeepCity_SpaceCenter_2F_Text_StevenHurryGetReadyQuickly:
 
 MossdeepCity_SpaceCenter_2F_Text_JustWantToExpandLand:
 	.string "All I want…\n"
-	.string "I just want to expand the land mass…$"
+	.string "I just want to prevent disaster…$"
 
 MossdeepCity_SpaceCenter_Text_TabithaDefeat:
 	.string "I'm with our leader…$"
 
 MossdeepCity_SpaceCenter_2F_Text_MaxieWeFailedIsAquaAlsoMisguided:
-	.string "MAXIE: We failed to make the volcano\n"
-	.string "erupt…\p"
-	.string "We failed to control GROUDON after\n"
-	.string "we had awoken it…\p"
-	.string "Is our goal to expand the land\n"
-	.string "misguided?\p"
-	.string "… … … … … …\n"
-	.string "… … … … … …\p"
-	.string "If…\n"
-	.string "If we, TEAM MAGMA, are wrong…\l"
-	.string "… … … … … …\p"
-	.string "Then might TEAM AQUA's goal to expand\n"
-	.string "the sea also be equally misguided?$"
+	.string "MAXIE: You fools!\n"
+	.string "Precious time… wasted!\p"
+	.string "We were going to use this facility to\n"
+	.string "track down ARCHIE.\p"
+	.string "He is on the verge of awakening\n"
+	.string "KYOGRE…  If it clashes with GROUDON…\p"
+	.string "The world will be torn apart by\n"
+	.string "unrelenting chaos!\p"
+	.string "I sought to stop him… but now…\n"
+	.string "It may already be too late!$"
 
 MossdeepCity_SpaceCenter_2F_Text_MaxieWeWillGiveUp:
-	.string "MAXIE: All right…\n"
-	.string "We will give up on the fuel…\p"
-	.string "There appear to be more important\n"
-	.string "matters that I must examine…$"
+	.string "MAXIE: Hmph…\n"
+	.string "There's no time left. I must act now.\p"
+	.string "Perhaps there is still a chance to stop\n"
+	.string "the impending disaster…\p"
+	.string "I suggest you stay out of this!$"
 
 MossdeepCity_SpaceCenter_2F_Text_StevenThankYouComeSeeMeAtHome:
 	.string "STEVEN: Whew, that was too tense.\n"
 	.string "{PLAYER}{KUN}, thank you.\p"
-	.string "I have something to give you as\n"
-	.string "thanks for your support.\p"
+	.string "But what did MAXIE mean?\n"
+	.string "We need to investigate.\p"
 	.string "Please come see me at home\n"
 	.string "after this.\p"
 	.string "Oh, yes, I don't live in RUSTBORO CITY.\n"
 	.string "I live right here on this island.$"
+
+MossdeepCity_SpaceCenter_2F_EventScript_GentlemanMartText::
+	.string "Harness the power of the stars and\n"
+	.string "watch your POKéMON evolve in ways\l"
+	.string "you've never imagined!$"

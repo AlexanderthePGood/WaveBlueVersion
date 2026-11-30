@@ -41,8 +41,15 @@ Route106_EventScript_Ned::
 	msgbox Route106_Text_NedPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+Route106_EventScript_Tully::
+	trainerbattle_single TRAINER_TULLY, Route106_Text_TullyIntro, Route106_Text_TullyDefeated
+	msgbox Route106_Text_TullyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 Route106_Text_TrainerTips:
 	.string "TRAINER TIPS\p"
 	.string "Advice on catching POKéMON with a ROD:\n"
-	.string "Press the A Button if you get a bite.$"
-
+	.string "Slow down, and press the A Button if\l"
+	.string "you get a bite!\p"
+	.string "You'll only need to press it once to\n"
+	.string "know if it got away.$"

@@ -1185,6 +1185,7 @@ Common_ShowEasyChatScreen::
 Common_EventScript_ReadyPetalburgGymForBattle::
 	clearflag FLAG_HIDE_PETALBURG_GYM_GREETER
 	setflag FLAG_PETALBURG_MART_EXPANDED_ITEMS
+	setvar VAR_PETALBURG_CITY_STATE, 8
 	return
 
 Common_EventScript_BufferTrendyPhrase::
@@ -1524,6 +1525,8 @@ gText_LegendaryFlewAway::
 
 gText_WantWhichFloor::
 	.string "Which floor do you want?$"
+gText_LegendaryRanAway::
+	.string "The {STR_VAR_1} ran away!$"
 
 	.include "data/text/pc_transfer.inc"
 	.include "data/text/questionnaire.inc"
@@ -1682,6 +1685,15 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	releaseall
 	end
 
+
+Common_EventScript_LegendaryRanAway::
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreenswapbuffers FADE_FROM_BLACK
+	bufferspeciesname STR_VAR_1, VAR_0x8004
+	msgbox gText_LegendaryRanAway, MSGBOX_DEFAULT
+	release
+	end
 
 	.include "data/scripts/pc_transfer.inc"
 	.include "data/scripts/questionnaire.inc"

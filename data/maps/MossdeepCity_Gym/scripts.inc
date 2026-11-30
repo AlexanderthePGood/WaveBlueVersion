@@ -1,7 +1,23 @@
 MossdeepCity_Gym_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, MossdeepCity_Gym_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, MossdeepCity_Gym_OnLoad
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, MossdeepCity_Gym_OnFrame
 	.byte 0
+
+MossdeepCity_Gym_OnFrame:
+	map_script_2 VAR_TEMP_1, 1, MossdeepCity_Gym_EventScript_TryRematchReward
+	.2byte 0
+
+MossdeepCity_Gym_EventScript_TryRematchReward::
+	setvar VAR_TEMP_1, 0
+	goto_if_set FLAG_GOT_TATEANDLIZA_REMATCH_REWARD, MossdeepCity_Gym_EventScript_TryRematchRewardEnd
+	setvar 0x8005, TRAINER_TATE_AND_LIZA_3
+	special HasRematchBeenFought
+	goto_if_eq VAR_RESULT, TRUE, MossdeepCity_Gym_EventScript_GiveRematchReward
+MossdeepCity_Gym_EventScript_TryRematchRewardEnd::
+	ClearTrainerFlag TRAINER_TATE_AND_LIZA_5
+	releaseall
+	end
 
 @ NOTE: Mossdeep Gym was redesigned between R/S and E. Leftover (and now functionally unused) scripts are commented below
 
@@ -110,9 +126,55 @@ MossdeepCity_Gym_EventScript_GiveCalmMind::
 	return
 
 MossdeepCity_Gym_EventScript_TateAndLizaRematch::
+	goto_if_set FLAG_GOT_TATEANDLIZA_REMATCH_REWARD, MossdeepCity_Gym_EventScript_TateAndLizaRematchContinue
+	setvar 0x8005, TRAINER_TATE_AND_LIZA_3
+	special HasRematchBeenFought
+	goto_if_eq VAR_RESULT, TRUE, MossdeepCity_Gym_EventScript_GiveRematchReward
+MossdeepCity_Gym_EventScript_TateAndLizaRematchContinue::
+	setvar VAR_TEMP_1, 1
 	trainerbattle_rematch_double TRAINER_TATE_AND_LIZA_1, MossdeepCity_Gym_Text_TateAndLizaPreRematch, MossdeepCity_Gym_Text_TateAndLizaRematchDefeat, MossdeepCity_Gym_Text_TateAndLizaRematchNeedTwoMons
 	msgbox MossdeepCity_Gym_Text_TateAndLizaPostRematch, MSGBOX_AUTOCLOSE
+	release
 	end
+MossdeepCity_Gym_EventScript_GiveRematchReward::
+	msgbox MossdeepCity_Gym_Text_TateAndLizaGiveRematchReward, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	giveitem ITEM_KINGS_ROCK, 1
+	waitfanfare
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_Gym_EventScript_NoRoom
+	msgbox MossdeepCity_Gym_Text_GaveReward, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_GOT_TATEANDLIZA_REMATCH_REWARD
+	release
+	end
+MossdeepCity_Gym_EventScript_NoRoom::
+	msgbox MossdeepCity_Gym_Text_NoRoomForReward, MSGBOX_DEFAULT
+	closemessage
+	release
+	end
+
+MossdeepCity_Gym_Text_TateAndLizaGiveRematchReward:
+	.string "TATE: Your skills truly resonate with\n"
+	.string "the strength of mind and heart,\l"
+	.string "{PLAYER}.\p"
+	.string "LIZA: As a sign of our respect and to\n"
+	.string "celebrate this match, we wish to give\l"
+	.string "you something special.\p"
+	.string "TATE: Please accept this KING'S ROCK.\n"
+	.string "It holds power that can turn the tide\l"
+	.string "of battle.$"
+
+MossdeepCity_Gym_Text_NoRoomForReward:
+	.string "TATE: Oh…\n"
+	.string "LIZA: Your BAG is full.\p"
+	.string "TATE: Clear some space and come back,\n"
+	.string "and we will keep it safe for you.$"
+
+MossdeepCity_Gym_Text_GaveReward:
+	.string "TATE: This item can cause flinching…\n"
+	.string "LIZA: And even bring evolution!\p"
+	.string "TATE: Use it wisely in your journey,\n"
+	.string "for it holds great potential.$"
 
 @ All the below switch scripts are leftover from RS and are functionally unused
 MossdeepCity_Gym_EventScript_Switch1::
@@ -370,18 +432,21 @@ MossdeepCity_Gym_EventScript_RedFloorSwitch::
 	end
 
 MossdeepCity_Gym_Text_GymGuideAdvice:
-	.string "Yo, how's it going, CHAMPION-bound\n"
+	.string "Ready for lucky number seven,\n"
 	.string "{PLAYER}?\p"
 	.string "The GYM LEADERS here use\n"
 	.string "PSYCHIC-type POKéMON.\p"
-	.string "If you go up against them with\n"
-	.string "FIGHTING- or POISON-type POKéMON,\l"
-	.string "they'll inflict horrible damage!\p"
-	.string "Plus, they'll come at you with\n"
-	.string "outstanding combination attacks.\p"
-	.string "If you want to win, you'll need to show\n"
-	.string "them how tight you are with your\l"
-	.string "POKéMON. Go for it!$"
+	.string "You heard that right, you'll be\n"
+	.string "facing two trainers in a\l"
+	.string "double battle format today!\p"
+	.string "With three teammates each,\n"
+	.string "these two are the real deal.\p"
+	.string "They'll come at you with an\n"
+	.string "outstanding combination of attacks.\p"
+	.string "To win, you'll need to create a\n"
+	.string "strategy different from the singles\l"
+	.string "format you're used to battling in.\p"
+	.string "Go for it!$"
 
 MossdeepCity_Gym_Text_GymGuidePostVictory:
 	.string "Wow, you're astounding!\n"

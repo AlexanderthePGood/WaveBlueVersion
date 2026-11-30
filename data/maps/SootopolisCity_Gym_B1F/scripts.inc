@@ -8,17 +8,29 @@ SootopolisCity_Gym_B1F_EventScript_Andrea::
 
 SootopolisCity_Gym_B1F_EventScript_Crissy::
 	trainerbattle_single TRAINER_CRISSY, SootopolisCity_Gym_B1F_Text_CrissyIntro, SootopolisCity_Gym_B1F_Text_CrissyDefeat
+	goto_if_set FLAG_IS_CHAMPION, SootopolisCity_Gym_B1F_EventScript_CrissyPostGame
 	msgbox SootopolisCity_Gym_B1F_Text_CrissyPostBattle, MSGBOX_AUTOCLOSE
+	end
+SootopolisCity_Gym_B1F_EventScript_CrissyPostGame::
+	msgbox SootopolisCity_Gym_B1F_Text_CrissyPostBattle2, MSGBOX_AUTOCLOSE
 	end
 
 SootopolisCity_Gym_B1F_EventScript_Brianna::
 	trainerbattle_single TRAINER_BRIANNA, SootopolisCity_Gym_B1F_Text_BriannaIntro, SootopolisCity_Gym_B1F_Text_BriannaDefeat
+	goto_if_set FLAG_IS_CHAMPION, SootopolisCity_Gym_B1F_EventScript_BriannaPostGame
 	msgbox SootopolisCity_Gym_B1F_Text_BriannaPostBattle, MSGBOX_AUTOCLOSE
+	end
+SootopolisCity_Gym_B1F_EventScript_BriannaPostGame::
+	msgbox SootopolisCity_Gym_B1F_Text_BriannaPostBattle2, MSGBOX_AUTOCLOSE
 	end
 
 SootopolisCity_Gym_B1F_EventScript_Connie::
 	trainerbattle_single TRAINER_CONNIE, SootopolisCity_Gym_B1F_Text_ConnieIntro, SootopolisCity_Gym_B1F_Text_ConnieDefeat
+	goto_if_set FLAG_IS_CHAMPION, SootopolisCity_Gym_B1F_EventScript_ConniePostGame
 	msgbox SootopolisCity_Gym_B1F_Text_ConniePostBattle, MSGBOX_AUTOCLOSE
+	end
+SootopolisCity_Gym_B1F_EventScript_ConniePostGame::
+	msgbox SootopolisCity_Gym_B1F_Text_ConniePostBattle2, MSGBOX_AUTOCLOSE
 	end
 
 SootopolisCity_Gym_B1F_EventScript_Bridget::
@@ -43,7 +55,11 @@ SootopolisCity_Gym_B1F_EventScript_Bethany::
 
 SootopolisCity_Gym_B1F_EventScript_Annika::
 	trainerbattle_single TRAINER_ANNIKA, SootopolisCity_Gym_B1F_Text_AnnikaIntro, SootopolisCity_Gym_B1F_Text_AnnikaDefeat
+	goto_if_set FLAG_IS_CHAMPION, SootopolisCity_Gym_B1F_EventScript_AnnikaPostGame
 	msgbox SootopolisCity_Gym_B1F_Text_AnnikaPostBattle, MSGBOX_AUTOCLOSE
+	end
+SootopolisCity_Gym_B1F_EventScript_AnnikaPostGame::
+	msgbox SootopolisCity_Gym_B1F_Text_AnnikaPostBattle2, MSGBOX_AUTOCLOSE
 	end
 
 SootopolisCity_Gym_B1F_EventScript_Daphne::
@@ -53,10 +69,10 @@ SootopolisCity_Gym_B1F_EventScript_Daphne::
 
 SootopolisCity_Gym_B1F_Text_AndreaIntro:
 	.string "I'll show you the sublime techniques\n"
-	.string "I learned from our LEADER JUAN!$"
+	.string "I learned from our LEADER WALLACE!$"
 
 SootopolisCity_Gym_B1F_Text_AndreaDefeat:
-	.string "Please forgive me, JUAN…$"
+	.string "Please forgive me, WALLACE…$"
 
 SootopolisCity_Gym_B1F_Text_AndreaPostBattle:
 	.string "Watch what happens if you crack all\n"
@@ -64,7 +80,7 @@ SootopolisCity_Gym_B1F_Text_AndreaPostBattle:
 
 SootopolisCity_Gym_B1F_Text_CrissyIntro:
 	.string "You came all the way here, but you won't\n"
-	.string "get to see JUAN.\p"
+	.string "get to see WALLACE.\p"
 	.string "Not if you lose to me, you won't!$"
 
 SootopolisCity_Gym_B1F_Text_CrissyDefeat:
@@ -73,10 +89,14 @@ SootopolisCity_Gym_B1F_Text_CrissyDefeat:
 
 SootopolisCity_Gym_B1F_Text_CrissyPostBattle:
 	.string "You might be good enough to avoid\n"
-	.string "being wiped out in one hit by JUAN.$"
+	.string "being swept by WALLACE.$"
+
+SootopolisCity_Gym_B1F_Text_CrissyPostBattle2:
+	.string "You might be good enough to avoid\n"
+	.string "being swept by JUAN.$"
 
 SootopolisCity_Gym_B1F_Text_DaphneIntro:
-	.string "The sight of JUAN conducting\n"
+	.string "The sight of WALLACE conducting\n"
 	.string "a battle…\p"
 	.string "The very beauty of it compelled me to\n"
 	.string "become a TRAINER.$"
@@ -101,6 +121,11 @@ SootopolisCity_Gym_B1F_Text_ConnieDefeat:
 
 SootopolisCity_Gym_B1F_Text_ConniePostBattle:
 	.string "I'll tell you something good.\p"
+	.string "If you want to reach WALALCE, you\n"
+	.string "need to walk on each floor tile once.$"
+
+SootopolisCity_Gym_B1F_Text_ConniePostBattle2:
+	.string "I'll tell you something good.\p"
 	.string "If you want to reach JUAN, you\n"
 	.string "need to walk on each floor tile once.$"
 
@@ -120,15 +145,15 @@ SootopolisCity_Gym_B1F_Text_BridgetPostBattle:
 
 SootopolisCity_Gym_B1F_Text_OliviaIntro:
 	.string "I train my POKéMON together with\n"
-	.string "JUAN.\p"
-	.string "Don't think I'm a pushover.$"
+	.string "WALLACE.\p"
+	.string "Do you know him?$"
 
 SootopolisCity_Gym_B1F_Text_OliviaDefeat:
 	.string "I was beaten…$"
 
 SootopolisCity_Gym_B1F_Text_OliviaPostBattle:
-	.string "I think you have potential.\n"
-	.string "Why don't you stay and train with us?$"
+	.string "JUAN was the mentor of WALLACE. He\n"
+	.string "taught him much of what he knows.$"
 
 SootopolisCity_Gym_B1F_Text_TiffanyIntro:
 	.string "A graceful glide across the ice while\n"
@@ -165,9 +190,12 @@ SootopolisCity_Gym_B1F_Text_AnnikaDefeat:
 
 SootopolisCity_Gym_B1F_Text_AnnikaPostBattle:
 	.string "I came to this GYM because JUAN\n"
-	.string "praised me for my darling POKéMON.\p"
-	.string "Oh, if only I'd met JUAN years ago\n"
-	.string "when I was younger…$"
+	.string "praised me for my darling POKéMON.\l"
+	.string "Now, I train under WALLACE!$"
+
+SootopolisCity_Gym_B1F_Text_AnnikaPostBattle2:
+	.string "I came to this GYM because JUAN\n"
+	.string "praised me for my darling POKéMON.$"
 
 SootopolisCity_Gym_B1F_Text_BriannaIntro:
 	.string "Giggle…\n"
@@ -178,6 +206,9 @@ SootopolisCity_Gym_B1F_Text_BriannaDefeat:
 	.string "I went much too easy on you.$"
 
 SootopolisCity_Gym_B1F_Text_BriannaPostBattle:
-	.string "You couldn't lay a finger on JUAN,\n"
-	.string "I'm sure. Giggle…$"
+	.string "You couldn't lay a finger on\n"
+	.string "WALLACE, I'm sure. Giggle…$"
 
+SootopolisCity_Gym_B1F_Text_BriannaPostBattle2:
+	.string "You couldn't lay a finger on\n"
+	.string "JUAN, I'm sure. Giggle…$"

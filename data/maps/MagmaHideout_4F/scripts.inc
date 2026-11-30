@@ -60,6 +60,7 @@ MagmaHideout_4F_EventScript_Maxie::
 	clearflag FLAG_HIDE_SLATEPORT_CITY_GABBY_AND_TY
 	setvar VAR_SLATEPORT_CITY_STATE, 1
 	setflag FLAG_GROUDON_AWAKENED_MAGMA_HIDEOUT
+	setflag FLAG_REMATCH_READY_FLANNERY
 	setvar VAR_SLATEPORT_HARBOR_STATE, 1
 	fadescreen FADE_TO_BLACK
 	removeobject LOCALID_MAGMA_HIDEOUT_4F_MAXIE
@@ -183,41 +184,38 @@ MagmaHideout_4F_Text_MaxieAwakenGroudon:
 	.string "MAXIE: GROUDON…\p"
 	.string "Nothing could awaken you from your\n"
 	.string "sleep bathed in magma…\p"
-	.string "This BLUE ORB is what you sought.\n"
+	.string "This RED ORB is what you sought.\n"
 	.string "Wasn't it?\p"
-	.string "I have brought you the BLUE ORB.\n"
-	.string "Let its shine awaken you!\p"
-	.string "And show me…\n"
-	.string "Show me the full extent of your power!$"
+	.string "I have brought you the RED ORB.\p"
+	.string "Awaken, GROUDON, and reveal to me the\n"
+	.string "full extent of the strength that saved\l"
+	.string "our ancestors!$"
 
 MagmaHideout_4F_Text_MaxieGroudonWhatsWrong:
-	.string "MAXIE: GROUDON!\n"
-	.string "What's wrong?\p"
-	.string "Wasn't the BLUE ORB the key?\p"
-	.string "GROUDON!\n"
-	.string "Where have you gone…$"
+	.string "MAXIE: GROUDON…\n"
+	.string "So, you've risen to bring an end to the\l"
+	.string "deluge…\p"
+	.string "It’s as expected…\p"
+	.string "You seek to restore the balance that\n"
+	.string "was disrupted.$"
 
 MagmaHideout_4F_Text_MaxieOhItWasYou:
-	.string "MAXIE: Oh, so it was you?\p"
-	.string "I've seen you poking around uninvited\n"
-	.string "here and there…\p"
-	.string "I get it now!\n"
-	.string "You must have pulled a cheap stunt!$"
+	.string "MAXIE: Oh, it's you?\n"
+	.string "Everything is already in motion.\p"
+	.string "GROUDON will purge the ceaseless tides\n"
+	.string "and restore balance.\p"
+	.string "Now, it's your turn to be dealt with!$"
 
 MagmaHideout_4F_Text_MaxieDefeat:
 	.string "What makes you so adept at handling\n"
 	.string "POKéMON?$"
 
 MagmaHideout_4F_Text_MaxieImGoingAfterGroudon:
-	.string "MAXIE: There has to be some reason\n"
-	.string "why GROUDON fled…\p"
-	.string "That's what you're trying to say,\n"
-	.string "aren't you?\p"
-	.string "… … … … … …\n"
-	.string "… … … … … …\p"
-	.string "Humph…\n"
-	.string "You think I didn't know that?\p"
-	.string "With GROUDON gone, there is no longer\n"
-	.string "any need for this blasted volcano.\p"
-	.string "I am going after GROUDON, so this\n"
-	.string "is where we part!$"
+	.string "MAXIE: GROUDON has awakened to bring\n"
+	.string "an end to the flooding.\l"
+	.string "It will restore balance.\p"
+	.string "But ARCHIE must not awaken the other…\n"
+	.string "That would bring forth a cataclysm.\l"
+	.string "I'll put a stop to him.\p"
+	.string "This volcano has served its purpose…\n"
+	.string "This is where our paths diverge!$"

@@ -501,6 +501,47 @@ bool32 ShouldDoRoxanneCall(void)
     return TRUE;
 }
 
+bool32 ShouldDoNormanRematchCall(void)
+{
+    if (FlagGet(FLAG_ENABLE_NORMAN_REMATCH_CALL))
+    {
+        switch (gMapHeader.mapType)
+        {
+        case MAP_TYPE_TOWN:
+        case MAP_TYPE_CITY:
+        case MAP_TYPE_ROUTE:
+        case MAP_TYPE_OCEAN_ROUTE:
+            if (++(*GetVarPointer(VAR_NORMAN_REMATCH_CALL_STEP_COUNTER)) < 250)
+                return FALSE;
+            break;
+        default:
+            return FALSE;
+        }
+    }
+    else
+    {
+        return FALSE;
+    }
+
+    return TRUE;
+}
+
+bool32 ShouldUpdateGymLeaderRematches(void)
+{
+    switch (gMapHeader.mapType)
+    {
+        case MAP_TYPE_TOWN:
+        case MAP_TYPE_CITY:
+        case MAP_TYPE_ROUTE:
+        case MAP_TYPE_OCEAN_ROUTE:
+            return TRUE;
+            break;
+        default:
+            return FALSE;
+    }
+    return TRUE;
+}
+
 bool32 ShouldDoRivalRayquazaCall(void)
 {
     if (FlagGet(FLAG_DEFEATED_MAGMA_SPACE_CENTER))
@@ -2405,7 +2446,7 @@ void ShowScrollableMultichoice(void)
         break;
     case SCROLL_MULTI_BF_EXCHANGE_CORNER_VITAMIN_VENDOR:
         task->tMaxItemsOnScreen = MAX_SCROLL_MULTI_ON_SCREEN;
-        task->tNumItems = 7;
+        task->tNumItems = 8;
         task->tLeft = 14;
         task->tTop = 1;
         task->tWidth = 15;
@@ -2415,7 +2456,17 @@ void ShowScrollableMultichoice(void)
         break;
     case SCROLL_MULTI_BF_EXCHANGE_CORNER_HOLD_ITEM_VENDOR:
         task->tMaxItemsOnScreen = MAX_SCROLL_MULTI_ON_SCREEN;
-        task->tNumItems = 10;
+        task->tNumItems = 11;
+        task->tLeft = 14;
+        task->tTop = 1;
+        task->tWidth = 15;
+        task->tHeight = 12;
+        task->tKeepOpenAfterSelect = FALSE;
+        task->tTaskId = taskId;
+        break;
+    case SCROLL_MULTI_BF_EXCHANGE_CORNER_BERRY_VENDOR:
+        task->tMaxItemsOnScreen = MAX_SCROLL_MULTI_ON_SCREEN;
+        task->tNumItems = 12;
         task->tLeft = 14;
         task->tTop = 1;
         task->tWidth = 15;
@@ -2538,24 +2589,24 @@ static const u8 *const sScrollableMultichoiceOptions[][MAX_SCROLL_MULTI_LENGTH] 
     [SCROLL_MULTI_BF_EXCHANGE_CORNER_DECOR_VENDOR_1] =
     {
         COMPOUND_STRING("KISS POSTER{CLEAR_TO 94}16BP"),
-        COMPOUND_STRING("KISS CUSHION{CLEAR_TO 94}32BP"),
+        COMPOUND_STRING("KISS CUSHION{CLEAR_TO 94}16BP"),
         COMPOUND_STRING("SMOOCHUM DOLL{CLEAR_TO 94}32BP"),
-        COMPOUND_STRING("TOGEPI DOLL{CLEAR_TO 94}48BP"),
-        COMPOUND_STRING("MEOWTH DOLL{CLEAR_TO 94}48BP"),
-        COMPOUND_STRING("CLEFAIRY DOLL{CLEAR_TO 94}48BP"),
-        COMPOUND_STRING("DITTO DOLL{CLEAR_TO 94}48BP"),
-        COMPOUND_STRING("CYNDAQUIL DOLL{CLEAR_TO 94}80BP"),
-        COMPOUND_STRING("CHIKORITA DOLL{CLEAR_TO 94}80BP"),
-        COMPOUND_STRING("TOTODILE DOLL{CLEAR_TO 94}80BP"),
+        COMPOUND_STRING("TOGEPI DOLL{CLEAR_TO 94}32BP"),
+        COMPOUND_STRING("MEOWTH DOLL{CLEAR_TO 94}32BP"),
+        COMPOUND_STRING("CLEFAIRY DOLL{CLEAR_TO 94}32BP"),
+        COMPOUND_STRING("DITTO DOLL{CLEAR_TO 94}32BP"),
+        COMPOUND_STRING("CYNDAQUIL DOLL{CLEAR_TO 94}40BP"),
+        COMPOUND_STRING("CHIKORITA DOLL{CLEAR_TO 94}40BP"),
+        COMPOUND_STRING("TOTODILE DOLL{CLEAR_TO 94}40BP"),
         gText_Exit
     },
     [SCROLL_MULTI_BF_EXCHANGE_CORNER_DECOR_VENDOR_2] =
     {
-        COMPOUND_STRING("LAPRAS DOLL{CLEAR_TO 88}128BP"),
-        COMPOUND_STRING("SNORLAX DOLL{CLEAR_TO 88}128BP"),
-        COMPOUND_STRING("VENUSAUR DOLL{CLEAR_TO 88}256BP"),
-        COMPOUND_STRING("CHARIZARD DOLL{CLEAR_TO 88}256BP"),
-        COMPOUND_STRING("BLASTOISE DOLL{CLEAR_TO 88}256BP"),
+        COMPOUND_STRING("LAPRAS DOLL{CLEAR_TO 88}80BP"),
+        COMPOUND_STRING("SNORLAX DOLL{CLEAR_TO 88}80BP"),
+        COMPOUND_STRING("VENUSAUR DOLL{CLEAR_TO 88}100BP"),
+        COMPOUND_STRING("CHARIZARD DOLL{CLEAR_TO 88}100BP"),
+        COMPOUND_STRING("BLASTOISE DOLL{CLEAR_TO 88}100BP"),
         gText_Exit
     },
     [SCROLL_MULTI_BF_EXCHANGE_CORNER_VITAMIN_VENDOR] =
@@ -2566,6 +2617,7 @@ static const u8 *const sScrollableMultichoiceOptions[][MAX_SCROLL_MULTI_LENGTH] 
         COMPOUND_STRING("ZINC{CLEAR_TO 100}1BP"),
         COMPOUND_STRING("CARBOS{CLEAR_TO 100}1BP"),
         COMPOUND_STRING("HP UP{CLEAR_TO 100}1BP"),
+        COMPOUND_STRING("RARE CANDY{CLEAR_TO 100}24BP"),
         gText_Exit
     },
     [SCROLL_MULTI_BF_EXCHANGE_CORNER_HOLD_ITEM_VENDOR] =
@@ -2579,6 +2631,22 @@ static const u8 *const sScrollableMultichoiceOptions[][MAX_SCROLL_MULTI_LENGTH] 
         COMPOUND_STRING("KING'S ROCK{CLEAR_TO 94}64BP"),
         COMPOUND_STRING("FOCUS BAND{CLEAR_TO 94}64BP"),
         COMPOUND_STRING("SCOPE LENS{CLEAR_TO 94}64BP"),
+        COMPOUND_STRING("METAL COAT{CLEAR_TO 94}64BP"),
+        gText_Exit
+    },
+    [SCROLL_MULTI_BF_EXCHANGE_CORNER_BERRY_VENDOR] =
+    {
+        COMPOUND_STRING("LIECHI BERRY{CLEAR_TO 94}48BP"),
+        COMPOUND_STRING("GANLON BERRY{CLEAR_TO 94}48BP"),
+        COMPOUND_STRING("SALAC BERRY{CLEAR_TO 94}48BP"),
+        COMPOUND_STRING("PETAYA BERRY{CLEAR_TO 94}48BP"),
+        COMPOUND_STRING("APICOT BERRY{CLEAR_TO 94}48BP"),
+        COMPOUND_STRING("POMEG BERRY{CLEAR_TO 94}3BP"),
+        COMPOUND_STRING("KELPSY BERRY{CLEAR_TO 94}3BP"),
+        COMPOUND_STRING("QUALOT BERRY{CLEAR_TO 94}3BP"),
+        COMPOUND_STRING("HONDEW BERRY{CLEAR_TO 94}3BP"),
+        COMPOUND_STRING("GREPA BERRY{CLEAR_TO 94}3BP"),
+        COMPOUND_STRING("TAMATO BERRY{CLEAR_TO 94}3BP"),
         gText_Exit
     },
     [SCROLL_MULTI_BERRY_POWDER_VENDOR] =
@@ -3100,7 +3168,7 @@ static void FillFrontierExchangeCornerWindowAndItemIcon(enum ScrollMulti menu, u
 {
     #include "data/battle_frontier/battle_frontier_exchange_corner.h"
 
-    if (menu >= SCROLL_MULTI_BF_EXCHANGE_CORNER_DECOR_VENDOR_1 && menu <= SCROLL_MULTI_BF_EXCHANGE_CORNER_HOLD_ITEM_VENDOR)
+    if ((menu >= SCROLL_MULTI_BF_EXCHANGE_CORNER_DECOR_VENDOR_1 && menu <= SCROLL_MULTI_BF_EXCHANGE_CORNER_HOLD_ITEM_VENDOR) || menu == SCROLL_MULTI_BF_EXCHANGE_CORNER_BERRY_VENDOR)
     {
         FillWindowPixelRect(0, PIXEL_FILL(1), 0, 0, 216, 32);
         switch (menu)
@@ -3139,6 +3207,9 @@ static void FillFrontierExchangeCornerWindowAndItemIcon(enum ScrollMulti menu, u
             AddTextPrinterParameterized2(0, FONT_NORMAL, sFrontierExchangeCorner_HoldItemsDescriptions[selection], 0, NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
             ShowFrontierExchangeCornerItemIcon(sFrontierExchangeCorner_HoldItems[selection]);
             break;
+        case SCROLL_MULTI_BF_EXCHANGE_CORNER_BERRY_VENDOR:
+            AddTextPrinterParameterized2(0, FONT_NORMAL, sFrontierExchangeCorner_BerryDescriptions[selection], 0, NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
+            ShowFrontierExchangeCornerItemIcon(sFrontierExchangeCorner_Berries[selection]);
         default:
             break;
         }
@@ -3169,6 +3240,7 @@ static void HideFrontierExchangeCornerItemIcon(enum ScrollMulti menu, u16 unused
         case SCROLL_MULTI_BF_EXCHANGE_CORNER_DECOR_VENDOR_2:
         case SCROLL_MULTI_BF_EXCHANGE_CORNER_VITAMIN_VENDOR:
         case SCROLL_MULTI_BF_EXCHANGE_CORNER_HOLD_ITEM_VENDOR:
+        case SCROLL_MULTI_BF_EXCHANGE_CORNER_BERRY_VENDOR:
             // This makes sure deleting the icon will not clear palettes in use by object events
             FieldEffectFreeGraphicsResources(&gSprites[sScrollableMultichoice_ItemSpriteId]);
             break;
@@ -5765,4 +5837,135 @@ bool8 CheckAddCoins(void)
         return FALSE;
     else
         return TRUE;
+}
+
+// Changes a Deoxys' form
+void TryChangeDeoxysForm(void)
+{
+    u16 baseSpecies = GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_SPECIES);
+    u16 targetSpecies;
+
+    if (baseSpecies == SPECIES_DEOXYS)
+    {
+        targetSpecies = SPECIES_DEOXYS_ATTACK;
+    }
+    else if (baseSpecies == SPECIES_DEOXYS_ATTACK)
+    {
+        targetSpecies = SPECIES_DEOXYS_DEFENSE;
+    }
+    else if (baseSpecies == SPECIES_DEOXYS_DEFENSE)
+    {
+        targetSpecies = SPECIES_DEOXYS_SPEED;
+    }
+    else if (baseSpecies == SPECIES_DEOXYS_SPEED)
+    {
+        targetSpecies = SPECIES_DEOXYS;
+    }
+    else
+    {
+         gSpecialVar_Result = FALSE;
+         return;
+    }
+    SetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_SPECIES, &targetSpecies);
+    CalculateMonStats(&gPlayerParty[gSpecialVar_0x8004]);
+    gSpecialVar_Result = TRUE;
+    return;
+}
+
+void CheckSpecies(void)
+{
+    u8 i;
+    u16 species;
+    struct Pokemon *pokemon;
+    for (i = 0; i < CalculatePlayerPartyCount(); i++)
+    {
+        pokemon = &gPlayerParty[i];
+        if (GetMonData(pokemon, MON_DATA_SANITY_HAS_SPECIES) && !GetMonData(pokemon, MON_DATA_IS_EGG))
+        {
+            species = GetMonData(pokemon, MON_DATA_SPECIES);
+            if (species == gSpecialVar_0x8005)
+            {
+                gSpecialVar_Result = TRUE;
+                return;
+            }
+            else
+            {
+                gSpecialVar_Result = FALSE;
+            }
+        }
+    }
+}
+
+void HasRematchBeenFought(void)
+{
+    if (FlagGet(TRAINER_FLAGS_START + gSpecialVar_0x8005))
+    {
+        gSpecialVar_Result = TRUE;
+        return;
+    }
+    else
+    {
+        gSpecialVar_Result = FALSE;
+    }
+}
+
+void CheckFoundAllHeartScales(void)
+{
+    if (FlagGet(FLAG_HIDDEN_ITEM_UNDERWATER_124_HEART_SCALE_1) &&
+        FlagGet(FLAG_HIDDEN_ITEM_UNDERWATER_126_HEART_SCALE) &&
+        FlagGet(FLAG_HIDDEN_ITEM_UNDERWATER_127_HEART_SCALE) &&
+        FlagGet(FLAG_HIDDEN_ITEM_LILYCOVE_CITY_HEART_SCALE) &&
+        FlagGet(FLAG_HIDDEN_ITEM_UNDERWATER_124_HEART_SCALE_2) &&
+        FlagGet(FLAG_HIDDEN_ITEM_ROUTE_106_HEART_SCALE) &&
+        FlagGet(FLAG_HIDDEN_ITEM_ROUTE_109_HEART_SCALE_1) &&
+        FlagGet(FLAG_HIDDEN_ITEM_ROUTE_118_HEART_SCALE) &&
+        FlagGet(FLAG_HIDDEN_ITEM_ROUTE_104_HEART_SCALE) &&
+        FlagGet(FLAG_HIDDEN_ITEM_ROUTE_105_HEART_SCALE) &&
+        FlagGet(FLAG_HIDDEN_ITEM_ROUTE_109_HEART_SCALE_2) &&
+        FlagGet(FLAG_HIDDEN_ITEM_ROUTE_109_HEART_SCALE_3) &&
+        FlagGet(FLAG_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_1) &&
+        FlagGet(FLAG_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_2) &&
+        FlagGet(FLAG_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_3) &&
+        FlagGet(FLAG_HIDDEN_ITEM_ROUTE_115_HEART_SCALE))
+    {
+        gSpecialVar_Result = TRUE;
+        return;
+    }
+    else
+    {
+        gSpecialVar_Result = FALSE;
+    }
+}
+
+void CheckFoundAllKecleon(void)
+{
+    if (FlagGet(FLAG_HIDE_FORTREE_CITY_KECLEON) &&
+        FlagGet(FLAG_HIDE_ROUTE_120_KECLEON_BRIDGE) &&
+        FlagGet(FLAG_HIDE_ROUTE_120_KECLEON_BRIDGE_SHADOW) &&
+        FlagGet(FLAG_HIDE_ROUTE_120_KECLEON_1) &&
+        FlagGet(FLAG_HIDE_ROUTE_120_KECLEON_2) &&
+        FlagGet(FLAG_HIDE_ROUTE_120_KECLEON_3) &&
+        FlagGet(FLAG_HIDE_ROUTE_120_KECLEON_4) &&
+        FlagGet(FLAG_HIDE_ROUTE_120_KECLEON_5) &&
+        FlagGet(FLAG_HIDE_ROUTE_119_KECLEON_1) &&
+        FlagGet(FLAG_HIDE_ROUTE_119_KECLEON_2))
+    {
+        gSpecialVar_Result = TRUE;
+        return;
+    }
+    else
+    {
+        gSpecialVar_Result = FALSE;
+    }
+}
+
+void CheckGotAllKantoStarters(void)
+{
+    if (FlagGet(FLAG_RIVAL_GOT_BULBASAUR) &&
+        FlagGet(FLAG_RIVAL_GOT_CHARMANDER) &&
+        FlagGet(FLAG_RIVAL_GOT_SQUIRTLE))
+    {
+        FlagSet(FLAG_RIVAL_GOT_ALL_KANTO_MONS);
+        return;
+    }
 }

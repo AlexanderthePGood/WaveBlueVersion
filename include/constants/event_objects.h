@@ -413,6 +413,12 @@ enum
     OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG,
     OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG,
     OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG,
+    // Emerald Legacy
+    OBJ_EVENT_GFX_SHELLY,
+    OBJ_EVENT_GFX_COURTNEY,
+    OBJ_EVENT_GFX_ZINNIA,
+    OBJ_EVENT_GFX_MATT,
+    OBJ_EVENT_GFX_TABITHA,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -605,6 +611,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_BALL_STRANGE            0x116A
 #endif //OW_FOLLOWERS_POKEBALLS
 // Used as a placeholder follower graphic
+#define OBJ_EVENT_PAL_TAG_ZINNIA                  0x11A0
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611
 #define OBJ_EVENT_PAL_TAG_LIGHT                   0x8001
 #define OBJ_EVENT_PAL_TAG_LIGHT_2                 0x8002

@@ -978,7 +978,7 @@ static const struct InGameTrade sIngameTrades[] =
         .conditions = {30, 5, 5, 5, 5},
         .personality = 0x84,
         .heldItem = ITEM_CHESTO_BERRY,
-        .mailNum = -1,
+        .mailNum = MAIL_NONE,
         .otName = _("KOBE"),
         .otGender = MALE,
         .sheen = 10,
@@ -1211,7 +1211,263 @@ static const struct InGameTrade sIngameTrades[] =
         .otGender = MALE,
         .sheen = 10,
         .requestedSpecies = SPECIES_PONYTA
-    }
+    },
+    [INGAME_TRADE_BAGON] =
+    {
+        .nickname = _("SEASOR"),
+        .species = SPECIES_BAGON,
+        .ivs = {13, 15, 14, 15, 15, 14},
+        .abilityNum = 0,
+        .otId = 46285,
+        .conditions = {5, 5, 5, 5, 30},
+        .personality = 0x7F,
+        .heldItem = ITEM_WAVE_MAIL,
+        .mailNum = 4,
+        .otName = _("SKYLAR"),
+        .otGender = MALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_RELICANTH
+    },
+    [INGAME_TRADE_TORCHIC_MAY_TREECKO] =
+    {
+        .nickname = _("TORCHIC"),
+        .species = SPECIES_TORCHIC,
+        .ivs = {13, 15, 13, 13, 15, 13},
+        .abilityNum = 0,
+        .otId = 42424,
+        .conditions = {5, 5, 5, 30, 5},
+        .personality = 0x7F,
+        .heldItem = ITEM_NONE,
+        .mailNum = MAIL_NONE,
+        .otName = _("MAY"),
+        .otGender = FEMALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_TREECKO
+    },
+    [INGAME_TRADE_TORCHIC_MAY_MUDKIP] =
+    {
+        .nickname = _("TORCHIC"),
+        .species = SPECIES_TORCHIC,
+        .ivs = {13, 15, 13, 13, 15, 13},
+        .abilityNum = 0,
+        .otId = 42424,
+        .conditions = {5, 5, 5, 30, 5},
+        .personality = 0x7F,
+        .heldItem = ITEM_NONE,
+        .mailNum = MAIL_NONE,
+        .otName = _("MAY"),
+        .otGender = FEMALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_MUDKIP
+    },
+    [INGAME_TRADE_TORCHIC_BRENDAN_TREECKO] =
+    {
+        .nickname = _("TORCHIC"),
+        .species = SPECIES_TORCHIC,
+        .ivs = {13, 15, 13, 13, 15, 13},
+        .abilityNum = 0,
+        .otId = 42424,
+        .conditions = {5, 5, 5, 30, 5},
+        .personality = 0x7F,
+        .heldItem = ITEM_NONE,
+        .mailNum = MAIL_NONE,
+        .otName = _("BRENDAN"),
+        .otGender = MALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_TREECKO
+    },
+    [INGAME_TRADE_TORCHIC_BRENDAN_MUDKIP] =
+    {
+        .nickname = _("TORCHIC"),
+        .species = SPECIES_TORCHIC,
+        .ivs = {13, 15, 13, 13, 15, 13},
+        .abilityNum = 0,
+        .otId = 42424,
+        .conditions = {5, 5, 5, 30, 5},
+        .personality = 0x7F,
+        .heldItem = ITEM_NONE,
+        .mailNum = MAIL_NONE,
+        .otName = _("BRENDAN"),
+        .otGender = MALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_MUDKIP
+    },
+    [INGAME_TRADE_MUDKIP_MAY_TREECKO] =
+    {
+        .nickname = _("MUDKIP"),
+        .species = SPECIES_MUDKIP,
+        .ivs = {15, 15, 13, 13, 13, 13},
+        .abilityNum = 0,
+        .otId = 42424,
+        .conditions = {5, 5, 5, 30, 5},
+        .personality = 0x7F,
+        .heldItem = ITEM_NONE,
+        .mailNum = MAIL_NONE,
+        .otName = _("MAY"),
+        .otGender = FEMALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_TREECKO
+    },
+    [INGAME_TRADE_MUDKIP_MAY_TORCHIC] =
+    {
+        .nickname = _("MUDKIP"),
+        .species = SPECIES_MUDKIP,
+        .ivs = {15, 15, 13, 13, 13, 13},
+        .abilityNum = 0,
+        .otId = 42424,
+        .conditions = {5, 5, 5, 30, 5},
+        .personality = 0x7F,
+        .heldItem = ITEM_NONE,
+        .mailNum = MAIL_NONE,
+        .otName = _("MAY"),
+        .otGender = FEMALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_TORCHIC
+    },
+    [INGAME_TRADE_MUDKIP_BRENDAN_TREECKO] =
+    {
+        .nickname = _("MUDKIP"),
+        .species = SPECIES_MUDKIP,
+        .ivs = {15, 15, 13, 13, 13, 13},
+        .abilityNum = 0,
+        .otId = 42424,
+        .conditions = {5, 5, 5, 30, 5},
+        .personality = 0x7F,
+        .heldItem = ITEM_NONE,
+        .mailNum = MAIL_NONE,
+        .otName = _("BRENDAN"),
+        .otGender = MALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_TREECKO
+    },
+    [INGAME_TRADE_MUDKIP_BRENDAN_TORCHIC] =
+    {
+        .nickname = _("MUDKIP"),
+        .species = SPECIES_MUDKIP,
+        .ivs = {15, 15, 13, 13, 13, 13},
+        .abilityNum = 0,
+        .otId = 42424,
+        .conditions = {5, 5, 5, 30, 5},
+        .personality = 0x7F,
+        .heldItem = ITEM_NONE,
+        .mailNum = MAIL_NONE,
+        .otName = _("BRENDAN"),
+        .otGender = MALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_TORCHIC
+    },
+    [INGAME_TRADE_TREECKO_MAY_MUDKIP] =
+    {
+        .nickname = _("TREECKO"),
+        .species = SPECIES_TREECKO,
+        .ivs = {13, 13, 13, 15, 15, 13},
+        .abilityNum = 0,
+        .otId = 42424,
+        .conditions = {5, 5, 5, 30, 5},
+        .personality = 0x7F,
+        .heldItem = ITEM_NONE,
+        .mailNum = MAIL_NONE,
+        .otName = _("MAY"),
+        .otGender = FEMALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_MUDKIP
+    },
+    [INGAME_TRADE_TREECKO_MAY_TORCHIC] =
+    {
+        .nickname = _("TREECKO"),
+        .species = SPECIES_TREECKO,
+        .ivs = {13, 13, 13, 15, 15, 13},
+        .abilityNum = 0,
+        .otId = 42424,
+        .conditions = {5, 5, 5, 30, 5},
+        .personality = 0x7F,
+        .heldItem = ITEM_NONE,
+        .mailNum = MAIL_NONE,
+        .otName = _("MAY"),
+        .otGender = FEMALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_TORCHIC
+    },
+    [INGAME_TRADE_TREECKO_BRENDAN_MUDKIP] =
+    {
+        .nickname = _("TREECKO"),
+        .species = SPECIES_TREECKO,
+        .ivs = {13, 13, 13, 15, 15, 13},
+        .abilityNum = 0,
+        .otId = 42424,
+        .conditions = {5, 5, 5, 30, 5},
+        .personality = 0x7F,
+        .heldItem = ITEM_NONE,
+        .mailNum = MAIL_NONE,
+        .otName = _("BRENDAN"),
+        .otGender = MALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_MUDKIP
+    },
+    [INGAME_TRADE_TREECKO_BRENDAN_TORCHIC] =
+    {
+        .nickname = _("TREECKO"),
+        .species = SPECIES_TREECKO,
+        .ivs = {13, 13, 13, 15, 15, 13},
+        .abilityNum = 0,
+        .otId = 42424,
+        .conditions = {5, 5, 5, 30, 5},
+        .personality = 0x7F,
+        .heldItem = ITEM_NONE,
+        .mailNum = MAIL_NONE,
+        .otName = _("BRENDAN"),
+        .otGender = MALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_TORCHIC
+    },
+    [INGAME_TRADE_NUMEL] =
+    {
+        .nickname = _("MEL"),
+        .species = SPECIES_NUMEL,
+        .ivs = {15, 16, 13, 13, 17, 15},
+        .abilityNum = 0,
+        .otId = 38727,
+        .conditions = {30, 5, 5, 5, 5},
+        .personality = 0x84,
+        .heldItem = ITEM_CHESTO_BERRY,
+        .mailNum = MAIL_NONE,
+        .otName = _("MARLI"),
+        .otGender = FEMALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_SHROOMISH
+    },
+    [INGAME_TRADE_SNORUNT] =
+    {
+        .nickname = _("NIPPY"),
+        .species = SPECIES_SNORUNT,
+        .ivs = {14, 14, 14, 15, 15, 14},
+        .abilityNum = 0,
+        .otId = 12345,
+        .conditions = {10, 10, 10, 10, 10},
+        .personality = 0x6F,
+        .heldItem = ITEM_NONE,
+        .mailNum = MAIL_NONE,
+        .otName = _("DANIELLA"),
+        .otGender = FEMALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_WHISMUR
+    },
+    [INGAME_TRADE_LOUDRED] =
+    {
+        .nickname = _("ECHO"),
+        .species = SPECIES_LOUDRED,
+        .ivs = {16, 17, 13, 13, 13, 13},
+        .abilityNum = 0,
+        .otId = 73997,
+        .conditions = {5, 5, 30, 5, 5},
+        .personality = 0x8B,
+        .heldItem = ITEM_WOOD_MAIL,
+        .mailNum = 5,
+        .otName = _("ANTON"),
+        .otGender = MALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_KECLEON
+    },
 };
 
 static const u16 sIngameTradeMail[][MAIL_WORDS_COUNT + 1] =
@@ -1257,6 +1513,28 @@ static const u16 sIngameTradeMail[][MAIL_WORDS_COUNT + 1] =
         EC_WORD_KIND,
         EC_WORD_TO,
         EC_WORD_IT
+    },
+    {
+        EC_WORD_I,
+        EC_WORD_WILL,
+        EC_WORD_MAKE,
+        EC_POKEMON(RELICANTH),
+        EC_WORD_TOUGH,
+        EC_WORD_PLEASE,
+        EC_WORD_TRAIN,
+        EC_POKEMON(BAGON),
+        EC_WORD_WELL
+    },
+    {
+        EC_WORD_BE,
+        EC_WORD_NICE,
+        EC_WORD_TO,
+        EC_POKEMON(LOUDRED),
+        EC_WORD_EXCL,
+        EC_POKEMON(KECLEON),
+        EC_WORD_WILL,
+        EC_WORD_BE,
+        EC_WORD_FANTASTIC
     }
 };
 

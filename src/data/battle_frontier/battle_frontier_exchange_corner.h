@@ -31,6 +31,7 @@ static const enum Item sFrontierExchangeCorner_Vitamins[] =
     ITEM_ZINC,
     ITEM_CARBOS,
     ITEM_HP_UP,
+    ITEM_RARE_CANDY,
     ITEM_LIST_END
 };
 
@@ -45,6 +46,23 @@ static const enum Item sFrontierExchangeCorner_HoldItems[] =
     ITEM_KINGS_ROCK,
     ITEM_FOCUS_BAND,
     ITEM_SCOPE_LENS,
+    ITEM_METAL_COAT,
+    ITEM_LIST_END
+};
+
+static const u16 sFrontierExchangeCorner_Berries[] =
+{
+    ITEM_LIECHI_BERRY,
+    ITEM_GANLON_BERRY,
+    ITEM_SALAC_BERRY,
+    ITEM_PETAYA_BERRY,
+    ITEM_APICOT_BERRY,
+    ITEM_POMEG_BERRY,
+    ITEM_KELPSY_BERRY,
+    ITEM_QUALOT_BERRY,
+    ITEM_HONDEW_BERRY,
+    ITEM_GREPA_BERRY,
+    ITEM_TAMATO_BERRY,
     ITEM_LIST_END
 };
 
@@ -81,6 +99,7 @@ static const u8 *const sFrontierExchangeCorner_VitaminsDescriptions[] =
     BattleFrontier_ExchangeServiceCorner_Text_ZincDesc,
     BattleFrontier_ExchangeServiceCorner_Text_CarbosDesc,
     BattleFrontier_ExchangeServiceCorner_Text_HPUpDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_RareCandyDesc,
     gText_Exit
 };
 
@@ -95,5 +114,22 @@ static const u8 *const sFrontierExchangeCorner_HoldItemsDescriptions[] =
     BattleFrontier_ExchangeServiceCorner_Text_KingsRockDesc,
     BattleFrontier_ExchangeServiceCorner_Text_FocusBandDesc,
     BattleFrontier_ExchangeServiceCorner_Text_ScopeLensDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_MetalCoatDesc,
+    gText_Exit
+};
+
+static const u8 *const sFrontierExchangeCorner_BerryDescriptions[] =
+{
+    BattleFrontier_ExchangeServiceCorner_Text_LiechiDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_GanlonDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_SalacDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_PetayaDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_ApicotDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_PomegDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_KelpsyDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_QualotDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_HondewDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_GrepaDesc,
+    BattleFrontier_ExchangeServiceCorner_Text_TamatoDesc,
     gText_Exit
 };

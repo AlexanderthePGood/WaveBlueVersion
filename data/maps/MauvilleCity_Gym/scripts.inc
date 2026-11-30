@@ -1,6 +1,22 @@
 MauvilleCity_Gym_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, MauvilleCity_Gym_OnLoad
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, MauvilleCity_Gym_OnFrame
 	.byte 0
+
+MauvilleCity_Gym_OnFrame:
+	map_script_2 VAR_TEMP_1, 1, MauvilleCity_Gym_EventScript_TryRematchReward
+	.2byte 0
+
+MauvilleCity_Gym_EventScript_TryRematchReward::
+	setvar VAR_TEMP_1, 0
+	goto_if_set FLAG_GOT_WATTSON_REMATCH_REWARD, MauvilleCity_Gym_EventScript_TryRematchRewardEnd
+	setvar 0x8005, TRAINER_WATTSON_3
+	special HasRematchBeenFought
+	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_Gym_EventScript_GiveRematchReward
+MauvilleCity_Gym_EventScript_TryRematchRewardEnd::
+	ClearTrainerFlag TRAINER_WATTSON_5
+	releaseall
+	end
 
 MauvilleCity_Gym_OnLoad:
 	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, MauvilleCity_Gym_EventScript_DeactivatePuzzle
@@ -92,6 +108,7 @@ MauvilleCity_Gym_EventScript_WattsonDefeated::
 	clearflag FLAG_HIDE_VERDANTURF_TOWN_SCOTT
 	setflag FLAG_DEFEATED_MAUVILLE_GYM
 	setflag FLAG_BADGE03_GET
+	setflag FLAG_REMATCH_READY_ROXANNE
 	addvar VAR_PETALBURG_GYM_STATE, 1
 	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
 	setvar VAR_0x8008, 3
@@ -132,9 +149,49 @@ MauvilleCity_Gym_EventScript_CompletedNewMauville::
 	end
 
 MauvilleCity_Gym_EventScript_WattsonRematch::
+	goto_if_set FLAG_GOT_WATTSON_REMATCH_REWARD, MauvilleCity_Gym_EventScript_WattsonRematchContinue
+	setvar 0x8005, TRAINER_WATTSON_3
+	special HasRematchBeenFought
+	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_Gym_EventScript_GiveRematchReward
+MauvilleCity_Gym_EventScript_WattsonRematchContinue::
+	setvar VAR_TEMP_1, 1
 	trainerbattle_rematch_double TRAINER_WATTSON_1, MauvilleCity_Gym_Text_WattsonPreRematch, MauvilleCity_Gym_Text_WattsonRematchDefeat, MauvilleCity_Gym_Text_WattsonRematchNeedTwoMons
 	msgbox MauvilleCity_Gym_Text_WattsonPostRematch, MSGBOX_AUTOCLOSE
+	release
 	end
+MauvilleCity_Gym_EventScript_GiveRematchReward::
+	msgbox MauvilleCity_Gym_Text_WattsonGiveRematchReward, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	giveitem ITEM_UP_GRADE, 1
+	waitfanfare
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_Gym_EventScript_NoRoom
+	msgbox MauvilleCity_Gym_Text_GaveReward, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_GOT_WATTSON_REMATCH_REWARD
+	release
+	end
+MauvilleCity_Gym_EventScript_NoRoom::
+	msgbox MauvilleCity_Gym_Text_NoRoomForReward, MSGBOX_DEFAULT
+	closemessage
+	release
+	end
+
+MauvilleCity_Gym_Text_WattsonGiveRematchReward:
+	.string "Wahahahah!\p"
+	.string "You never fail to spark my excitement,\n"
+	.string "{PLAYER}!\p"
+	.string "As a token of appreciation and to\n"
+	.string "commemorate this electrifying battle,\l"
+	.string "I want you to have something special.$"
+
+MauvilleCity_Gym_Text_NoRoomForReward:
+	.string "Oh-ho! It seems your BAG is full!\n"
+	.string "Make some space, and I'll keep this\l"
+	.string "safe for you until you can claim it.$"
+
+MauvilleCity_Gym_Text_GaveReward:
+	.string "It's a nifty little item that could\n"
+	.string "change the way you train! Wahahah!$"
 
 MauvilleCity_Gym_EventScript_Switch1::
 	lockall
@@ -257,15 +314,19 @@ MauvilleCity_Gym_EventScript_GymStatue::
 	end
 
 MauvilleCity_Gym_Text_GymGuideAdvice:
-	.string "Hey, how's it going, CHAMPION-\n"
-	.string "bound {PLAYER}?\p"
+	.string "Hey, how's it going, CHAMP-\n"
+	.string "in making?\p"
 	.string "WATTSON, the LEADER of MAUVILLE\n"
 	.string "GYM, uses ELECTRIC-type POKéMON.\p"
-	.string "If you challenge him with WATER-type\n"
-	.string "POKéMON, he'll zap them! Bzzt!\p"
-	.string "And, he's put in switch-controlled\n"
-	.string "doors all over his GYM! Eccentric!\p"
-	.string "Hey, go for it!$"
+	.string "GROUND-types are your best bet\n"
+	.string "to beat him, but be careful!\p"
+	.string "WATTSON is very mindful of\n"
+	.string "this weakness.\p"
+	.string "It's rumored that he even bred a\n"
+	.string "POKéMON to learn a magic GRASS-move.\p"
+	.string "Come to think of it, GRASS-type might be\n"
+	.string "really useful for this fight!\p"
+	.string "Listen! You can do this!$"
 
 MauvilleCity_Gym_Text_GymGuidePostVictory:
 	.string "Whoa, you're electrifying!\n"

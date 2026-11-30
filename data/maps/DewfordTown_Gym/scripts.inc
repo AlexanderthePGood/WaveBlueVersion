@@ -1,6 +1,22 @@
 DewfordTown_Gym_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, DewfordTown_Gym_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, DewfordTown_Gym_OnFrame
 	.byte 0
+
+DewfordTown_Gym_OnFrame:
+	map_script_2 VAR_TEMP_1, 1, DewfordTown_Gym_EventScript_TryRematchReward
+	.2byte 0
+
+DewfordTown_Gym_EventScript_TryRematchReward::
+	setvar VAR_TEMP_1, 0
+	goto_if_set FLAG_GOT_BRAWLY_REMATCH_REWARD, DewfordTown_Gym_EventScript_TryRematchRewardEnd
+	setvar 0x8005, TRAINER_BRAWLY_3
+	special HasRematchBeenFought
+	goto_if_eq VAR_RESULT, TRUE, DewfordTown_Gym_EventScript_GiveRematchReward
+DewfordTown_Gym_EventScript_TryRematchRewardEnd::
+	ClearTrainerFlag TRAINER_BRAWLY_5
+	releaseall
+	end
 
 DewfordTown_Gym_OnTransition:
 	call DewfordTown_Gym_EventScript_SetFlashLevel
@@ -8,6 +24,8 @@ DewfordTown_Gym_OnTransition:
 
 DewfordTown_Gym_EventScript_SetFlashLevel::
 	goto_if_defeated TRAINER_BRAWLY_1, DewfordTown_Gym_EventScript_SetLightsOn
+	goto_if_defeated TRAINER_BRAWLY_1_2, DewfordTown_Gym_EventScript_SetLightsOn
+	goto_if_defeated TRAINER_BRAWLY_1_3, DewfordTown_Gym_EventScript_SetLightsOn
 	call DewfordTown_Gym_EventScript_CountTrainersDefeated
 	copyvar VAR_0x8001, VAR_0x8000
 	goto_if_eq VAR_0x8000, 0, DewfordTown_Gym_EventScript_SetFlashLevel7
@@ -118,9 +136,9 @@ DewfordTown_Gym_EventScript_CheckJocelyn::
 	goto_if_not_defeated TRAINER_JOCELYN, DewfordTown_Gym_EventScript_CheckLaura
 	addvar VAR_0x8000, 1
 DewfordTown_Gym_EventScript_CheckLaura::
-	goto_if_not_defeated TRAINER_LAURA, DewfordTown_Gym_EventScript_CheckBrenden
+	goto_if_not_defeated TRAINER_LAURA, DewfordTown_Gym_EventScript_CheckBrendan
 	addvar VAR_0x8000, 1
-DewfordTown_Gym_EventScript_CheckBrenden::
+DewfordTown_Gym_EventScript_CheckBrendan::
 	goto_if_not_defeated TRAINER_BRENDEN, DewfordTown_Gym_EventScript_CheckCristian
 	addvar VAR_0x8000, 1
 DewfordTown_Gym_EventScript_CheckCristian::
@@ -133,7 +151,18 @@ DewfordTown_Gym_EventScript_StopCountingTrainers::
 	return
 
 DewfordTown_Gym_EventScript_Brawly::
+	goto_if_set FLAG_DEFEATED_DEWFORD_GYM, DewfordTown_Gym_EventScript_DoBrawly1
+	goto_if_set FLAG_DEFEATED_LAVARIDGE_GYM, DewfordTown_Gym_EventScript_BeatFlannery
+	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, DewfordTown_Gym_EventScript_BeatWattson
+DewfordTown_Gym_EventScript_DoBrawly1::
 	trainerbattle_single TRAINER_BRAWLY_1, DewfordTown_Gym_Text_BrawlyIntro, DewfordTown_Gym_Text_BrawlyDefeat, DewfordTown_Gym_EventScript_BrawlyDefeated, NO_MUSIC
+	goto DewfordTown_Gym_EventScript_ContinueBrawly
+DewfordTown_Gym_EventScript_BeatWattson::
+	trainerbattle_single TRAINER_BRAWLY_1_2, DewfordTown_Gym_Text_BrawlyIntro, DewfordTown_Gym_Text_BrawlyDefeat, DewfordTown_Gym_EventScript_BrawlyDefeated, NO_MUSIC
+	goto DewfordTown_Gym_EventScript_ContinueBrawly
+DewfordTown_Gym_EventScript_BeatFlannery::
+	trainerbattle_single TRAINER_BRAWLY_1_3, DewfordTown_Gym_Text_BrawlyIntro, DewfordTown_Gym_Text_BrawlyDefeat, DewfordTown_Gym_EventScript_BrawlyDefeated, NO_MUSIC
+DewfordTown_Gym_EventScript_ContinueBrawly::
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, DewfordTown_Gym_EventScript_BrawlyRematch
 	goto_if_unset FLAG_RECEIVED_TM_BULK_UP, DewfordTown_Gym_EventScript_GiveBulkUp2
@@ -147,6 +176,9 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	msgbox DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis, MSGBOX_DEFAULT
+	settrainerflag TRAINER_BRAWLY_1
+	settrainerflag TRAINER_BRAWLY_1_2
+	settrainerflag TRAINER_BRAWLY_1_3
 	setflag FLAG_DEFEATED_DEWFORD_GYM
 	setflag FLAG_BADGE02_GET
 	addvar VAR_PETALBURG_GYM_STATE, 1
@@ -163,7 +195,6 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
 	delay 30
 	setflag FLAG_ENABLE_BRAWLY_MATCH_CALL
 	setvar VAR_ROXANNE_CALL_STEP_COUNTER, 0
-	setflag FLAG_ENABLE_ROXANNE_FIRST_CALL
 	release
 	end
 
@@ -183,9 +214,50 @@ DewfordTown_Gym_EventScript_GiveBulkUp2:
 	end
 
 DewfordTown_Gym_EventScript_BrawlyRematch::
+	goto_if_set FLAG_GOT_BRAWLY_REMATCH_REWARD, DewfordTown_Gym_EventScript_BrawlyRematchContinue
+	setvar 0x8005, TRAINER_BRAWLY_3
+	special HasRematchBeenFought
+	goto_if_eq VAR_RESULT, TRUE, DewfordTown_Gym_EventScript_GiveRematchReward
+DewfordTown_Gym_EventScript_BrawlyRematchContinue::
+	setvar VAR_TEMP_1, 1
 	trainerbattle_rematch_double TRAINER_BRAWLY_1, DewfordTown_Gym_Text_BrawlyPreRematch, DewfordTown_Gym_Text_BrawlyRematchDefeat, DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons
 	msgbox DewfordTown_Gym_Text_BrawlyPostRematch, MSGBOX_AUTOCLOSE
+	release
 	end
+DewfordTown_Gym_EventScript_GiveRematchReward::
+	msgbox DewfordTown_Gym_Text_BrawlyGiveRematchReward, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	giveitem ITEM_BRICK_PIECE, 1
+	waitfanfare
+	goto_if_eq VAR_RESULT, FALSE, DewfordTown_Gym_EventScript_NoRoom
+	msgbox DewfordTown_Gym_Text_GaveReward, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_GOT_BRAWLY_REMATCH_REWARD
+	release
+	end
+DewfordTown_Gym_EventScript_NoRoom::
+	msgbox DewfordTown_Gym_Text_NoRoomForReward, MSGBOX_DEFAULT
+	closemessage
+	release
+	end
+
+DewfordTown_Gym_Text_BrawlyGiveRematchReward:
+	.string "Whoa, {PLAYER}!\n"
+	.string "That was one intense match!\p"
+	.string "You've got some serious power behind\n"
+	.string "those moves.\p"
+	.string "To honor your strength, I want you to\n"
+	.string "have this BRICK PIECE.$"
+
+DewfordTown_Gym_Text_NoRoomForReward:
+	.string "Oh, looks like your BAG is too full.\p"
+	.string "Clear some space, and I'll hold onto\n"
+	.string "this for you until you come back.$"
+
+DewfordTown_Gym_Text_GaveReward:
+	.string "It's a fragment of an ancient relic,\n"
+	.string "just like the determination you've\l"
+	.string "shown in our battle!$"
 
 DewfordTown_Gym_EventScript_Takao::
 	trainerbattle_single TRAINER_TAKAO, DewfordTown_Gym_Text_TakaoIntro, DewfordTown_Gym_Text_TakaoDefeat, DewfordTown_Gym_EventScript_TakaoBrightenRoom
@@ -217,12 +289,12 @@ DewfordTown_Gym_EventScript_LauraBrightenRoom::
 	release
 	end
 
-DewfordTown_Gym_EventScript_Brenden::
-	trainerbattle_single TRAINER_BRENDEN, DewfordTown_Gym_Text_BrendenIntro, DewfordTown_Gym_Text_BrendenDefeat, DewfordTown_Gym_EventScript_BrendenBrightenRoom
-	msgbox DewfordTown_Gym_Text_BrendenPostBattle, MSGBOX_AUTOCLOSE
+DewfordTown_Gym_EventScript_Brendan::
+	trainerbattle_single TRAINER_BRENDEN, DewfordTown_Gym_Text_BrendanIntro, DewfordTown_Gym_Text_BrendanDefeat, DewfordTown_Gym_EventScript_BrendanBrightenRoom
+	msgbox DewfordTown_Gym_Text_BrendanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-DewfordTown_Gym_EventScript_BrendenBrightenRoom::
+DewfordTown_Gym_EventScript_BrendanBrightenRoom::
 	call DewfordTown_Gym_EventScript_BrightenRoom
 	release
 	end
@@ -235,6 +307,11 @@ DewfordTown_Gym_EventScript_Cristian::
 DewfordTown_Gym_EventScript_CristianBrightenRoom::
 	call DewfordTown_Gym_EventScript_BrightenRoom
 	release
+	end
+
+DewfordTown_Gym_EventScript_Kenji::
+	trainerbattle_single TRAINER_KENJI, DewfordTown_Gym_Text_KenjiIntro, DewfordTown_Gym_Text_KenjiDefeat
+	msgbox DewfordTown_Gym_Text_KenjiPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 DewfordTown_Gym_EventScript_Lilith::
@@ -289,17 +366,18 @@ DewfordTown_Gym_Text_GymGuideAdvice:
 	.string "FIGHTING-type POKéMON.\p"
 	.string "Going against him with NORMAL-type\n"
 	.string "POKéMON is asking for trouble.\p"
-	.string "FIGHTING POKéMON will lay a serious\n"
-	.string "smack down on NORMAL POKéMON,\l"
-	.string "so be careful!\p"
-	.string "What's worse, the GYM is as dark as\n"
-	.string "the ocean floor.\p"
-	.string "But it will get brighter after defeating\n"
-	.string "the TRAINERS in your way.\p"
-	.string "Hey, okay, go for it!$"
+	.string "FLYING-type and PSYCHIC-type will do\n"
+	.string "well, but they should still watch out!\p"
+	.string "His lead loves to go for the faint!\p"
+	.string "And while his ace might have short arms,\n"
+	.string "that doesn't mean it's weak!\p"
+	.string "It's got to be one of the hardest\n"
+	.string "hitting POKéMON in the league!\p"
+	.string "Defeat trainers to light the gym up!\n"
+	.string "You got this!$"
 
 DewfordTown_Gym_Text_GymGuidePostVictory:
-	.string "Whoah! It's turned too bright in here!\p"
+	.string "Whoah! It's turned so bright in here!\p"
 	.string "Your future is bright, too!$"
 
 DewfordTown_Gym_Text_TakaoIntro:
@@ -355,15 +433,15 @@ DewfordTown_Gym_Text_LilithPostBattle:
 	.string "You deserve to stay lost and end up\n"
 	.string "back at the entrance again!$"
 
-DewfordTown_Gym_Text_BrendenIntro:
+DewfordTown_Gym_Text_BrendanIntro:
 	.string "I'll show you the gumption of\n"
 	.string "a sailing man!$"
 
-DewfordTown_Gym_Text_BrendenDefeat:
+DewfordTown_Gym_Text_BrendanDefeat:
 	.string "How'd this happen?\n"
 	.string "It's not like me to lose this way!$"
 
-DewfordTown_Gym_Text_BrendenPostBattle:
+DewfordTown_Gym_Text_BrendanPostBattle:
 	.string "Oh, aye! You're worthy of seeing\n"
 	.string "our GYM LEADER.$"
 
@@ -378,6 +456,18 @@ DewfordTown_Gym_Text_CristianDefeat:
 DewfordTown_Gym_Text_CristianPostBattle:
 	.string "You win!\n"
 	.string "Go after that BADGE!$"
+
+DewfordTown_Gym_Text_KenjiIntro:
+	.string "You dare challenge me in the dark?\n"
+	.string "Let's see if your spirit shines bright!$"
+
+DewfordTown_Gym_Text_KenjiDefeat:
+	.string "Argh… My training\n"
+	.string "wasn't enough…$"
+
+DewfordTown_Gym_Text_KenjiPostBattle:
+	.string "Even in the dark, I sense your power.\n"
+	.string "You’ve earned the path forward.$"
 
 DewfordTown_Gym_Text_BrawlyIntro:
 	.string "I'm BRAWLY!\n"
@@ -401,7 +491,7 @@ DewfordTown_Gym_Text_ReceivedKnuckleBadge:
 
 DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
 	.string "The KNUCKLE BADGE makes all POKéMON\n"
-	.string "up to Level 30, even those you get in\l"
+	.string "up to Level 33, even those you get in\l"
 	.string "trades, obey without question.\p"
 	.string "And, you'll be able to use the HM move\n"
 	.string "FLASH outside of battle.\p"

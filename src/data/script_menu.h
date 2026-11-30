@@ -624,6 +624,16 @@ static const struct MenuAction MultichoiceList_UnusedSSTidal4[] =
     {gText_Exit},
 };
 
+static const struct MenuAction MultichoiceList_FossilPostGame[] =
+{
+    {COMPOUND_STRING("CLAW FOSSIL")},
+    {COMPOUND_STRING("ROOT FOSSIL")},
+    {COMPOUND_STRING("HELIX FOSSIL")},
+    {COMPOUND_STRING("DOME FOSSIL")},
+    {COMPOUND_STRING("OLD AMBER")},
+    {gText_Exit},
+};
+
 static const struct MenuAction MultichoiceList_Fossil[] =
 {
     {COMPOUND_STRING("CLAW FOSSIL")},
@@ -1229,6 +1239,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_UNUSED_SSTIDAL_3]           = MULTICHOICE(MultichoiceList_UnusedSSTidal3),
     [MULTI_UNUSED_SSTIDAL_4]           = MULTICHOICE(MultichoiceList_UnusedSSTidal4),
     [MULTI_FOSSIL]                     = MULTICHOICE(MultichoiceList_Fossil),
+    [MULTI_FOSSIL_POST_GAME]           = MULTICHOICE(MultichoiceList_FossilPostGame),
     [MULTI_YESNO]                      = MULTICHOICE(MultichoiceList_YesNo),
     [MULTI_FRONTIER_RULES]             = MULTICHOICE(MultichoiceList_FrontierRules),
     [MULTI_BATTLE_ARENA_RULES]         = MULTICHOICE(MultichoiceList_BattleArenaRules),

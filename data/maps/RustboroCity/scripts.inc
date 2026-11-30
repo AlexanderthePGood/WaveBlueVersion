@@ -63,6 +63,11 @@ RustboroCity_EventScript_ScientistAddMatchCall::
 	applymovement LOCALID_RUSTBORO_SCIENTIST, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
 	msgbox RustboroCity_Text_AddedMatchCallPleaseCallMrStone, MSGBOX_DEFAULT
+	msgbox RustboroCity_Text_PokenavTutorialSkip, MSGBOX_YESNO
+	setflag FLAG_ADDED_MATCH_CALL_TO_POKENAV
+	switch VAR_RESULT
+	case YES, RustboroCity_EventScript_EndMatchCallTutorial
+	msgbox RustboroCity_Text_PokenavTutorialStart, MSGBOX_DEFAULT
 	closemessage
 	delay 20
 	goto RustboroCity_EventScript_MatchCallTutorial
@@ -74,7 +79,6 @@ RustboroCity_EventScript_PleaseSelectPokenav::
 	goto RustboroCity_EventScript_MatchCallTutorial
 
 RustboroCity_EventScript_MatchCallTutorial::
-	setflag FLAG_ADDED_MATCH_CALL_TO_POKENAV
 	special ScriptMenu_CreateStartMenuForPokenavTutorial
 	switch VAR_RESULT
 	case 0, RustboroCity_EventScript_PleaseSelectPokenav
@@ -86,6 +90,9 @@ RustboroCity_EventScript_MatchCallTutorial::
 	case 7, RustboroCity_EventScript_PleaseSelectPokenav
 	case MULTI_B_PRESSED, RustboroCity_EventScript_PleaseSelectPokenav
 	special OpenPokenavForTutorial
+	waitstate
+RustboroCity_EventScript_EndMatchCallTutorial:
+	setflag FLAG_ENABLE_MR_STONE_POKENAV
 	delay 20
 	msgbox RustboroCity_Text_IdBetterGetBackToWork, MSGBOX_DEFAULT
 	closemessage
@@ -836,8 +843,8 @@ RustboroCity_EventScript_MayEncounter::
 	closemessage
 	delay 30
 	setflag FLAG_ENABLE_RIVAL_MATCH_CALL
+	setflag FLAG_REGISTER_RIVAL_POKENAV
 	setvar VAR_RUSTBORO_CITY_STATE, 8
-	setvar VAR_ROUTE104_STATE, 2
 	setvar VAR_0x8008, 0
 	msgbox RustboroCity_Text_MayPassedBrineyWantToBattle, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, RustboroCity_EventScript_BattleMay
@@ -876,18 +883,21 @@ RustboroCity_EventScript_RestoreBgm::
 RustboroCity_EventScript_BattleMayTreecko::
 	trainerbattle_no_intro TRAINER_MAY_RUSTBORO_TREECKO, RustboroCity_Text_MayDefeat
 	setflag FLAG_DEFEATED_RIVAL_RUSTBORO
+	setvar VAR_ROUTE104_STATE, 2
 	goto RustboroCity_EventScript_MayBrineyHint
 	end
 
 RustboroCity_EventScript_BattleMayTorchic::
 	trainerbattle_no_intro TRAINER_MAY_RUSTBORO_TORCHIC, RustboroCity_Text_MayDefeat
 	setflag FLAG_DEFEATED_RIVAL_RUSTBORO
+	setvar VAR_ROUTE104_STATE, 2
 	goto RustboroCity_EventScript_MayBrineyHint
 	end
 
 RustboroCity_EventScript_BattleMayMudkip::
 	trainerbattle_no_intro TRAINER_MAY_RUSTBORO_MUDKIP, RustboroCity_Text_MayDefeat
 	setflag FLAG_DEFEATED_RIVAL_RUSTBORO
+	setvar VAR_ROUTE104_STATE, 2
 	goto RustboroCity_EventScript_MayBrineyHint
 	end
 
@@ -904,8 +914,8 @@ RustboroCity_EventScript_BrendanEncounter::
 	closemessage
 	delay 30
 	setflag FLAG_ENABLE_RIVAL_MATCH_CALL
+	setflag FLAG_REGISTER_RIVAL_POKENAV
 	setvar VAR_RUSTBORO_CITY_STATE, 8
-	setvar VAR_ROUTE104_STATE, 2
 	msgbox RustboroCity_Text_BrendanPassedBrineyWantToBattle, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, RustboroCity_EventScript_BattleBrendan
 	msgbox RustboroCity_Text_BrendanNoConfidenceInPokemon, MSGBOX_DEFAULT
@@ -937,18 +947,21 @@ RustboroCity_EventScript_BrendanBrineyHint::
 RustboroCity_EventScript_BattleBrendanTreecko::
 	trainerbattle_no_intro TRAINER_BRENDAN_RUSTBORO_TREECKO, RustboroCity_Text_BrendanDefeat
 	setflag FLAG_DEFEATED_RIVAL_RUSTBORO
+	setvar VAR_ROUTE104_STATE, 2
 	goto RustboroCity_EventScript_BrendanBrineyHint
 	end
 
 RustboroCity_EventScript_BattleBrendanTorchic::
 	trainerbattle_no_intro TRAINER_BRENDAN_RUSTBORO_TORCHIC, RustboroCity_Text_BrendanDefeat
 	setflag FLAG_DEFEATED_RIVAL_RUSTBORO
+	setvar VAR_ROUTE104_STATE, 2
 	goto RustboroCity_EventScript_BrendanBrineyHint
 	end
 
 RustboroCity_EventScript_BattleBrendanMudkip::
 	trainerbattle_no_intro TRAINER_BRENDAN_RUSTBORO_MUDKIP, RustboroCity_Text_BrendanDefeat
 	setflag FLAG_DEFEATED_RIVAL_RUSTBORO
+	setvar VAR_ROUTE104_STATE, 2
 	goto RustboroCity_EventScript_BrendanBrineyHint
 	end
 
@@ -1170,7 +1183,9 @@ RustboroCity_Text_MayMrBrineyHint:
 	.string "I just passed…\p"
 	.string "{PLAYER}{KUN}, you just moved here so you\n"
 	.string "might not know this, but MR. BRINEY\l"
-	.string "was once a revered seafarer.$"
+	.string "was once a revered seafarer.\p"
+	.string "I'm going to stick around RUSTBORO\n"
+    .string "for a while and look for more POKéMON.$"
 
 RustboroCity_Text_BrendanHiLetsRegister:
 	.string "BRENDAN: Oh, hey, {PLAYER}!\p"
@@ -1216,7 +1231,9 @@ RustboroCity_Text_BrendanMrBrineyHint:
 	.string "MR. BRINEY? The guy I just passed?\p"
 	.string "I bet you didn't know this, since you\n"
 	.string "just moved here, {PLAYER}, but\l"
-	.string "MR. BRINEY was once a great sailor.$"
+	.string "MR. BRINEY was once a great sailor.\p"
+	.string "I'm going to stick around RUSTBORO\n"
+    .string "for a while and look for more POKéMON.$"
 
 RustboroCity_Text_TunnelNearingCompletion:
 	.string "“Timesaving tunnel nearing\n"
@@ -1268,7 +1285,13 @@ RustboroCity_Text_AddedMatchCallPleaseCallMrStone:
 	.string "you can chat with people who have\l"
 	.string "been registered in your POKéNAV.\p"
 	.string "{PLAYER}, our PRESIDENT STONE should\n"
-	.string "be registered in your POKéNAV.\p"
+	.string "be registered in your POKéNAV.$"
+
+RustboroCity_Text_PokenavTutorialSkip:
+	.string "Do you already know how to use\n"
+	.string "MATCH CALL?$"
+
+RustboroCity_Text_PokenavTutorialStart:
 	.string "Test it out.\n"
 	.string "Please give our PRESIDENT a call.$"
 

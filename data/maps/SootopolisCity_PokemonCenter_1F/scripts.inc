@@ -25,7 +25,12 @@ SootopolisCity_PokemonCenter_1F_EventScript_Gentleman::
 	end
 
 SootopolisCity_PokemonCenter_1F_EventScript_GentlemanNoLegendaries::
+	goto_if_set FLAG_IS_CHAMPION, SootopolisCity_PokemonCenter_1F_EventScript_GentlemanNoLegendaries2
 	msgbox SootopolisCity_PokemonCenter_1F_Text_WallaceToughestInHoenn, MSGBOX_DEFAULT
+	release
+	end
+SootopolisCity_PokemonCenter_1F_EventScript_GentlemanNoLegendaries2::
+	msgbox SootopolisCity_PokemonCenter_1F_Text_WallaceToughestInHoenn2, MSGBOX_DEFAULT
 	release
 	end
 
@@ -44,11 +49,16 @@ SootopolisCity_PokemonCenter_1F_EventScript_WomanNoLegendaries::
 	end
 
 SootopolisCity_PokemonCenter_1F_Text_WallaceToughestInHoenn:
+	.string "WALLACE is the leader of this town's\n"
+	.string "GYM, and he's one of the toughest\l"
+	.string "TRAINERS in the whole HOENN region.$"
+
+SootopolisCity_PokemonCenter_1F_Text_WallaceToughestInHoenn2:
 	.string "WALLACE is rumored to be the toughest\n"
 	.string "TRAINER in the whole HOENN region.\p"
-	.string "This town's GYM is led by the TRAINER\n"
-	.string "who taught WALLACE.\p"
-	.string "But the ELITE FOUR… They're said to be\n"
+	.string "There's another trainer, JUAN\n"
+	.string "who mentored WALLACE.\p"
+	.string "The ELITE FOUR are said to be\n"
 	.string "even stronger than WALLACE's mentor.\p"
 	.string "How strong could they be?$"
 

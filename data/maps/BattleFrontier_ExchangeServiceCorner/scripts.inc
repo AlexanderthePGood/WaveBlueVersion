@@ -24,7 +24,8 @@ BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize::
 	goto_if_eq VAR_TEMP_2, EXCHANGE_CORNER_DECOR1_CLERK, BattleFrontier_ExchangeServiceCorner_EventScript_ChooseDecor1
 	goto_if_eq VAR_TEMP_2, EXCHANGE_CORNER_DECOR2_CLERK, BattleFrontier_ExchangeServiceCorner_EventScript_ChooseDecor2
 	goto_if_eq VAR_TEMP_2, EXCHANGE_CORNER_VITAMIN_CLERK, BattleFrontier_ExchangeServiceCorner_EventScript_ChooseVitamin
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_ChooseHoldItem
+	goto_if_eq VAR_TEMP_2, EXCHANGE_CORNER_HOLD_ITEM_CLERK, BattleFrontier_ExchangeServiceCorner_EventScript_ChooseHoldItem
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_ChooseBerry
 	end
 
 BattleFrontier_ExchangeServiceCorner_EventScript_TryGivePrize::
@@ -62,7 +63,8 @@ BattleFrontier_ExchangeServiceCorner_EventScript_TryGiveItem::
 	playse SE_SHOP
 	msgbox BattleFrontier_ExchangeServiceCorner_Text_HereIsYourPrize, MSGBOX_DEFAULT
 	goto_if_eq VAR_TEMP_2, EXCHANGE_CORNER_VITAMIN_CLERK, BattleFrontier_ExchangeServiceCorner_EventScript_ChooseVitamin
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_ChooseHoldItem
+	goto_if_eq VAR_TEMP_2, EXCHANGE_CORNER_HOLD_ITEM_CLERK, BattleFrontier_ExchangeServiceCorner_EventScript_ChooseHoldItem
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_ChooseBerry
 	end
 
 BattleFrontier_ExchangeServiceCorner_EventScript_BagFull::
@@ -111,7 +113,7 @@ BattleFrontier_ExchangeServiceCorner_EventScript_KissPoster::
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor1
 
 BattleFrontier_ExchangeServiceCorner_EventScript_KissCushion::
-	setitemandprice DECOR_KISS_CUSHION, 32
+	setitemandprice DECOR_KISS_CUSHION, 16
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor1
 
 BattleFrontier_ExchangeServiceCorner_EventScript_SmoochumDoll::
@@ -119,31 +121,31 @@ BattleFrontier_ExchangeServiceCorner_EventScript_SmoochumDoll::
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor1
 
 BattleFrontier_ExchangeServiceCorner_EventScript_TogepiDoll::
-	setitemandprice DECOR_TOGEPI_DOLL, 48
+	setitemandprice DECOR_TOGEPI_DOLL, 32
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor1
 
 BattleFrontier_ExchangeServiceCorner_EventScript_MeowthDoll::
-	setitemandprice DECOR_MEOWTH_DOLL, 48
+	setitemandprice DECOR_MEOWTH_DOLL, 32
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor1
 
 BattleFrontier_ExchangeServiceCorner_EventScript_ClefairyDoll::
-	setitemandprice DECOR_CLEFAIRY_DOLL, 48
+	setitemandprice DECOR_CLEFAIRY_DOLL, 32
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor1
 
 BattleFrontier_ExchangeServiceCorner_EventScript_DittoDoll::
-	setitemandprice DECOR_DITTO_DOLL, 48
+	setitemandprice DECOR_DITTO_DOLL, 32
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor1
 
 BattleFrontier_ExchangeServiceCorner_EventScript_CyndaquilDoll::
-	setitemandprice DECOR_CYNDAQUIL_DOLL, 80
+	setitemandprice DECOR_CYNDAQUIL_DOLL, 40
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor1
 
 BattleFrontier_ExchangeServiceCorner_EventScript_ChikoritaDoll::
-	setitemandprice DECOR_CHIKORITA_DOLL, 80
+	setitemandprice DECOR_CHIKORITA_DOLL, 40
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor1
 
 BattleFrontier_ExchangeServiceCorner_EventScript_TotodileDoll::
-	setitemandprice DECOR_TOTODILE_DOLL, 80
+	setitemandprice DECOR_TOTODILE_DOLL, 40
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor1
 
 BattleFrontier_ExchangeServiceCorner_EventScript_DecorClerk2::
@@ -177,23 +179,23 @@ BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor2::
 	end
 
 BattleFrontier_ExchangeServiceCorner_EventScript_LaprasDoll::
-	setitemandprice DECOR_LAPRAS_DOLL, 128
+	setitemandprice DECOR_LAPRAS_DOLL, 80
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor2
 
 BattleFrontier_ExchangeServiceCorner_EventScript_SnorlaxDoll::
-	setitemandprice DECOR_SNORLAX_DOLL, 128
+	setitemandprice DECOR_SNORLAX_DOLL, 80
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor2
 
 BattleFrontier_ExchangeServiceCorner_EventScript_VenusaurDoll::
-	setitemandprice DECOR_VENUSAUR_DOLL, 256
+	setitemandprice DECOR_VENUSAUR_DOLL, 100
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor2
 
 BattleFrontier_ExchangeServiceCorner_EventScript_CharizardDoll::
-	setitemandprice DECOR_CHARIZARD_DOLL, 256
+	setitemandprice DECOR_CHARIZARD_DOLL, 100
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor2
 
 BattleFrontier_ExchangeServiceCorner_EventScript_BlastoiseDoll::
-	setitemandprice DECOR_BLASTOISE_DOLL, 256
+	setitemandprice DECOR_BLASTOISE_DOLL, 100
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor2
 
 BattleFrontier_ExchangeServiceCorner_EventScript_VitaminClerk::
@@ -216,7 +218,8 @@ BattleFrontier_ExchangeServiceCorner_EventScript_ChooseVitamin::
 	case 3, BattleFrontier_ExchangeServiceCorner_EventScript_Zinc
 	case 4, BattleFrontier_ExchangeServiceCorner_EventScript_Carbos
 	case 5, BattleFrontier_ExchangeServiceCorner_EventScript_HPUp
-	case 6, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
+	case 6, BattleFrontier_ExchangeServiceCorner_EventScript_RareCandy
+	case 7, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
 	case MULTI_B_PRESSED, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
 	end
 
@@ -251,6 +254,10 @@ BattleFrontier_ExchangeServiceCorner_EventScript_HPUp::
 	setitemandprice ITEM_HP_UP, 1
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseVitamin
 
+BattleFrontier_ExchangeServiceCorner_EventScript_RareCandy::
+	setitemandprice ITEM_RARE_CANDY, 24
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseVitamin
+
 
 BattleFrontier_ExchangeServiceCorner_EventScript_HoldItemClerk::
 	lock
@@ -275,7 +282,8 @@ BattleFrontier_ExchangeServiceCorner_EventScript_ChooseHoldItem::
 	case 6, BattleFrontier_ExchangeServiceCorner_EventScript_KingsRock
 	case 7, BattleFrontier_ExchangeServiceCorner_EventScript_FocusBand
 	case 8, BattleFrontier_ExchangeServiceCorner_EventScript_ScopeLens
-	case 9, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
+	case 9, BattleFrontier_ExchangeServiceCorner_EventScript_MetalCoat
+	case 10, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
 	case MULTI_B_PRESSED, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
 	end
 
@@ -322,6 +330,10 @@ BattleFrontier_ExchangeServiceCorner_EventScript_ScopeLens::
 	setitemandprice ITEM_SCOPE_LENS, 64
 	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
 
+BattleFrontier_ExchangeServiceCorner_EventScript_MetalCoat::
+	setitemandprice ITEM_METAL_COAT, 64
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
+
 BattleFrontier_ExchangeServiceCorner_EventScript_Man::
 	msgbox BattleFrontier_ExchangeServiceCorner_Text_GoGetYourOwnDoll, MSGBOX_NPC
 	end
@@ -343,6 +355,86 @@ BattleFrontier_ExchangeServiceCorner_EventScript_RichBoy::
 BattleFrontier_ExchangeServiceCorner_EventScript_Girl::
 	msgbox BattleFrontier_ExchangeServiceCorner_Text_MoreBattlePointsForRecord, MSGBOX_NPC
 	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_BerryClerk::
+	lock
+	faceplayer
+	setvar VAR_TEMP_2, EXCHANGE_CORNER_BERRY_CLERK
+	call BattleFrontier_ExchangeServiceCorner_EventScript_ClerkWelcome
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_ChooseBerry
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_ChooseBerry::
+	setvar VAR_0x8004, SCROLL_MULTI_BF_EXCHANGE_CORNER_BERRY_VENDOR
+	special ShowFrontierExchangeCornerItemIconWindow
+	special ShowScrollableMultichoice
+	special CloseFrontierExchangeCornerItemIconWindow
+	switch VAR_RESULT
+	case 0, BattleFrontier_ExchangeServiceCorner_EventScript_Liechi
+	case 1, BattleFrontier_ExchangeServiceCorner_EventScript_Ganlon
+	case 2, BattleFrontier_ExchangeServiceCorner_EventScript_Salac
+	case 3, BattleFrontier_ExchangeServiceCorner_EventScript_Petaya
+	case 4, BattleFrontier_ExchangeServiceCorner_EventScript_Apicot
+	case 5, BattleFrontier_ExchangeServiceCorner_EventScript_Pomeg
+	case 6, BattleFrontier_ExchangeServiceCorner_EventScript_Kelpsy
+	case 7, BattleFrontier_ExchangeServiceCorner_EventScript_Qualot
+	case 8, BattleFrontier_ExchangeServiceCorner_EventScript_Hondew
+	case 9, BattleFrontier_ExchangeServiceCorner_EventScript_Grepa
+	case 10, BattleFrontier_ExchangeServiceCorner_EventScript_Tamato
+	case 11, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
+	case MULTI_B_PRESSED, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseBerry::
+	bufferitemname STR_VAR_1, VAR_0x8009
+	msgbox BattleFrontier_ExchangeServiceCorner_Text_ConfirmPurchase, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, BattleFrontier_ExchangeServiceCorner_EventScript_ChooseBerry
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_Liechi::
+	setitemandprice ITEM_LIECHI_BERRY, 48
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseBerry
+
+BattleFrontier_ExchangeServiceCorner_EventScript_Ganlon::
+	setitemandprice ITEM_GANLON_BERRY, 48
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseBerry
+
+BattleFrontier_ExchangeServiceCorner_EventScript_Salac::
+	setitemandprice ITEM_SALAC_BERRY, 48
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseBerry
+
+BattleFrontier_ExchangeServiceCorner_EventScript_Petaya::
+	setitemandprice ITEM_PETAYA_BERRY, 48
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseBerry
+
+BattleFrontier_ExchangeServiceCorner_EventScript_Apicot::
+	setitemandprice ITEM_APICOT_BERRY, 48
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseBerry
+
+BattleFrontier_ExchangeServiceCorner_EventScript_Pomeg::
+	setitemandprice ITEM_POMEG_BERRY, 3
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseBerry
+
+BattleFrontier_ExchangeServiceCorner_EventScript_Kelpsy::
+	setitemandprice ITEM_KELPSY_BERRY, 3
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseBerry
+
+BattleFrontier_ExchangeServiceCorner_EventScript_Qualot::
+	setitemandprice ITEM_QUALOT_BERRY, 3
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseBerry
+
+BattleFrontier_ExchangeServiceCorner_EventScript_Hondew::
+	setitemandprice ITEM_HONDEW_BERRY, 3
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseBerry
+
+BattleFrontier_ExchangeServiceCorner_EventScript_Grepa::
+	setitemandprice ITEM_GREPA_BERRY, 3
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseBerry
+
+BattleFrontier_ExchangeServiceCorner_EventScript_Tamato::
+	setitemandprice ITEM_TAMATO_BERRY, 3
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseBerry
 
 BattleFrontier_ExchangeServiceCorner_Text_WelcomePleaseChoosePrize:
 	.string "Hello, this is the EXCHANGE SERVICE\n"
@@ -517,3 +609,55 @@ BattleFrontier_ExchangeServiceCorner_Text_FocusBandDesc::
 BattleFrontier_ExchangeServiceCorner_Text_ScopeLensDesc::
 	.string "A hold item that raises the\n"
 	.string "critical-hit rate.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_MetalCoatDesc::
+	.string "A hold item that raises the\n"
+	.string "power of STEEL-type moves.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_RareCandyDesc::
+	.string "A candy that instantly raises\n"
+	.string "the level of a Pokémon by 1.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_LiechiDesc::
+	.string "A hold item that boosts Attack\n"
+	.string "in a pinch.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_GanlonDesc::
+	.string "A hold item that boosts Defense\n"
+	.string "in a pinch.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_SalacDesc::
+	.string "A hold item that boosts Speed\n"
+	.string "in a pinch.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_PetayaDesc::
+	.string "A hold item that boosts Sp. Atk\n"
+	.string "in a pinch.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_ApicotDesc::
+	.string "A hold item that boosts Sp. Def\n"
+	.string "in a pinch.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_PomegDesc::
+	.string "A berry that lowers a POKéMON's\n"
+	.string "HP Effort Points.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_KelpsyDesc::
+	.string "A berry that lowers a POKéMON's\n"
+	.string "Attack Effort Points.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_QualotDesc::
+	.string "A berry that lowers a POKéMON's\n"
+	.string "Defense Effort Points.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_HondewDesc::
+	.string "A berry that lowers a POKéMON's\n"
+	.string "Sp. Atk Effort Points.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_GrepaDesc::
+	.string "A berry that lowers a POKéMON's\n"
+	.string "Sp. Def Effort Points.$"
+
+BattleFrontier_ExchangeServiceCorner_Text_TamatoDesc::
+	.string "A berry that lowers a POKéMON's\n"
+	.string "Speed Effort Points.$"

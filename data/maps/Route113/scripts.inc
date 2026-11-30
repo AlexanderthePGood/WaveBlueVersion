@@ -5,7 +5,13 @@ Route113_MapScripts::
 
 Route113_OnResume:
 	setstepcallback STEP_CB_ASH
+	call Route113_CheckGetAshSample
 	end
+
+Route113_CheckGetAshSample::
+	goto_if_unset FLAG_STARTED_ASH_SAMPLE, Common_EventScript_NopReturn
+	setflag FLAG_GOT_ASH_SAMPLE
+	return
 
 Route113_OnTransition:
 	clearflag FLAG_FORCE_MIRAGE_TOWER_VISIBLE
@@ -155,10 +161,12 @@ Route113_Text_RouteSignFallarbor:
 
 Route113_Text_TrainerTipsRegisterKeyItems:
 	.string "TRAINER TIPS\p"
-	.string "You may register one of the KEY ITEMS\n"
-	.string "in your BAG as SELECT.\p"
-	.string "Simply press SELECT to use\n"
-	.string "the registered item conveniently.$"
+	.string "Abilities don't just change the course\n"
+	.string "of battle, some can have effects\l"
+	.string "outside battle too.\p"
+	.string "A prepared trainer can use these\n"
+	.string "abilities to find rare POKéMON and\l"
+	.string "items, or even get more phone calls.$"
 
 Route113_Text_GlassWorkshopSign:
 	.string "GLASS WORKSHOP\n"

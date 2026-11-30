@@ -576,6 +576,45 @@ Route106_Text_NedPostBattle:
 	.string "Oh, no! I've got this feeling I'll hook\n"
 	.string "a big one!$"
 
+Route106_Text_TullyIntro:
+	.string "The sea is full of mysteries…\n"
+	.string "Will you be one of them?$"
+
+Route106_Text_TullyDefeated:
+	.string "Looks like you reeled me in…\n"
+	.string "Hook, line, and sinker!$"
+
+Route106_Text_TullyPostBattle:
+	.string "Even the best fishermen lose a catch now\n"
+	.string "and then. You’re a real challenge!$"
+
+GraniteCaveB1F_Text_DanielIntro:
+	.string "The rugged path ahead tests both\n"
+	.string "your strength and endurance!\p"
+	.string "Are you ready to face the mountain?$"
+
+GraniteCaveB1F_Text_DanielDefeated:
+	.string "Whoo…\n"
+	.string "You’re as solid as a boulder!$"
+
+GraniteCaveB1F_Text_DanielPostBattle:
+	.string "You’ve got the spirit of a true\n"
+	.string "adventurer!\p"
+	.string "Keep climbing, and you’ll reach the peak!$"
+
+GraniteCaveB2F_Text_TobinIntro:
+	.string "GRANITE CAVE’s secrets are for those\n"
+	.string "who dare to dig deep!\p"
+	.string "Let’s see how far you can go!$"
+
+GraniteCaveB2F_Text_TobinDefeated:
+	.string "Whoa… The earth shook beneath me!\n"
+	.string "You're unstoppable!$"
+
+GraniteCaveB2F_Text_TobinPostBattle:
+	.string "Not bad, kid! You’ve got the\n"
+	.string "makings of a true spelunker!$"
+
 Route106_Text_DouglasIntro:
 	.string "Hahahah! I'm a lousy runner, but in\n"
 	.string "the water you can't catch me!$"
@@ -4780,17 +4819,19 @@ Route134_Text_HudsonPostBattle:
 	.string "My buddy's a timid fellow, so I'm\n"
 	.string "worried about him.$"
 
-VSSeeker_Text_BatteryNotChargedNeedXSteps::
-	.string "The battery isn't charged enough.\p"
-	.string "No. of steps required to fully\n"
-	.string "charge the battery: {STR_VAR_1}{PAUSE_UNTIL_PRESS}$"
+MossdeepCity_SpaceCenter_2F_Text_CourtneyIntro:
+	.string "Ahahahaha!\p"
+	.string "You're going to meddle in TEAM MAGMA's\n"
+	.string "affairs?\p"
+	.string "You're either absolutely fearless,\n"
+	.string "simply ignorant, or both!\p"
+	.string "You're so cute, you're disgusting!\n"
+	.string "I'll put you down, kiddy!$"
 
-VSSeeker_Text_NoTrainersWithinRange::
-	.string "There are no Trainers within range\n"
-	.string "who can battle…\p"
-	.string "The VS Seeker was turned off.{PAUSE_UNTIL_PRESS}$"
+MossdeepCity_SpaceCenter_2F_Text_CourtneyDefeated:
+	.string "Ahahahaha!\n"
+	.string "You're disgustingly strong!$"
 
-VSSeeker_Text_TrainersNotReady::
-	.string "The other Trainers don't appear\n"
-	.string "to be ready for battle.\p"
-	.string "Let's wait till later.{PAUSE_UNTIL_PRESS}$"
+MossdeepCity_SpaceCenter_2F_Text_CourtneyPostBattle:
+	.string "Ahahahaha!\n"
+	.string "We got meddled with unexpectedly!$"

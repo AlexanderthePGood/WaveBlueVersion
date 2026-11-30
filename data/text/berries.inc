@@ -109,6 +109,10 @@ Route123_BerryMastersHouse_Text_DoneForToday:
 	.string "Come again another day.\p"
 	.string "Let flowers fill the world!$"
 
+Route123_BerryMastersHouse_Text_ComeAgain:
+	.string "Come again.\p"
+	.string "Let flowers fill the world!$"
+
 Route123_BerryMastersHouse_Text_HeardAGoodSayingLately:
 	.string "The way my husband grows BERRIES,\n"
 	.string "oh, he's the best in the world.\p"
@@ -194,10 +198,8 @@ Route104_PrettyPetalFlowerShop_Text_ImGrowingFlowers:
 Route104_PrettyPetalFlowerShop_Text_MachineMixesBerries:
 	.string "You can plant a BERRY and grow it big,\n"
 	.string "or you can make a POKéMON hold it.\p"
-	.string "But now they have a machine that mixes\n"
-	.string "up different BERRIES and makes candies\l"
-	.string "for POKéMON.\p"
-	.string "I want some candy, too.$"
+	.string "Oh, by the way, would you like to buy\n"
+    .string "some BERRIES? We have a few for sale!$"
 
 SootopolisCity_Text_NameIsKiriHaveOneOfThese:
 	.string "Hi, what's your name?\p"

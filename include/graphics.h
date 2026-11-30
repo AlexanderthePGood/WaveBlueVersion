@@ -581,6 +581,8 @@ extern const u16 gItemIconPalette_Pearl[];
 extern const u32 gItemIcon_BigPearl[];
 extern const u32 gItemIcon_PearlString[];
 extern const u16 gItemIconPalette_PearlString[];
+extern const u32 gItemIcon_BrickPiece[];
+extern const u16 gItemIconPalette_BrickPiece[];
 extern const u32 gItemIcon_StarPiece[];
 extern const u16 gItemIconPalette_Star[];
 extern const u16 gItemIconPalette_CometShard[];

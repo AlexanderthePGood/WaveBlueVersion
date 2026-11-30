@@ -23,7 +23,36 @@ Route123_BerryMastersHouse_EventScript_BerryMaster::
 	end
 
 Route123_BerryMastersHouse_EventScript_ReceivedBerryToday::
+	goto_if_set FLAG_IS_CHAMPION, Route123_BerryMastersHouse_EventScript_BerryShop
 	msgbox Route123_BerryMastersHouse_Text_DoneForToday, MSGBOX_DEFAULT
+	release
+	end
+
+Route123_BerryMastersHouse_EventScript_BerryShop::
+	message gText_PlayerWhatCanIDoForYou
+	waitmessage
+	pokemart Route123_BerryMastersHouse_Pokemart_BerryShop
+	msgbox Route123_BerryMastersHouse_Text_ComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+Route123_BerryMastersHouse_Pokemart_BerryShop:
+	.2byte ITEM_FIGY_BERRY
+	.2byte ITEM_WIKI_BERRY
+	.2byte ITEM_MAGO_BERRY
+	.2byte ITEM_AGUAV_BERRY
+	.2byte ITEM_IAPAPA_BERRY
+	.2byte ITEM_RAZZ_BERRY
+	.2byte ITEM_BLUK_BERRY
+	.2byte ITEM_NANAB_BERRY
+	.2byte ITEM_WEPEAR_BERRY
+	.2byte ITEM_PINAP_BERRY
+	.2byte ITEM_CORNN_BERRY
+	.2byte ITEM_MAGOST_BERRY
+	.2byte ITEM_RABUTA_BERRY
+	.2byte ITEM_NOMEL_BERRY
+	.2byte ITEM_NONE
 	release
 	end
 
@@ -33,12 +62,7 @@ Route123_BerryMastersHouse_EventScript_BerryMastersWife::
 	dotimebasedevents
 	goto_if_set FLAG_DAILY_BERRY_MASTERS_WIFE, Route123_BerryMastersHouse_EventScript_ReceivedWifeBerryToday
 	msgbox Route123_BerryMastersHouse_Text_HeardAGoodSayingLately, MSGBOX_DEFAULT
-	setvar VAR_0x8004, EASY_CHAT_TYPE_GOOD_SAYING
-	call Common_ShowEasyChatScreen
-	lock
-	faceplayer
-	goto_if_eq VAR_RESULT, TRUE, Route123_BerryMastersHouse_EventScript_GavePhrase
-	goto_if_eq VAR_RESULT, FALSE, Route123_BerryMastersHouse_EventScript_CancelPhrase
+	goto Route123_BerryMastersHouse_EventScript_GavePhrase
 	end
 
 Route123_BerryMastersHouse_EventScript_CancelPhrase::
@@ -48,12 +72,18 @@ Route123_BerryMastersHouse_EventScript_CancelPhrase::
 	end
 
 Route123_BerryMastersHouse_EventScript_GavePhrase::
-	goto_if_eq VAR_0x8004, NOT_SPECIAL_PHRASE, Route123_BerryMastersHouse_EventScript_GiveNormalBerry
-	goto_if_eq VAR_0x8004, PHRASE_GREAT_BATTLE, Route123_BerryMastersHouse_EventScript_GiveSpelonBerry
-	goto_if_eq VAR_0x8004, PHRASE_CHALLENGE_CONTEST, Route123_BerryMastersHouse_EventScript_GivePamtreBerry
-	goto_if_eq VAR_0x8004, PHRASE_OVERWHELMING_LATIAS, Route123_BerryMastersHouse_EventScript_GiveWatmelBerry
-	goto_if_eq VAR_0x8004, PHRASE_COOL_LATIOS, Route123_BerryMastersHouse_EventScript_GiveDurinBerry
-	goto_if_eq VAR_0x8004, PHRASE_SUPER_HUSTLE, Route123_BerryMastersHouse_EventScript_GiveBelueBerry
+	goto_if_set FLAG_ENCOUNTERED_ROAMING_LATI, Route123_BerryMastersHouse_EventScript_EncounteredLatiasOrLatios
+	goto_if_set FLAG_IS_CHAMPION, Route123_BerryMastersHouse_EventScript_IsChampion
+	goto Route123_BerryMastersHouse_EventScript_GiveNormalBerry
+
+Route123_BerryMastersHouse_EventScript_EncounteredLatiasOrLatios:: @ have to be champion for this
+	goto_if_unset FLAG_RECEIVED_WATMEL_BERRY, Route123_BerryMastersHouse_EventScript_GiveWatmelBerry
+	goto_if_unset FLAG_RECEIVED_DURIN_BERRY, Route123_BerryMastersHouse_EventScript_GiveDurinBerry
+Route123_BerryMastersHouse_EventScript_IsChampion::
+	goto_if_unset FLAG_RECEIVED_SPELON_BERRY, Route123_BerryMastersHouse_EventScript_GiveSpelonBerry
+	goto_if_unset FLAG_RECEIVED_PAMTRE_BERRY, Route123_BerryMastersHouse_EventScript_GivePamtreBerry
+	goto_if_unset FLAG_RECEIVED_BELUE_BERRY, Route123_BerryMastersHouse_EventScript_GiveBelueBerry
+	goto Route123_BerryMastersHouse_EventScript_GiveNormalBerry
 	end
 
 Route123_BerryMastersHouse_EventScript_GiveNormalBerry::

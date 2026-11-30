@@ -342,6 +342,8 @@ const u32 gItemIcon_BigPearl[] = INCGFX_U32("graphics/items/icons/big_pearl.png"
 const u32 gItemIcon_PearlString[] = INCGFX_U32("graphics/items/icons/pearl_string.png", ".4bpp.smol");
 const u16 gItemIconPalette_PearlString[] = INCGFX_U16("graphics/items/icon_palettes/pearl_string.pal", ".gbapal");
 
+const u32 gItemIcon_BrickPiece[] = INCGFX_U32("graphics/items/icons/brick_piece.png", ".4bpp.smol");
+const u16 gItemIconPalette_BrickPiece[] = INCGFX_U16("graphics/items/icon_palettes/brick_piece.pal", ".gbapal");
 const u32 gItemIcon_StarPiece[] = INCGFX_U32("graphics/items/icons/star_piece.png", ".4bpp.smol");
 const u16 gItemIconPalette_Star[] = INCGFX_U16("graphics/items/icon_palettes/star.pal", ".gbapal");
 const u16 gItemIconPalette_CometShard[] = INCGFX_U16("graphics/items/icon_palettes/comet_shard.pal", ".gbapal");

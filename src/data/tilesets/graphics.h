@@ -3038,3 +3038,23 @@ const u16 ALIGNED(4) gTilesetPalettes_General_Frlg[][16] =
 const u32 gTilesetTiles_General_Frlg[] = INCGFX_U32("data/tilesets/primary/general_frlg/tiles.png", ".4bpp.smol");
 
 #endif // IS_FRLG
+
+const u16 gTilesetPalettes_EliteFour_Steven[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/elite_four_steven/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/elite_four_steven/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/elite_four_steven/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/elite_four_steven/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/elite_four_steven/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/elite_four_steven/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/elite_four_steven/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/elite_four_steven/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/elite_four_steven/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/elite_four_steven/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/elite_four_steven/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/elite_four_steven/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/elite_four_steven/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/elite_four_steven/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/elite_four_steven/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/elite_four_steven/palettes/15.pal", ".gbapal"),
+};

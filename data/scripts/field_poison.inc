@@ -7,6 +7,7 @@ EventScript_FieldPoison::
 	end
 
 EventScript_FieldWhiteOut::
+	goto_if_set FLAG_NUZLOCKE, EventScript_WhiteOutSoftReset
 	message gText_PlayerWhitedOut
 	waitmessage
 	waitbuttonpress
@@ -21,6 +22,7 @@ EventScript_SetRespawnLavaridgePkmnCenter::
 	return
 
 EventScript_FrontierFieldWhiteOut::
+	goto_if_set FLAG_NUZLOCKE, EventScript_WhiteOutSoftReset
 	message gText_PlayerWhitedOut
 	waitmessage
 	waitbuttonpress
@@ -34,4 +36,8 @@ EventScript_FrontierFieldWhiteOut::
 	special Script_FadeOutMapMusic
 	fadescreen FADE_TO_BLACK
 	special SetCB2WhiteOut
+	end
+
+EventScript_WhiteOutSoftReset::
+	special DoSoftReset
 	end

@@ -1,3 +1,6 @@
+.set LOCALID_ASTER, 3
+.set LOCALID_ZINNIA, 4
+
 SkyPillar_Top_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, SkyPillar_Top_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, SkyPillar_Top_OnTransition
@@ -129,6 +132,37 @@ SkyPillar_Top_EventScript_AwakenRayquaza::
 	releaseall
 	end
 
+SkyPillar_Top_EventScript_Zinnia::
+	applymovement LOCALID_ZINNIA, Common_Movement_FacePlayer
+	waitmovement 0
+	applymovement LOCALID_ASTER, Common_Movement_FaceLeft
+	waitmovement 0
+	delay 20
+	applymovement LOCALID_ASTER, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox SkyPillar_Top_Text_Zinnia, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_ZINNIA, SkyPillar_Top_Text_ZinniaDefeat
+	msgbox SkyPillar_Top_Text_ZinniaPostBattle1, MSGBOX_DEFAULT
+	applymovement LOCALID_ZINNIA, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox SkyPillar_Top_Text_ZinniaPostBattle2, MSGBOX_DEFAULT
+	applymovement LOCALID_ZINNIA, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox SkyPillar_Top_Text_ZinniaPostBattle3, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_ZINNIA
+	removeobject LOCALID_ASTER
+	fadescreen FADE_FROM_BLACK
+	setflag FLAG_DEFEATED_ZINNIA
+	release
+	end
+
+SkyPillar_Top_EventScript_Aster::
+	msgbox SkyPillar_Top_Text_Whismur, MSGBOX_NPC
+	end
+
 @ Rayquaza has unusual movement frames
 @ See comments, or sAnimTable_Rayquaza
 SkyPillar_Top_Movement_RayquazaStir:
@@ -180,3 +214,48 @@ SkyPillar_Top_Movement_CameraPanDown:
 SkyPillar_Top_Text_RayquazaFlewOff:
 	.string "The awakened RAYQUAZA flew off…$"
 
+SkyPillar_Top_Text_Zinnia:
+	.string "RAYQUAZA's purpose is more than just\n"
+	.string "keeping GROUDON and KYOGRE in check…\p"
+	.string "It's to preserve the balance when no\n"
+	.string "one else can.\p"
+	.string "And we believe… one day, something even\n"
+	.string "greater could threaten that balance,\p"
+	.string "something we might not be able to face\n"
+	.string "alone.\p"
+	.string "That's why I'm here… to see if you can\n"
+	.string "stand beside RAYQUAZA, to make sure\l"
+	.string "you're the real deal.\p"
+	.string "So, whaddaya say? Ready to show me\n"
+	.string "what you've got?$"
+
+SkyPillar_Top_Text_ZinniaDefeat:
+	.string "…\n"
+	.string "…I guess… It falls to you now…$"
+
+SkyPillar_Top_Text_ZinniaPostBattle1:
+	.string "{PLAYER}, you and RAYQUAZA…\n"
+	.string "together.\p"
+	.string "I am leaving this task to you, our\n"
+	.string "new SUCCESSOR.\p"
+	.string "SUCCESSOR {PLAYER}.\p"
+	.string "You and RAYQUAZA must protect nature…\n"
+	.string "POKéMON… the people…$"
+
+SkyPillar_Top_Text_ZinniaPostBattle2:
+	.string "Ever since I was a little girl, I have\n"
+	.string "always turned my eyes up to the sky.\p"
+	.string "When I was so full of uncertainty\n"
+	.string "that I felt my heart might be crushed\l"
+	.string "by it…$"
+
+SkyPillar_Top_Text_ZinniaPostBattle3:
+	.string "…I used to look up to the sky like this\n"
+	.string "all the time… Together with ASTER.\p"
+	.string "I think I'll spend some time now trying\n"
+	.string "to find out if it's possible to forge a\l"
+	.string "new beginning for something once lost.\p"
+	.string "Until we meet again…$"
+
+SkyPillar_Top_Text_Whismur:
+	.string "Mur, Mur!$"

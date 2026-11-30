@@ -3,8 +3,8 @@
 
 usage: port_legacy_trainers.py LEGACY_CHECKOUT
 Run from the repo root after apply_changes.py (abilities are resolved from the
-patched species data). Only trainer ids that already exist here are replaced;
-Legacy-only trainers are listed in docs/alexandrite/legacy_port_report.md.
+patched species data). Existing trainer ids are replaced; Legacy-only trainers (ids added to
+include/constants/opponents.h) are appended. Report: docs/alexandrite/legacy_trainers_port.md.
 Pokemon without explicit Legacy moves get the game's default moveset, which now
 comes from the Gen 9 / Alexandrite learnsets.
 """
@@ -16,7 +16,7 @@ AI = {'AI_SCRIPT_CHECK_BAD_MOVE': 'Check Bad Move', 'AI_SCRIPT_TRY_TO_FAINT': 'T
       'AI_SCRIPT_SETUP_FIRST_TURN': 'Force Setup First Turn', 'AI_SCRIPT_RISKY': 'Risky', 'AI_SCRIPT_PREFER_BATON_PASS': 'Prefer Baton Pass',
       'AI_SCRIPT_HP_AWARE': 'HP Aware', 'AI_SCRIPT_PREFER_POWER_EXTREMES': 'Try To 2HKO'}
 # Legacy-only trainer classes; mapped to the closest existing class until new classes are added.
-CLASS_FALLBACK = {'TRAINER_CLASS_WALLY': 'TRAINER_CLASS_RIVAL', 'TRAINER_CLASS_CHAMPION_STEVEN': 'TRAINER_CLASS_CHAMPION'}
+CLASS_FALLBACK = {'TRAINER_CLASS_WALLY': 'TRAINER_CLASS_RIVAL', 'TRAINER_CLASS_CHAMPION_STEVEN': 'TRAINER_CLASS_CHAMPION'}  # LOREKEEPER is added to trainers.h
 STATS = ['HP', 'Atk', 'Def', 'Spe', 'SpA', 'SpD']  # pret order
 
 
@@ -88,8 +88,8 @@ def main():
     for tid, t in T.items():
         if tid == 'TRAINER_NONE': continue
         eid = RENAMED.get(tid, tid)
-        if eid not in idx:
-            missing.append(tid); continue
+        if eid not in idx:  # Legacy-only trainer: its id is added to opponents.h, append a new block
+            missing.append(tid); blocks.append(''); idx[eid] = len(blocks) - 1
         old = blocks[idx[eid]]
         keep = dict(re.findall(r'(?m)^(Gender|Music|Mugshot|Starting Status|Battle Type): (.*)$', old))
         party = P.get(re.search(r'TRAINER_MON\((\w+)\)', t.get('party', '')).group(1), []) if 'TRAINER_MON' in t.get('party', '') else []
@@ -136,7 +136,7 @@ def main():
     open(party_path, 'w', encoding='utf-8').write(head + ''.join(blocks))
     os.makedirs('docs/alexandrite', exist_ok=True)
     with open('docs/alexandrite/legacy_trainers_port.md', 'w') as f:
-        f.write('# Emerald Legacy trainer port\n\nPorted %d trainers into src/data/trainers.party.\n\nLegacy-only trainers not yet ported (need map scripts): %s\n' % (ported, ', '.join(missing) or 'none'))
+        f.write('# Emerald Legacy trainer port\n\nPorted %d trainers into src/data/trainers.party.\n\nLegacy-only trainers added as new ids (%d): %s\n' % (ported, len(missing), ', '.join(missing) or 'none'))
     print('ported', ported, 'missing', len(missing))
 
 

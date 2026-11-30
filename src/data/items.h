@@ -7307,6 +7307,23 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_Glimmoranite,
     },
 
+    [ITEM_BRICK_PIECE] =
+    {
+        .name = ITEM_NAME("Brick Piece"),
+        .price = 2100,
+        .description = COMPOUND_STRING(
+            "A sturdy piece of\n"
+            "brick from an old\n"
+            "building."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_SELLABLE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_BrickPiece,
+        .iconPalette = gItemIconPalette_BrickPiece,
+    },
+
 // Gems
 #if I_PRICE >= GEN_9
     #define GEM_PRICE 15000

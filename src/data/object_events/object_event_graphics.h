@@ -633,3 +633,11 @@ const u16 gObjectEventPic_PidgeyOld[] = INCGFX_U16("graphics/object_events/pics/
 const u16 gObjectEventPic_ClefairyOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/clefairy.png", ".4bpp", "-mwidth 2 -mheight 2");
 
 #endif // IS_FRLG
+
+// Emerald Legacy
+const u32 gObjectEventPic_Shelly[] = INCGFX_U32("graphics/object_events/pics/people/team_aqua/shelly.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Courtney[] = INCGFX_U32("graphics/object_events/pics/people/team_magma/courtney.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Zinnia[] = INCGFX_U32("graphics/object_events/pics/people/zinnia.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Zinnia[] = INCGFX_U16("graphics/object_events/pics/people/zinnia.png", ".gbapal");
+const u32 gObjectEventPic_Matt[] = INCGFX_U32("graphics/object_events/pics/people/team_aqua/matt.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Tabitha[] = INCGFX_U32("graphics/object_events/pics/people/team_magma/tabitha.png", ".4bpp", "-mwidth 2 -mheight 4");

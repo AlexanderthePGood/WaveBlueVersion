@@ -18901,3 +18901,1410 @@ SPECIES_KYOGRE
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
 
+=== TRAINER_KENJI ===
+Name: KENJI
+Class: Black Belt
+Pic: Black Belt
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_MAKUHITA
+Level: 12
+IVs: 15 HP / 15 Atk / 15 Def / 15 Spe / 15 SpA / 15 SpD
+
+SPECIES_MACHOP
+Level: 14
+IVs: 24 HP / 24 Atk / 24 Def / 24 Spe / 24 SpA / 24 SpD
+
+=== TRAINER_TULLY ===
+Name: TULLY
+Class: Fisherman
+Pic: Fisherman
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_GOLDEEN
+Level: 11
+IVs: 1 HP / 1 Atk / 1 Def / 1 Spe / 1 SpA / 1 SpD
+
+SPECIES_TENTACOOL
+Level: 11
+IVs: 1 HP / 1 Atk / 1 Def / 1 Spe / 1 SpA / 1 SpD
+
+=== TRAINER_DANIEL ===
+Name: DANIEL
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_GEODUDE
+Level: 15
+IVs: 12 HP / 12 Atk / 12 Def / 12 Spe / 12 SpA / 12 SpD
+
+=== TRAINER_TOBIN ===
+Name: TOBIN
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Check Bad Move
+
+SPECIES_GEODUDE
+Level: 13
+IVs: 6 HP / 6 Atk / 6 Def / 6 Spe / 6 SpA / 6 SpD
+
+SPECIES_MACHOP
+Level: 13
+IVs: 6 HP / 6 Atk / 6 Def / 6 Spe / 6 SpA / 6 SpD
+
+=== TRAINER_WALLY_PETALBURG ===
+Name: WALLY
+Class: Rival
+Pic: Wally
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_SWABLU
+Level: 28
+IVs: 6 HP / 6 Atk / 6 Def / 6 Spe / 6 SpA / 6 SpD
+- MOVE_AIR_CUTTER
+- MOVE_SING
+- MOVE_FLY
+- MOVE_TAKE_DOWN
+
+SPECIES_DELCATTY
+Level: 28
+IVs: 6 HP / 6 Atk / 6 Def / 6 Spe / 6 SpA / 6 SpD
+- MOVE_CHARM
+- MOVE_FEINT_ATTACK
+- MOVE_TAKE_DOWN
+- MOVE_SING
+
+SPECIES_KIRLIA
+Level: 29
+IVs: 12 HP / 12 Atk / 12 Def / 12 Spe / 12 SpA / 12 SpD
+- MOVE_PSYCHIC
+- MOVE_DOUBLE_TEAM
+- MOVE_SHOCK_WAVE
+- MOVE_CALM_MIND
+
+=== TRAINER_BRAWLY_1_2 ===
+Name: BRAWLY
+Class: Leader
+Pic: Leader Brawly
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Check Viability / Force Setup First Turn
+
+SPECIES_MEDITITE
+Level: 24
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_CONFUSION
+- MOVE_THUNDER_PUNCH
+- MOVE_LIGHT_SCREEN
+- MOVE_REFLECT
+
+SPECIES_MACHOKE
+Level: 25
+IVs: 12 HP / 12 Atk / 12 Def / 12 Spe / 12 SpA / 12 SpD
+- MOVE_KARATE_CHOP
+- MOVE_ROCK_TOMB
+- MOVE_SEISMIC_TOSS
+- MOVE_REVENGE
+
+SPECIES_BRELOOM
+Level: 24
+IVs: 12 HP / 12 Atk / 12 Def / 12 Spe / 12 SpA / 12 SpD
+- MOVE_MACH_PUNCH
+- MOVE_MEGA_DRAIN
+- MOVE_BULK_UP
+- MOVE_STUN_SPORE
+
+SPECIES_HARIYAMA @ ITEM_SITRUS_BERRY
+Level: 26
+IVs: 24 HP / 24 Atk / 24 Def / 24 Spe / 24 SpA / 24 SpD
+- MOVE_VITAL_THROW
+- MOVE_REVERSAL
+- MOVE_BULK_UP
+- MOVE_FEINT_ATTACK
+
+=== TRAINER_BRAWLY_1_3 ===
+Name: BRAWLY
+Class: Leader
+Pic: Leader Brawly
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Check Viability / Force Setup First Turn
+
+SPECIES_MEDITITE @ ITEM_SALAC_BERRY
+Level: 31
+IVs: 21 HP / 21 Atk / 21 Def / 21 Spe / 21 SpA / 21 SpD
+- MOVE_EXTRASENSORY
+- MOVE_THUNDER_PUNCH
+- MOVE_LIGHT_SCREEN
+- MOVE_REFLECT
+
+SPECIES_MACHOKE
+Level: 30
+IVs: 12 HP / 12 Atk / 12 Def / 12 Spe / 12 SpA / 12 SpD
+- MOVE_KARATE_CHOP
+- MOVE_ROCK_TOMB
+- MOVE_SEISMIC_TOSS
+- MOVE_REVENGE
+
+SPECIES_BRELOOM
+Level: 31
+IVs: 12 HP / 12 Atk / 12 Def / 12 Spe / 12 SpA / 12 SpD
+- MOVE_MACH_PUNCH
+- MOVE_MEGA_DRAIN
+- MOVE_BULK_UP
+- MOVE_STUN_SPORE
+
+SPECIES_HARIYAMA @ ITEM_SITRUS_BERRY
+Level: 32
+IVs: 24 HP / 24 Atk / 24 Def / 24 Spe / 24 SpA / 24 SpD
+- MOVE_VITAL_THROW
+- MOVE_REVERSAL
+- MOVE_BULK_UP
+- MOVE_FEINT_ATTACK
+
+=== TRAINER_STEVEN_2 ===
+Name: STEVEN
+Class: Rival
+Pic: Steven
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware
+
+SPECIES_ARMALDO @ ITEM_SCOPE_LENS
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Atk / 252 Def
+- MOVE_ROCK_BLAST
+- MOVE_TWINEEDLE
+- MOVE_FACADE
+- MOVE_EARTHQUAKE
+
+SPECIES_TYRANITAR @ ITEM_SALAC_BERRY
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Atk / 252 Def
+- MOVE_EARTHQUAKE
+- MOVE_ROCK_SLIDE
+- MOVE_CRUNCH
+- MOVE_THUNDERBOLT
+
+SPECIES_AERODACTYL @ ITEM_CHOICE_BAND
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Atk / 252 Spe
+- MOVE_ROCK_SLIDE
+- MOVE_EARTHQUAKE
+- MOVE_SKY_ATTACK
+- MOVE_DOUBLE_EDGE
+
+SPECIES_CRADILY @ ITEM_LEFTOVERS
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 252 SpD
+- MOVE_REST
+- MOVE_CURSE
+- MOVE_SLEEP_TALK
+- MOVE_ANCIENT_POWER
+
+SPECIES_STEELIX @ ITEM_QUICK_CLAW
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 252 Atk
+- MOVE_EARTHQUAKE
+- MOVE_IRON_TAIL
+- MOVE_EXPLOSION
+- MOVE_CRUNCH
+
+SPECIES_METAGROSS @ ITEM_LUM_BERRY
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 252 Atk
+- MOVE_EARTHQUAKE
+- MOVE_PSYCHIC
+- MOVE_METEOR_MASH
+- MOVE_FIRE_PUNCH
+
+=== TRAINER_WALLACE_2 ===
+Name: WALLACE
+Class: Champion
+Pic: Champion Wallace
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_WAILORD @ ITEM_QUICK_CLAW
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 252 SpA
+- MOVE_RAIN_DANCE
+- MOVE_WATER_SPOUT
+- MOVE_DOUBLE_EDGE
+- MOVE_BLIZZARD
+
+SPECIES_TENTACRUEL @ ITEM_SALAC_BERRY
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Spe / 252 SpA
+- MOVE_RAIN_DANCE
+- MOVE_HYDRO_PUMP
+- MOVE_TOXIC
+- MOVE_ICE_BEAM
+
+SPECIES_LUDICOLO @ ITEM_MIRACLE_SEED
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Spe / 252 SpA
+- MOVE_GIGA_DRAIN
+- MOVE_SURF
+- MOVE_ICE_BEAM
+- MOVE_RAIN_DANCE
+
+SPECIES_WHISCASH @ ITEM_FOCUS_BAND
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 252 Atk
+- MOVE_EARTHQUAKE
+- MOVE_SURF
+- MOVE_YAWN
+- MOVE_ICY_WIND
+
+SPECIES_GYARADOS @ ITEM_CHOICE_BAND
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Atk / 252 SpD
+- MOVE_BOUNCE
+- MOVE_EARTHQUAKE
+- MOVE_DOUBLE_EDGE
+- MOVE_SURF
+
+SPECIES_MILOTIC @ ITEM_LEFTOVERS
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 252 SpD
+- MOVE_DIVE
+- MOVE_RECOVER
+- MOVE_LIGHT_SCREEN
+- MOVE_TOXIC
+
+=== TRAINER_COURTNEY_1 ===
+Name: COURTNEY
+Class: Magma Admin
+Pic: Magma Admin F
+Gender: Female
+Music: Magma
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware
+
+SPECIES_MURKROW
+Level: 37
+IVs: 12 HP / 12 Atk / 12 Def / 12 Spe / 12 SpA / 12 SpD
+- MOVE_WING_ATTACK
+- MOVE_FEINT_ATTACK
+- MOVE_ICY_WIND
+- MOVE_STEEL_WING
+
+SPECIES_ROSELIA @ ITEM_PERSIM_BERRY
+Level: 37
+IVs: 12 HP / 12 Atk / 12 Def / 12 Spe / 12 SpA / 12 SpD
+- MOVE_PETAL_DANCE
+- MOVE_SLUDGE_BOMB
+- MOVE_GRASS_WHISTLE
+- MOVE_SYNTHESIS
+
+SPECIES_CLAYDOL
+Level: 37
+IVs: 12 HP / 12 Atk / 12 Def / 12 Spe / 12 SpA / 12 SpD
+- MOVE_PSYCHIC
+- MOVE_ANCIENT_POWER
+- MOVE_LIGHT_SCREEN
+- MOVE_REFLECT
+
+SPECIES_NINETALES
+Level: 38
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_FLAMETHROWER
+- MOVE_SUNNY_DAY
+- MOVE_SOLAR_BEAM
+- MOVE_SHADOW_BALL
+
+=== TRAINER_COURTNEY_2 ===
+Name: COURTNEY
+Class: Magma Admin
+Pic: Magma Admin F
+Gender: Female
+Music: Magma
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware
+
+SPECIES_MURKROW
+Level: 42
+IVs: 12 HP / 12 Atk / 12 Def / 12 Spe / 12 SpA / 12 SpD
+- MOVE_DRILL_PECK
+- MOVE_FEINT_ATTACK
+- MOVE_ICY_WIND
+- MOVE_STEEL_WING
+
+SPECIES_ROSELIA @ ITEM_PERSIM_BERRY
+Level: 43
+IVs: 12 HP / 12 Atk / 12 Def / 12 Spe / 12 SpA / 12 SpD
+- MOVE_PETAL_DANCE
+- MOVE_SLUDGE_BOMB
+- MOVE_GRASS_WHISTLE
+- MOVE_SYNTHESIS
+
+SPECIES_CLAYDOL
+Level: 42
+IVs: 12 HP / 12 Atk / 12 Def / 12 Spe / 12 SpA / 12 SpD
+- MOVE_PSYCHIC
+- MOVE_EARTHQUAKE
+- MOVE_LIGHT_SCREEN
+- MOVE_SUNNY_DAY
+
+SPECIES_NINETALES
+Level: 44
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_FLAMETHROWER
+- MOVE_SUNNY_DAY
+- MOVE_SOLAR_BEAM
+- MOVE_SHADOW_BALL
+
+=== TRAINER_ARCHIE_MT_PYRE ===
+Name: ARCHIE
+Class: Aqua Leader
+Pic: Aqua Leader Archie
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / Try To 2HKO
+
+SPECIES_WAILORD
+Level: 38
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_REST
+- MOVE_SLEEP_TALK
+- MOVE_SURF
+- MOVE_WHIRLPOOL
+
+SPECIES_CROBAT
+Level: 38
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_CONFUSE_RAY
+- MOVE_SLUDGE_BOMB
+- MOVE_TOXIC
+- MOVE_FLY
+
+SPECIES_SHARPEDO @ ITEM_SALAC_BERRY
+Level: 39
+IVs: 26 HP / 26 Atk / 26 Def / 26 Spe / 26 SpA / 26 SpD
+- MOVE_SLASH
+- MOVE_CRUNCH
+- MOVE_WATERFALL
+- MOVE_EARTHQUAKE
+
+=== TRAINER_MATT_MT_PYRE ===
+Name: MATT
+Class: Aqua Admin
+Pic: Aqua Admin M
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / Risky
+
+SPECIES_ELECTRODE
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_RAIN_DANCE
+- MOVE_THUNDER
+- MOVE_LIGHT_SCREEN
+- MOVE_MIRROR_COAT
+
+SPECIES_CRAWDAUNT
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_CRABHAMMER
+- MOVE_KNOCK_OFF
+- MOVE_ICE_BEAM
+- MOVE_ROCK_SMASH
+
+SPECIES_HUNTAIL @ ITEM_SITRUS_BERRY
+Level: 37
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_BODY_SLAM
+- MOVE_CURSE
+- MOVE_CRUNCH
+- MOVE_SURF
+
+=== TRAINER_ARCHIE_MARINE_CAVE ===
+Name: ARCHIE
+Class: Aqua Leader
+Pic: Aqua Leader Archie
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / Try To 2HKO
+
+SPECIES_TENTACRUEL @ ITEM_PETAYA_BERRY
+Level: 66
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_RAIN_DANCE
+- MOVE_SURF
+- MOVE_GIGA_DRAIN
+- MOVE_BLIZZARD
+
+SPECIES_MACHAMP @ ITEM_SCOPE_LENS
+Level: 67
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_BULK_UP
+- MOVE_EARTHQUAKE
+- MOVE_ROCK_SLIDE
+- MOVE_CROSS_CHOP
+
+SPECIES_WAILORD @ ITEM_QUICK_CLAW
+Level: 67
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_WATER_SPOUT
+- MOVE_RAIN_DANCE
+- MOVE_EARTHQUAKE
+- MOVE_ICE_BEAM
+
+SPECIES_MUK @ ITEM_LEFTOVERS
+Level: 66
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_THUNDER
+- MOVE_GIGA_DRAIN
+- MOVE_SLUDGE_BOMB
+- MOVE_MINIMIZE
+
+SPECIES_GYARADOS @ ITEM_CHESTO_BERRY
+Level: 66
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_REST
+- MOVE_EARTHQUAKE
+- MOVE_THUNDER_WAVE
+- MOVE_HYDRO_PUMP
+
+SPECIES_SHARPEDO @ ITEM_SALAC_BERRY
+Level: 67
+IVs: 26 HP / 26 Atk / 26 Def / 26 Spe / 26 SpA / 26 SpD
+- MOVE_EARTHQUAKE
+- MOVE_CRUNCH
+- MOVE_SURF
+- MOVE_FACADE
+
+=== TRAINER_MAXIE_TERRA_CAVE ===
+Name: MAXIE
+Class: Magma Leader
+Pic: Magma Leader Maxie
+Gender: Male
+Music: Magma
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / Try To 2HKO
+
+SPECIES_ARCANINE @ ITEM_CHESTO_BERRY
+Level: 65
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_SUNNY_DAY
+- MOVE_FIRE_BLAST
+- MOVE_BODY_SLAM
+- MOVE_REST
+
+SPECIES_SHIFTRY @ ITEM_SCOPE_LENS
+Level: 66
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_LEAF_BLADE
+- MOVE_EXPLOSION
+- MOVE_FEINT_ATTACK
+- MOVE_EXTRASENSORY
+
+SPECIES_HOUNDOOM @ ITEM_WHITE_HERB
+Level: 66
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_SOLAR_BEAM
+- MOVE_OVERHEAT
+- MOVE_SUNNY_DAY
+- MOVE_CRUNCH
+
+SPECIES_WEEZING @ ITEM_LEFTOVERS
+Level: 65
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_EXPLOSION
+- MOVE_SUNNY_DAY
+- MOVE_SHADOW_BALL
+- MOVE_FIRE_BLAST
+
+SPECIES_STEELIX @ ITEM_SALAC_BERRY
+Level: 65
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_SUNNY_DAY
+- MOVE_EXPLOSION
+- MOVE_ROCK_SLIDE
+- MOVE_EARTHQUAKE
+
+SPECIES_CAMERUPT @ ITEM_QUICK_CLAW
+Level: 67
+IVs: 26 HP / 26 Atk / 26 Def / 26 Spe / 26 SpA / 26 SpD
+- MOVE_ERUPTION
+- MOVE_EARTHQUAKE
+- MOVE_HEAT_WAVE
+- MOVE_ROCK_SLIDE
+
+=== TRAINER_ZINNIA ===
+Name: ZINNIA
+Class: Lorekeeper
+Pic: Zinnia
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware
+
+SPECIES_ALTARIA @ ITEM_CHESTO_BERRY
+Level: 70
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_REST
+- MOVE_SKY_ATTACK
+- MOVE_EARTHQUAKE
+- MOVE_DRAGON_CLAW
+
+SPECIES_AMPHAROS @ ITEM_QUICK_CLAW
+Level: 70
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_THUNDERBOLT
+- MOVE_THUNDER_WAVE
+- MOVE_FIRE_PUNCH
+- MOVE_HEAL_BELL
+
+SPECIES_SCEPTILE @ ITEM_LEFTOVERS
+Level: 70
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_LEECH_SEED
+- MOVE_DRAGON_CLAW
+- MOVE_LEAF_BLADE
+- MOVE_DOUBLE_TEAM
+
+SPECIES_FLYGON @ ITEM_CHOICE_BAND
+Level: 70
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_DRAGON_CLAW
+- MOVE_EARTHQUAKE
+- MOVE_SIGNAL_BEAM
+- MOVE_CRUNCH
+
+SPECIES_CHARIZARD @ ITEM_PETAYA_BERRY
+Level: 70
+IVs: 18 HP / 18 Atk / 18 Def / 18 Spe / 18 SpA / 18 SpD
+- MOVE_ENDURE
+- MOVE_DRAGON_DANCE
+- MOVE_DRAGON_CLAW
+- MOVE_HEAT_WAVE
+
+SPECIES_SALAMENCE @ ITEM_LUM_BERRY
+Level: 70
+IVs: 26 HP / 26 Atk / 26 Def / 26 Spe / 26 SpA / 26 SpD
+- MOVE_WISH
+- MOVE_TOXIC
+- MOVE_DRAGON_CLAW
+- MOVE_FIRE_BLAST
+
+=== TRAINER_SIDNEY_2 ===
+Name: SIDNEY
+Class: Elite Four
+Pic: Elite Four Sidney
+Gender: Male
+Music: Elite Four
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability / Force Setup First Turn / Prefer Baton Pass / HP Aware
+
+SPECIES_NINJASK @ ITEM_PETAYA_BERRY
+Level: 67
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Atk / 252 Spe
+- MOVE_PROTECT
+- MOVE_SUBSTITUTE
+- MOVE_BATON_PASS
+- MOVE_AERIAL_ACE
+
+SPECIES_SHIFTRY @ ITEM_LIECHI_BERRY
+Level: 68
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Spe / 252 SpA
+- MOVE_LEAF_BLADE
+- MOVE_FEINT_ATTACK
+- MOVE_AERIAL_ACE
+- MOVE_EXTRASENSORY
+
+SPECIES_HOUNDOOM @ ITEM_CHARCOAL
+Level: 68
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Atk / 252 Spe
+- MOVE_CRUNCH
+- MOVE_FIRE_BLAST
+- MOVE_REST
+- MOVE_REVERSAL
+
+SPECIES_SHARPEDO @ ITEM_LUM_BERRY
+Level: 68
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Spe / 252 SpA
+- MOVE_WATERFALL
+- MOVE_ICE_BEAM
+- MOVE_CRUNCH
+- MOVE_DOUBLE_EDGE
+
+SPECIES_ZANGOOSE @ ITEM_SALAC_BERRY
+Level: 67
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Atk / 252 Spe
+- MOVE_ENDURE
+- MOVE_PURSUIT
+- MOVE_FLAIL
+- MOVE_AERIAL_ACE
+
+SPECIES_ABSOL @ ITEM_CHOICE_BAND
+Level: 69
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Atk / 252 Spe
+- MOVE_CRUNCH
+- MOVE_FACADE
+- MOVE_ROCK_SLIDE
+- MOVE_AERIAL_ACE
+
+=== TRAINER_PHOEBE_2 ===
+Name: PHOEBE
+Class: Elite Four
+Pic: Elite Four Phoebe
+Gender: Female
+Music: Elite Four
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware
+
+SPECIES_MISDREAVUS @ ITEM_QUICK_CLAW
+Level: 68
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 252 Def
+- MOVE_PERISH_SONG
+- MOVE_PROTECT
+- MOVE_PAIN_SPLIT
+- MOVE_DESTINY_BOND
+
+SPECIES_WOBBUFFET @ ITEM_LUM_BERRY
+Level: 68
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 252 Def
+- MOVE_COUNTER
+- MOVE_ENCORE
+- MOVE_MIRROR_COAT
+- MOVE_DESTINY_BOND
+
+SPECIES_NINETALES @ ITEM_WHITE_HERB
+Level: 69
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 252 SpA
+- MOVE_OVERHEAT
+- MOVE_WILL_O_WISP
+- MOVE_SHADOW_BALL
+- MOVE_CONFUSE_RAY
+
+SPECIES_MEDICHAM @ ITEM_CHOICE_BAND
+Level: 69
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Atk / 252 Spe
+- MOVE_HIGH_JUMP_KICK
+- MOVE_MEGA_KICK
+- MOVE_REVERSAL
+- MOVE_ROCK_SLIDE
+
+SPECIES_GENGAR @ ITEM_SPELL_TAG
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Spe / 252 SpA
+- MOVE_SHADOW_BALL
+- MOVE_THUNDERBOLT
+- MOVE_EXPLOSION
+- MOVE_FIRE_PUNCH
+
+SPECIES_DUSCLOPS @ ITEM_LEFTOVERS
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 252 SpD
+- MOVE_SHADOW_BALL
+- MOVE_ICE_BEAM
+- MOVE_CALM_MIND
+- MOVE_PAIN_SPLIT
+
+=== TRAINER_GLACIA_2 ===
+Name: GLACIA
+Class: Elite Four
+Pic: Elite Four Glacia
+Gender: Female
+Music: Elite Four
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware
+
+SPECIES_LAPRAS @ ITEM_LEFTOVERS
+Level: 72
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 252 SpA
+- MOVE_SURF
+- MOVE_BLIZZARD
+- MOVE_THUNDERBOLT
+- MOVE_HAIL
+
+SPECIES_PILOSWINE @ ITEM_QUICK_CLAW
+Level: 72
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Atk / 252 SpA
+- MOVE_EARTHQUAKE
+- MOVE_BLIZZARD
+- MOVE_ROCK_SLIDE
+- MOVE_HAIL
+
+SPECIES_GLALIE @ ITEM_NEVER_MELT_ICE
+Level: 71
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Spe / 252 SpA
+- MOVE_BLIZZARD
+- MOVE_WATER_PULSE
+- MOVE_SHADOW_BALL
+- MOVE_EXPLOSION
+
+SPECIES_JYNX @ ITEM_LUM_BERRY
+Level: 72
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Spe / 252 SpA
+- MOVE_PSYCHIC
+- MOVE_BLIZZARD
+- MOVE_LOVELY_KISS
+- MOVE_CALM_MIND
+
+SPECIES_CASTFORM @ ITEM_MYSTIC_WATER
+Level: 71
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 SpA / 252 SpD
+- MOVE_BLIZZARD
+- MOVE_WATER_PULSE
+- MOVE_HAIL
+- MOVE_THUNDERBOLT
+
+SPECIES_WALREIN @ ITEM_SALAC_BERRY
+Level: 72
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 252 SpD
+- MOVE_REST
+- MOVE_BLIZZARD
+- MOVE_SLEEP_TALK
+- MOVE_SHEER_COLD
+
+=== TRAINER_DRAKE_2 ===
+Name: DRAKE
+Class: Elite Four
+Pic: Elite Four Drake
+Gender: Male
+Music: Elite Four
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware
+
+SPECIES_FERALIGATR @ ITEM_QUICK_CLAW
+Level: 72
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 252 Atk
+- MOVE_EARTHQUAKE
+- MOVE_SWORDS_DANCE
+- MOVE_ROCK_SLIDE
+- MOVE_CRUNCH
+
+SPECIES_DRAGONITE @ ITEM_BLACK_BELT
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Atk / 252 Spe
+- MOVE_THUNDERBOLT
+- MOVE_DYNAMIC_PUNCH
+- MOVE_FLAMETHROWER
+- MOVE_EARTHQUAKE
+
+SPECIES_CHARIZARD @ ITEM_SALAC_BERRY
+Level: 72
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Spe / 252 SpA
+- MOVE_FIRE_BLAST
+- MOVE_BELLY_DRUM
+- MOVE_EARTHQUAKE
+- MOVE_DOUBLE_EDGE
+
+SPECIES_SCEPTILE @ ITEM_PETAYA_BERRY
+Level: 72
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Spe / 252 SpA
+- MOVE_LEAF_BLADE
+- MOVE_DRAGON_CLAW
+- MOVE_THUNDER_PUNCH
+- MOVE_ENDURE
+
+SPECIES_KINGDRA @ ITEM_CHESTO_BERRY
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 252 SpA
+- MOVE_OCTAZOOKA
+- MOVE_REST
+- MOVE_DRAGON_DANCE
+- MOVE_DOUBLE_EDGE
+
+SPECIES_SALAMENCE @ ITEM_LUM_BERRY
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Atk / 252 Spe
+- MOVE_IRON_TAIL
+- MOVE_DRAGON_DANCE
+- MOVE_ROCK_SLIDE
+- MOVE_EARTHQUAKE
+
+=== TRAINER_SMITH ===
+Name: SMITH
+Class: Pkmn Trainer 1
+Pic: Rs Brendan
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware
+
+SPECIES_KYOGRE @ ITEM_LEFTOVERS
+Level: 70
+Ability: ABILITY_DRIZZLE
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 252 SpA
+- MOVE_SURF
+- MOVE_BLIZZARD
+- MOVE_EARTHQUAKE
+- MOVE_CALM_MIND
+
+SPECIES_ZAPDOS @ ITEM_MAGNET
+Level: 70
+Ability: ABILITY_PRESSURE
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Spe / 252 SpA
+- MOVE_THUNDER
+- MOVE_SKY_ATTACK
+- MOVE_THUNDER_WAVE
+- MOVE_PROTECT
+
+SPECIES_STARMIE @ ITEM_SALAC_BERRY
+Level: 70
+Ability: ABILITY_ILLUMINATE
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Spe / 252 SpA
+- MOVE_HYDRO_PUMP
+- MOVE_ICE_BEAM
+- MOVE_THUNDER
+- MOVE_RECOVER
+
+SPECIES_RAIKOU @ ITEM_MAGNET
+Level: 70
+Ability: ABILITY_PRESSURE
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Spe / 252 SpA
+- MOVE_THUNDER
+- MOVE_RAIN_DANCE
+- MOVE_CALM_MIND
+- MOVE_SUBSTITUTE
+
+SPECIES_SUICUNE @ ITEM_CHESTO_BERRY
+Level: 70
+Ability: ABILITY_PRESSURE
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 252 Spe
+- MOVE_SURF
+- MOVE_CALM_MIND
+- MOVE_REST
+- MOVE_ICE_BEAM
+
+SPECIES_GENGAR @ ITEM_SPELL_TAG
+Level: 70
+Ability: ABILITY_LEVITATE
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Spe / 252 SpA
+- MOVE_SHADOW_BALL
+- MOVE_ICE_PUNCH
+- MOVE_THUNDER
+- MOVE_GIGA_DRAIN
+
+=== TRAINER_CRAIG ===
+Name: CRAIG
+Class: Pkmn Trainer 1
+Pic: Rs Brendan
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware
+
+MEGANIUM (SPECIES_MEGANIUM) @ ITEM_AGUAV_BERRY
+Level: 70
+Ability: ABILITY_OVERGROW
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 132 Def / 72 SpA / 52 SpD
+- MOVE_GRASS_WHISTLE
+- MOVE_GIGA_DRAIN
+- MOVE_LEECH_SEED
+- MOVE_REFLECT
+
+AERODACTYL (SPECIES_AERODACTYL) @ ITEM_CHOICE_BAND
+Level: 70
+Ability: ABILITY_ROCK_HEAD
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 76 HP / 252 Atk / 180 Spe
+- MOVE_ROCK_SLIDE
+- MOVE_EARTHQUAKE
+- MOVE_DOUBLE_EDGE
+- MOVE_AERIAL_ACE
+
+MILOTIC (SPECIES_MILOTIC) @ ITEM_LEFTOVERS
+Level: 70
+Ability: ABILITY_MARVEL_SCALE
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 252 Def / 4 SpA
+- MOVE_SURF
+- MOVE_ICE_BEAM
+- MOVE_RECOVER
+- MOVE_HYPNOSIS
+
+RAYQUAZA (SPECIES_RAYQUAZA) @ ITEM_LUM_BERRY
+Level: 70
+Ability: ABILITY_AIR_LOCK
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 40 HP / 216 Spe / 252 SpA
+- MOVE_CRUNCH
+- MOVE_DRAGON_CLAW
+- MOVE_THUNDERBOLT
+- MOVE_BRICK_BREAK
+
+JOLTEON (SPECIES_JOLTEON) @ ITEM_MAGNET
+Level: 70
+Ability: ABILITY_VOLT_ABSORB
+IVs: 31 HP / 31 Atk / 31 Def / 30 Spe / 31 SpA / 31 SpD
+EVs: 76 HP / 252 Spe / 180 SpA
+- MOVE_THUNDERBOLT
+- MOVE_HELPING_HAND
+- MOVE_SHADOW_BALL
+- MOVE_HIDDEN_POWER
+
+FURBALL (SPECIES_ARCANINE) @ ITEM_WHITE_HERB
+Level: 70
+Ability: ABILITY_INTIMIDATE
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 12 Def / 152 Spe / 32 SpA / 60 SpD
+- MOVE_OVERHEAT
+- MOVE_HELPING_HAND
+- MOVE_EXTREME_SPEED
+- MOVE_PROTECT
+
+=== TRAINER_WEEBRA ===
+Name: WEEBRA
+Class: Pkmn Trainer 1
+Pic: Rs May
+Gender: Male
+Music: Female
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware
+
+JIRACHI (SPECIES_JIRACHI) @ ITEM_LUM_BERRY
+Level: 70
+Ability: ABILITY_SERENE_GRACE
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Spe / 252 SpA
+- MOVE_RAIN_DANCE
+- MOVE_THUNDER
+- MOVE_SECRET_POWER
+- MOVE_ICE_PUNCH
+
+LUDICOLO (SPECIES_LUDICOLO) @ ITEM_LEFTOVERS
+Level: 70
+Ability: ABILITY_SWIFT_SWIM
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Spe / 252 SpA
+- MOVE_FAKE_OUT
+- MOVE_TEETER_DANCE
+- MOVE_SURF
+- MOVE_GIGA_DRAIN
+
+GENGAR (SPECIES_GENGAR) @ ITEM_BRIGHT_POWDER
+Level: 70
+Ability: ABILITY_LEVITATE
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Spe / 252 SpA
+- MOVE_THUNDER
+- MOVE_SHADOW_BALL
+- MOVE_ICE_PUNCH
+- MOVE_MEAN_LOOK
+
+METAGROSS (SPECIES_METAGROSS) @ ITEM_SCOPE_LENS
+Level: 70
+Ability: ABILITY_CLEAR_BODY
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Atk / 252 Spe
+- MOVE_EXPLOSION
+- MOVE_BRICK_BREAK
+- MOVE_METEOR_MASH
+- MOVE_EARTHQUAKE
+
+LATIOS (SPECIES_LATIOS) @ ITEM_SOUL_DEW
+Level: 70
+Ability: ABILITY_LEVITATE
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Spe / 252 SpA
+- MOVE_PSYCHIC
+- MOVE_THUNDER
+- MOVE_REFLECT
+- MOVE_DRAGON_CLAW
+
+CINDERELLA (SPECIES_HITMONTOP) @ ITEM_KINGS_ROCK
+Level: 70
+Ability: ABILITY_INTIMIDATE
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 252 Spe
+- MOVE_FAKE_OUT
+- MOVE_TRIPLE_KICK
+- MOVE_BULK_UP
+- MOVE_ROCK_SLIDE
+
+=== TRAINER_EVA ===
+Name: EVA
+Class: Battle Girl
+Pic: Battle Girl
+Gender: Male
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_CLEFAIRY
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_CLEFAIRY
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_CLEFAIRY
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_CLEFAIRY
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_CLEFAIRY
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_VAPOREON
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+=== TRAINER_EVIN ===
+Name: EVIN
+Class: Bug Maniac
+Pic: Bug Maniac
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_NUZLEAF
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_NUZLEAF
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_NUZLEAF
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_NUZLEAF
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_NUZLEAF
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_FLAREON
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+=== TRAINER_EVE ===
+Name: EVE
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_SILCOON
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_CASCOON
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_SILCOON
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_CASCOON
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_SILCOON
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_EEVEE
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+=== TRAINER_EVANGELOS ===
+Name: EVANGELOS
+Class: Ninja Boy
+Pic: Ninja Boy
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_PIKACHU
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_PIKACHU
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_PIKACHU
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_PIKACHU
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_PIKACHU
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_JOLTEON
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+=== TRAINER_EVVI ===
+Name: EVVI
+Class: Hex Maniac
+Pic: Hex Maniac
+Gender: Male
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_FLAAFFY
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_FLAAFFY
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_FLAAFFY
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_FLAAFFY
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_FLAAFFY
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_ESPEON
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+=== TRAINER_EVERN ===
+Name: EVERN
+Class: Gentleman
+Pic: Gentleman
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+SPECIES_TOGETIC
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_TOGETIC
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_TOGETIC
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_TOGETIC
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_TOGETIC
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+SPECIES_UMBREON
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 Spe / 0 SpA / 0 SpD
+
+=== TRAINER_SIDNEY_2_SINGLE ===
+Name: SIDNEY
+Class: Elite Four
+Pic: Elite Four Sidney
+Gender: Male
+Music: Elite Four
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / Force Setup First Turn / Prefer Baton Pass / HP Aware
+
+SPECIES_NINJASK @ ITEM_PETAYA_BERRY
+Level: 67
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Atk / 252 Spe
+- MOVE_PROTECT
+- MOVE_SUBSTITUTE
+- MOVE_BATON_PASS
+- MOVE_AERIAL_ACE
+
+SPECIES_SHIFTRY @ ITEM_LIECHI_BERRY
+Level: 68
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Spe / 252 SpA
+- MOVE_LEAF_BLADE
+- MOVE_FEINT_ATTACK
+- MOVE_AERIAL_ACE
+- MOVE_EXTRASENSORY
+
+SPECIES_HOUNDOOM @ ITEM_CHARCOAL
+Level: 68
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Atk / 252 Spe
+- MOVE_CRUNCH
+- MOVE_FIRE_BLAST
+- MOVE_REST
+- MOVE_REVERSAL
+
+SPECIES_SHARPEDO @ ITEM_LUM_BERRY
+Level: 68
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Spe / 252 SpA
+- MOVE_WATERFALL
+- MOVE_ICE_BEAM
+- MOVE_CRUNCH
+- MOVE_DOUBLE_EDGE
+
+SPECIES_ZANGOOSE @ ITEM_SALAC_BERRY
+Level: 67
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Atk / 252 Spe
+- MOVE_ENDURE
+- MOVE_PURSUIT
+- MOVE_FLAIL
+- MOVE_AERIAL_ACE
+
+SPECIES_ABSOL @ ITEM_CHOICE_BAND
+Level: 69
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Atk / 252 Spe
+- MOVE_CRUNCH
+- MOVE_FACADE
+- MOVE_ROCK_SLIDE
+- MOVE_AERIAL_ACE
+
+=== TRAINER_PHOEBE_2_SINGLE ===
+Name: PHOEBE
+Class: Elite Four
+Pic: Elite Four Phoebe
+Gender: Female
+Music: Elite Four
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware
+
+SPECIES_MISDREAVUS @ ITEM_QUICK_CLAW
+Level: 68
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 252 Def
+- MOVE_PERISH_SONG
+- MOVE_PROTECT
+- MOVE_PAIN_SPLIT
+- MOVE_DESTINY_BOND
+
+SPECIES_WOBBUFFET @ ITEM_LUM_BERRY
+Level: 68
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 252 Def
+- MOVE_COUNTER
+- MOVE_ENCORE
+- MOVE_MIRROR_COAT
+- MOVE_DESTINY_BOND
+
+SPECIES_NINETALES @ ITEM_WHITE_HERB
+Level: 69
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 252 SpA
+- MOVE_OVERHEAT
+- MOVE_WILL_O_WISP
+- MOVE_SHADOW_BALL
+- MOVE_CONFUSE_RAY
+
+SPECIES_MEDICHAM @ ITEM_CHOICE_BAND
+Level: 69
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Atk / 252 Spe
+- MOVE_HIGH_JUMP_KICK
+- MOVE_MEGA_KICK
+- MOVE_REVERSAL
+- MOVE_ROCK_SLIDE
+
+SPECIES_GENGAR @ ITEM_SPELL_TAG
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 Spe / 252 SpA
+- MOVE_SHADOW_BALL
+- MOVE_THUNDERBOLT
+- MOVE_EXPLOSION
+- MOVE_FIRE_PUNCH
+
+SPECIES_DUSCLOPS @ ITEM_LEFTOVERS
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 Spe / 31 SpA / 31 SpD
+EVs: 252 HP / 252 SpD
+- MOVE_SHADOW_BALL
+- MOVE_ICE_BEAM
+- MOVE_CALM_MIND
+- MOVE_PAIN_SPLIT
+

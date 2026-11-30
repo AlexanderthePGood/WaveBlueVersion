@@ -1,6 +1,8 @@
 EverGrandeCity_HallOfFame_EventScript_SetGameClearFlags::
 	special SetChampionSaveWarp
 	setflag FLAG_IS_CHAMPION
+	setflag FLAG_ENABLE_SHIP_NAVEL_ROCK
+	setflag FLAG_ENABLE_SHIP_BIRTH_ISLAND
 	call EverGrandeCity_HallOfFame_EventScript_ResetDefeatedEventLegendaries
 	call_if_eq VAR_FOSSIL_MANIAC_STATE, 0, EverGrandeCity_HallOfFame_EventScript_SetDesertUnderpassCommentReady
 	clearflag FLAG_HIDE_LILYCOVE_MOTEL_GAME_DESIGNERS
@@ -21,7 +23,25 @@ EverGrandeCity_HallOfFame_EventScript_SetGameClearFlags::
 	call_if_unset FLAG_RECEIVED_BELDUM, EverGrandeCity_HallOfFame_EventScript_ShowStevensHouseBeldum
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_BEDROOM
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_BEDROOM
+	clearflag FLAG_HIDE_CHAMPIONS_ROOM_WALLACE
+	clearflag FLAG_HIDE_HALL_OF_FAME_WALLACE
+	setflag FLAG_HIDE_CHAMPIONS_ROOM_STEVEN
+	setflag FLAG_HIDE_HALL_OF_FAME_STEVEN
+	setflag FLAG_HIDE_SOOTOPOLIS_GYM_WALLACE
+	clearflag FLAG_HIDE_SOOTOPOLIS_GYM_JUAN
+	clearflag FLAG_HIDE_WEATHER_INSTITUTE_2F_POST_GAME_WORKERS
+	settrainerflag TRAINER_ROXANNE_2
+	settrainerflag TRAINER_BRAWLY_2
+	settrainerflag TRAINER_WATTSON_2
+	settrainerflag TRAINER_FLANNERY_2
+	settrainerflag TRAINER_NORMAN_2
+	settrainerflag TRAINER_WINONA_2
+	settrainerflag TRAINER_TATE_AND_LIZA_2
+	settrainerflag TRAINER_JUAN_2
+	setflag FLAG_REMATCH_READY_JUAN
+	setvar VAR_EVER_GRANDE_CITY_STATE, 1
 	call_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 0, EverGrandeCity_HallOfFame_EventScript_ReadyDexUpgradeEvent
+	call_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, EverGrandeCity_HallOfFame_EventScript_ResetJohtoStarter
 	return
 
 EverGrandeCity_HallOfFame_EventScript_ResetDefeatedEventLegendaries::
@@ -30,6 +50,13 @@ EverGrandeCity_HallOfFame_EventScript_ResetDefeatedEventLegendaries::
 	clearflag FLAG_DEFEATED_DEOXYS
 	clearflag FLAG_DEFEATED_LUGIA
 	clearflag FLAG_DEFEATED_HO_OH
+	clearflag FLAG_DEFEATED_MEWTWO
+	clearflag FLAG_DEFEATED_SUICUNE
+	clearflag FLAG_DEFEATED_ENTEI
+	clearflag FLAG_DEFEATED_RAIKOU
+	clearflag FLAG_DEFEATED_ARTICUNO
+	clearflag FLAG_DEFEATED_ZAPDOS
+	clearflag FLAG_DEFEATED_MOLTRES
 	return
 
 EverGrandeCity_HallOfFame_EventScript_SetDesertUnderpassCommentReady::
@@ -48,4 +75,13 @@ EverGrandeCity_HallOfFame_EventScript_ReadyReceiveSSTicketEvent::
 
 EverGrandeCity_HallOfFame_EventScript_ReadyDexUpgradeEvent::
 	setvar VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1
+	return
+
+EverGrandeCity_HallOfFame_EventScript_ResetJohtoStarter::
+	goto_if_unset FLAG_GOT_TOTODILE, EverGrandeCity_HallOfFame_EventScript_UpdateJohtoStarterVar
+	goto_if_unset FLAG_GOT_CHIKORITA, EverGrandeCity_HallOfFame_EventScript_UpdateJohtoStarterVar
+	goto_if_unset FLAG_GOT_CYNDAQUIL, EverGrandeCity_HallOfFame_EventScript_UpdateJohtoStarterVar
+	return
+EverGrandeCity_HallOfFame_EventScript_UpdateJohtoStarterVar::
+	setvar VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 3
 	return

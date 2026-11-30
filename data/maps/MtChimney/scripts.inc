@@ -9,7 +9,13 @@ MtChimney_OnTransition:
 
 MtChimney_OnResume:
 	setstepcallback STEP_CB_ASH
+	call MtChimney_CheckSeismicActivity
 	end
+
+MtChimney_CheckSeismicActivity::
+	goto_if_unset FLAG_STARTED_FIRST_SEISMIC_READING, Common_EventScript_NopReturn
+	setflag FLAG_GOT_FIRST_SEISMIC_READING
+	return
 
 MtChimney_EventScript_Archie::
 	lock
@@ -68,6 +74,7 @@ MtChimney_EventScript_Maxie::
 	setflag FLAG_HIDE_MT_CHIMNEY_TEAM_AQUA
 	setflag FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY
 	clearflag FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO
+	clearflag FLAG_RECEIVED_AURORA_TICKET
 	setflag FLAG_HIDE_METEOR_FALLS_1F_1R_COZMO
 	clearflag FLAG_HIDE_MT_CHIMNEY_LAVA_COOKIE_LADY
 	releaseall
@@ -555,28 +562,35 @@ MtChimney_Text_MaxieIntro:
 	.string "Who are you?\p"
 	.string "… … … … … …\n"
 	.string "… … … … … …\p"
-	.string "I'd heard ARCHIE bemoaning a child\n"
-	.string "who's been meddling in TEAM AQUA's\l"
-	.string "affairs.\p"
-	.string "It must be you he meant.\p"
+	.string "Ah, I've heard ARCHIE bemoaning a child \n"
+	.string "interfering in his affairs. That must be\l"
+	.string "you.\p"
 	.string "Humph! So you're thinking of\n"
 	.string "interfering with us, TEAM MAGMA?\p"
 	.string "Now you listen.\n"
-	.string "Long ago, living things used the\l"
-	.string "land to live and grow.\p"
-	.string "That is why land is all important!\n"
-	.string "It is the cradle of all!\p"
-	.string "That is why TEAM MAGMA is dedicated\n"
-	.string "to the expansion of the land mass.\p"
-	.string "It is for further advancement of\n"
-	.string "humankind and POKéMON!\p"
-	.string "And for that, we need the power of\n"
-	.string "what sleeps within this mountain…\p"
+	.string "Long ago, the world was on the brink,\l"
+	.string "nearly swept away by relentless floods.\p"
+	.string "But then came an ancient force - one\n"
+	.string "that quelled the raging seas and dried\l"
+	.string "the great floods, allowing the land to\l"
+	.string "emerge once more.\p"
+	.string "A savior that provided the foundation\n"
+	.string "upon which life could flourish.\p"
+	.string "It is our duty to free it, to let it bring\n"
+	.string "balance once more to those suffering.\p"
+	.string "But that fool ARCHIE… he wants to\n"
+	.string "unleash a power that will drown\l"
+	.string "everything..\p"
+	.string "He's blind to the chaos that will follow.\p"
+	.string "Only one can protect this world - the\n"
+	.string "one that brought life, the land itself.\p"
+	.string "And for that, we need the power hidden\n"
+	.string "within this mountain…\p"
 	.string "Oh! There was no need for you to\n"
 	.string "learn that much.\p"
-	.string "But, no matter!\n"
-	.string "I'll teach you the consequences of\l"
-	.string "meddling in our grand design!$"
+	.string "But, no matter! You've meddled in\n"
+	.string "something far beyond you…\p"
+	.string "Now, I'll show you the consequences!$"
 
 MtChimney_Text_MaxieDefeat:
 	.string "What?!\p"

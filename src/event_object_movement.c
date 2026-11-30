@@ -578,6 +578,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     // Gen VIII
     {gObjectEventPal_StrangeBall,           OBJ_EVENT_PAL_TAG_BALL_STRANGE},
 #endif //OW_FOLLOWERS_POKEBALLS
+    {gObjectEventPal_Zinnia,                OBJ_EVENT_PAL_TAG_ZINNIA},
     {gObjectEventPal_Substitute,            OBJ_EVENT_PAL_TAG_SUBSTITUTE},
     {gObjectEventPaletteLight,              OBJ_EVENT_PAL_TAG_LIGHT},
     {gObjectEventPaletteLight2,             OBJ_EVENT_PAL_TAG_LIGHT_2},
@@ -12125,3 +12126,146 @@ bool8 MovementType_OverworldWildEncounter_Despawn_Step11(struct ObjectEvent *obj
 }
 
 #undef sDespawnTimer
+
+// Emerald Legacy: high jump in place, used by Mossdeep scenes
+static void InitJumpSpecialInPlace(struct ObjectEvent *objectEvent, struct Sprite *sprite, enum Direction direction)
+{
+    InitJump(objectEvent, sprite, direction, JUMP_DISTANCE_IN_PLACE, JUMP_TYPE_HIGH);
+    StartSpriteAnim(sprite, GetJumpSpecialDirectionAnimNum(direction));
+}
+
+u8 MovementAction_JumpSpecialInPlaceDown_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    InitJumpSpecialInPlace(objectEvent, sprite, DIR_SOUTH);
+    return MovementAction_JumpSpecialInPlaceDown_Step1(objectEvent, sprite);
+}
+
+u8 MovementAction_JumpSpecialInPlaceDown_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    if (DoJumpAnim(objectEvent, sprite))
+    {
+        sprite->sActionFuncId = 2;
+        objectEvent->landingJump = FALSE;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+u8 MovementAction_JumpSpecialInPlaceUp_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    InitJumpSpecialInPlace(objectEvent, sprite, DIR_NORTH);
+    return MovementAction_JumpSpecialInPlaceUp_Step1(objectEvent, sprite);
+}
+
+u8 MovementAction_JumpSpecialInPlaceUp_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    if (DoJumpAnim(objectEvent, sprite))
+    {
+        sprite->sActionFuncId = 2;
+        objectEvent->landingJump = FALSE;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+u8 MovementAction_JumpSpecialInPlaceLeft_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    InitJumpSpecialInPlace(objectEvent, sprite, DIR_WEST);
+    return MovementAction_JumpSpecialInPlaceLeft_Step1(objectEvent, sprite);
+}
+
+u8 MovementAction_JumpSpecialInPlaceLeft_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    if (DoJumpAnim(objectEvent, sprite))
+    {
+        sprite->sActionFuncId = 2;
+        objectEvent->landingJump = FALSE;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+u8 MovementAction_JumpSpecialInPlaceRight_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    InitJumpSpecialInPlace(objectEvent, sprite, DIR_EAST);
+    return MovementAction_JumpSpecialInPlaceRight_Step1(objectEvent, sprite);
+}
+
+u8 MovementAction_JumpSpecialInPlaceRight_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    if (DoJumpAnim(objectEvent, sprite))
+    {
+        sprite->sActionFuncId = 2;
+        objectEvent->landingJump = FALSE;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+u8 MovementAction_JumpSpecialInPlaceDownUp_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    InitJumpSpecialInPlace(objectEvent, sprite, DIR_SOUTH);
+    return MovementAction_JumpSpecialInPlaceDownUp_Step1(objectEvent, sprite);
+}
+
+u8 MovementAction_JumpSpecialInPlaceDownUp_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    if (DoJumpAnim(objectEvent, sprite))
+    {
+        sprite->sActionFuncId = 2;
+        objectEvent->landingJump = FALSE;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+u8 MovementAction_JumpSpecialInPlaceUpDown_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    InitJumpSpecialInPlace(objectEvent, sprite, DIR_NORTH);
+    return MovementAction_JumpSpecialInPlaceUpDown_Step1(objectEvent, sprite);
+}
+
+u8 MovementAction_JumpSpecialInPlaceUpDown_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    if (DoJumpAnim(objectEvent, sprite))
+    {
+        sprite->sActionFuncId = 2;
+        objectEvent->landingJump = FALSE;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+u8 MovementAction_JumpSpecialInPlaceLeftRight_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    InitJumpSpecialInPlace(objectEvent, sprite, DIR_WEST);
+    return MovementAction_JumpSpecialInPlaceLeftRight_Step1(objectEvent, sprite);
+}
+
+u8 MovementAction_JumpSpecialInPlaceLeftRight_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    if (DoJumpAnim(objectEvent, sprite))
+    {
+        sprite->sActionFuncId = 2;
+        objectEvent->landingJump = FALSE;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+u8 MovementAction_JumpSpecialInPlaceRightLeft_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    InitJumpSpecialInPlace(objectEvent, sprite, DIR_EAST);
+    return MovementAction_JumpSpecialInPlaceRightLeft_Step1(objectEvent, sprite);
+}
+
+u8 MovementAction_JumpSpecialInPlaceRightLeft_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    if (DoJumpAnim(objectEvent, sprite))
+    {
+        sprite->sActionFuncId = 2;
+        objectEvent->landingJump = FALSE;
+        return TRUE;
+    }
+    return FALSE;
+}

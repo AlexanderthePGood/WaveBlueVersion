@@ -1,5 +1,21 @@
 RustboroCity_Gym_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, RustboroCity_Gym_OnFrame
 	.byte 0
+
+RustboroCity_Gym_OnFrame:
+	map_script_2 VAR_TEMP_1, 1, RustboroCity_Gym_EventScript_TryRematchReward
+	.2byte 0
+
+RustboroCity_Gym_EventScript_TryRematchReward::
+	setvar VAR_TEMP_1, 0
+	goto_if_set FLAG_GOT_ROXANNE_REMATCH_REWARD, RustboroCity_Gym_EventScript_TryRematchRewardEnd
+	setvar 0x8005, TRAINER_ROXANNE_3
+	special HasRematchBeenFought
+	goto_if_eq VAR_RESULT, TRUE, RustboroCity_Gym_EventScript_GiveRematchReward
+RustboroCity_Gym_EventScript_TryRematchRewardEnd::
+	ClearTrainerFlag TRAINER_ROXANNE_5
+	releaseall
+	end
 
 RustboroCity_Gym_EventScript_Roxanne::
 	trainerbattle_single TRAINER_ROXANNE_1, RustboroCity_Gym_Text_RoxanneIntro, RustboroCity_Gym_Text_RoxanneDefeat, RustboroCity_Gym_EventScript_RoxanneDefeated, NO_MUSIC
@@ -34,9 +50,49 @@ RustboroCity_Gym_EventScript_GiveRockTomb::
 	end
 
 RustboroCity_Gym_EventScript_RoxanneRematch::
+	goto_if_set FLAG_GOT_ROXANNE_REMATCH_REWARD, RustboroCity_Gym_EventScript_RoxanneRematchContinue
+	setvar 0x8005, TRAINER_ROXANNE_3
+	special HasRematchBeenFought
+	goto_if_eq VAR_RESULT, TRUE, RustboroCity_Gym_EventScript_GiveRematchReward
+RustboroCity_Gym_EventScript_RoxanneRematchContinue::
+	setvar VAR_TEMP_1, 1
 	trainerbattle_rematch_double TRAINER_ROXANNE_1, RustboroCity_Gym_Text_RoxannePreRematch, RustboroCity_Gym_Text_RoxanneRematchDefeat, RustboroCity_Gym_Text_RoxanneRematchNeedTwoMons
 	msgbox RustboroCity_Gym_Text_RoxannePostRematch, MSGBOX_AUTOCLOSE
+	release
 	end
+RustboroCity_Gym_EventScript_GiveRematchReward::
+	msgbox RustboroCity_Gym_Text_RoxanneGiveRematchReward, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	giveitem ITEM_OLD_AMBER, 1
+	waitfanfare
+	goto_if_eq VAR_RESULT, FALSE, RustboroCity_Gym_EventScript_NoRoom
+	msgbox RustboroCity_Gym_Text_GaveReward, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_GOT_ROXANNE_REMATCH_REWARD
+	release
+	end
+RustboroCity_Gym_EventScript_NoRoom::
+	msgbox RustboroCity_Gym_Text_NoRoomForReward, MSGBOX_DEFAULT
+	closemessage
+	release
+	end
+
+RustboroCity_Gym_Text_RoxanneGiveRematchReward:
+	.string "Your skills are truly impressive,\n"
+	.string "{PLAYER}.\p"
+	.string "As a token of my admiration and to\n"
+	.string "commemorate this battle, I would like\l"
+	.string "to give you something rare.$"
+
+RustboroCity_Gym_Text_NoRoomForReward:
+	.string "Oh, it seems your BAG is full.\n"
+	.string "Please make some space, and I will\l"
+	.string "hold onto this for you until then.$"
+
+RustboroCity_Gym_Text_GaveReward:
+	.string "It is a FOSSIL that holds a trace of\n"
+	.string "ancient times. Who knows what secrets\l"
+	.string "it may reveal?$"
 
 RustboroCity_Gym_EventScript_Josh::
 	trainerbattle_single TRAINER_JOSH, RustboroCity_Gym_Text_JoshIntro, RustboroCity_Gym_Text_JoshDefeat
@@ -104,12 +160,12 @@ RustboroCity_Gym_EventScript_RegisterRoxanne::
 	end
 
 RustboroCity_Gym_Text_GymGuideAdvice:
-	.string "Yo, how's it going?\p"
+	.string "Hey! What's up?\p"
 	.string "Listen, my friend!\n"
 	.string "Would you like to become the CHAMPION?\p"
 	.string "I'm no TRAINER, not me, but I can\n"
 	.string "sure give you winning advice.\p"
-	.string "That's settled, then! We'll aim for the\n"
+	.string "It's settled, then! We'll aim for the\n"
 	.string "POKéMON CHAMPIONSHIP together!\p"
 	.string "It's your job as a TRAINER to collect\n"
 	.string "GYM BADGES, am I right?\p"
@@ -118,12 +174,15 @@ RustboroCity_Gym_Text_GymGuideAdvice:
 	.string "I'm here to provide expert advice!\p"
 	.string "ROXANNE, the GYM LEADER, is a user\n"
 	.string "of ROCK-type POKéMON.\p"
-	.string "The ROCK type is very durable, but\n"
-	.string "it can't stand WATER-type and\l"
-	.string "GRASS-type moves.\p"
-	.string "Come see me afterwards, if you beat\n"
-	.string "the GYM LEADER.\p"
-	.string "Well, go for it!$"
+	.string "The ROCK type can't stand WATER-type,\n"
+	.string "FIGHTING-type and GRASS-type moves.\p"
+	.string "ROXANNE uses a combo of dual-type\n"
+	.string "POKéMON that resist these types.\p"
+	.string "You'll need multiple types if you want\n"
+	.string "to take advantage of her weaknesses!\p"
+	.string "Defensively, you just need to\n"
+	.string "watch out for her ROCK TOMB!\p"
+	.string "Let's do it!$"
 
 RustboroCity_Gym_Text_GymGuidePostVictory:
 	.string "Whoa! What a breathtaking victory!\n"

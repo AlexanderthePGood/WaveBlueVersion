@@ -638,3 +638,10 @@ gSpecials::
 	def_special UpdateTrainerCardPhotoIcons
 	def_special StickerManGetBragFlags
 	def_special CheckAddCoins
+	def_special TryChangeDeoxysForm
+	def_special CheckSpecies
+	def_special HasRematchBeenFought
+	def_special UpdateGymLeaderRematch
+	def_special CheckFoundAllHeartScales
+	def_special CheckFoundAllKecleon
+	def_special CheckGotAllKantoStarters

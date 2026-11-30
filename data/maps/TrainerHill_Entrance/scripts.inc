@@ -448,3 +448,15 @@ TrainerHill_Entrance_Text_DoYouKnowWhenTheyOpen:
 TrainerHill_Elevator_Text_ReturnToReception:
 	.string "Would you like to return to\n"
 	.string "the reception counter?$"
+
+TrainerHill_Roof_Text_PlayerReceivedSnorlax:
+	.string "{PLAYER} received SNORLAX!$"
+
+TrainerHill_Roof_Text_SnorlaxReward:
+    .string "Congratulations on conquering my most\n"
+	.string "challenging maze!\p"
+	.string "You've proven yourself to be a true\n"
+	.string "master of puzzles.\p"
+	.string "As a reward, please accept this rare\n"
+	.string "POKéMON!\p"
+	.string "Treat it well on your journey!$"

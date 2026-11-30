@@ -1,3 +1,10 @@
+.set LOCALID_WALLY, 2
+.set LOCALID_BOY, 3
+.set LOCALID_WALLYS_DAD, 5
+.set LOCALID_SCOTT, 9
+.set LOCALID_MAY, 10
+.set LOCALID_BRENDAN, 11
+
 PetalburgCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, PetalburgCity_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, PetalburgCity_OnFrame
@@ -10,6 +17,232 @@ PetalburgCity_OnTransition:
 	call_if_eq VAR_PETALBURG_CITY_STATE, 4, PetalburgCity_EventScript_DisableMapNameAndMusic
 	call_if_eq VAR_PETALBURG_GYM_STATE, 8, PetalburgCity_EventScript_SetGymDoorsUnlocked
 	end
+
+PetalburgCity_PreNormanFight::
+	goto_if_set FLAG_BEAT_WALLY_PETALBURG, PetalburgCity_End
+	lockall
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, PetalburgCity_MayAppears
+	call_if_eq VAR_RESULT, FEMALE, PetalburgCity_BrendanAppears
+PetalburgCity_MayAppears::
+	setobjectxyperm LOCALID_MAY, 16, 16
+	addobject LOCALID_MAY
+	applymovement LOCALID_MAY, PetalburgCity_Movement_RivalWalksOnscreen
+	waitmovement 0
+	goto PetalburgCity_RivalAppears
+PetalburgCity_BrendanAppears::
+	setobjectxyperm LOCALID_BRENDAN, 16, 16
+	addobject LOCALID_BRENDAN
+	applymovement LOCALID_BRENDAN, PetalburgCity_Movement_RivalWalksOnscreen
+	waitmovement 0
+PetalburgCity_RivalAppears::
+	waitmovement 0
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox PetalburgCity_Text_Hello, MSGBOX_DEFAULT
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, PetalburgCity_Movement_PlayerWalksToRival
+	waitmovement 0
+PetalburgCity_OnWarp::
+	lockall
+	applymovement OBJ_EVENT_ID_PLAYER, PetalburgCity_Movement_FaceRight
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, PetalburgCity_MayLeaves
+	call_if_eq VAR_RESULT, FEMALE, PetalburgCity_BrendanLeaves
+PetalburgCity_MayLeaves::
+	applymovement LOCALID_MAY, PetalburgCity_Movement_FaceLeft
+	msgbox PetalburgCity_Text_RivalWeMadeIt, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_MAY, PetalburgCity_Movement_RivalLeaves
+	waitmovement 0
+	removeobject LOCALID_MAY
+	setflag FLAG_HIDE_PETALBURG_CITY_MAY
+	goto PetalburgCity_WallyFight
+PetalburgCity_BrendanLeaves::
+	applymovement LOCALID_BRENDAN, PetalburgCity_Movement_FaceLeft
+	msgbox PetalburgCity_Text_RivalWeMadeIt, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_BRENDAN, PetalburgCity_Movement_RivalLeaves
+	waitmovement 0
+	removeobject LOCALID_BRENDAN
+	setflag FLAG_HIDE_PETALBURG_CITY_BRENDAN
+
+PetalburgCity_WallyFight::
+	msgbox PetalburgCity_Text_Hello, MSGBOX_DEFAULT
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, PetalburgCity_Movement_FaceLeft
+	waitmovement 0
+	setobjectxyperm LOCALID_WALLY, 7, 12
+	addobject LOCALID_WALLY
+	applymovement LOCALID_WALLY, PetalburgCity_Movement_WallyWalksToPlayer
+	waitmovement 0
+	msgbox PetalburgCity_Text_WallyWantsToBattle, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_WALLY_PETALBURG, PetalburgCity_Text_WallyDefeat
+	msgbox PetalburgCity_Text_WallyPostBattle, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_RESULT, FALSE
+	applymovement LOCALID_WALLY, PetalburgCity_Movement_WallyLeaves
+	waitmovement 0
+	removeobject LOCALID_WALLY
+	setflag FLAG_BEAT_WALLY_PETALBURG
+	setflag FLAG_HIDE_LAVARIDGE_POKEMON_CENTER_BRENDAN
+	setflag FLAG_HIDE_LAVARIDGE_POKEMON_CENTER_MAY
+PetalburgCity_End::
+	setvar VAR_PETALBURG_CITY_STATE, 3
+	releaseall
+	end
+
+PetalburgCity_RecievedSurfWallyFastTravel::
+	setvar VAR_PETALBURG_CITY_STATE, 5
+	setobjectxyperm LOCALID_WALLY, 7, 12
+	addobject LOCALID_WALLY
+	applymovement LOCALID_WALLY, PetalburgCity_Movement_WallyWalksToPlayer2
+	waitmovement 0
+	msgbox PetalburgCity_Text_WallyAfterSurf, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, PetalburgCity_WarpToMauville
+	goto_if_eq VAR_RESULT, NO, PetalburgCity_WallyLeaves
+PetalburgCity_WarpToMauville::
+	msgbox PetalburgCity_Text_WallyGoToMauville, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_MAUVILLE_CITY_STATE, 1
+	clearflag FLAG_HIDE_MAUVILLE_CITY_WALLY2
+	dofieldeffect FLDEFF_NPCFLY_OUT
+	warp MAP_MAUVILLE_CITY, 22, 8
+	waitstate
+	goto PetalburgCity_EndWallyScene2
+PetalburgCity_WallyLeaves::
+	msgbox PetalburgCity_Text_WallyLeaves, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_WALLY, PetalburgCity_Movement_RivalLeaves
+	waitmovement 0
+PetalburgCity_EndWallyScene2::
+	removeobject LOCALID_WALLY 
+	releaseall
+	end
+
+PetalburgCity_Movement_RivalWalksOnscreen:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+PetalburgCity_Movement_PlayerWalksToRival:
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+PetalburgCity_Movement_RivalLeaves:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+PetalburgCity_Movement_WallyWalksToPlayer:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	step_end
+
+PetalburgCity_Movement_WallyWalksToPlayer2:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+PetalburgCity_Movement_WallyLeaves:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	step_end
+
+PetalburgCity_Movement_FaceLeft:
+	face_left
+	step_end
+
+PetalburgCity_Movement_FaceRight:
+	face_right
+	step_end
+
+PetalburgCity_Text_Hello:
+	.string "Hey, {PLAYER}{KUN}!$"
+
+PetalburgCity_Text_RivalWeMadeIt:
+	.string "Well, we made it!\n"
+	.string "The PETALBURG CITY GYM!\p"
+	.string "It feels like just yesterday we started\n"
+	.string "our journey…\p"
+	.string "But look how far we've come,\n"
+	.string "{PLAYER}{KUN}!\p"
+	.string "I think you're ready for this challenge.\n"
+	.string "Good luck taking on your DAD!\p"
+	.string "I'm going to swing by home first,\n"
+	.string "before I take on the GYM myself.\p"
+	.string "Catch you later, {PLAYER}{KUN}!\n"
+	.string "Let's both give it our all!$"
+
+PetalburgCity_Text_WallyWantsToBattle:
+	.string "I didn't expect to see you here…\p"
+	.string "I was on my way back to MAUVILLE,\n"
+	.string "but I realized I left my medicine at\l"
+	.string "home.\p"
+	.string "{PLAYER}{KUN}, I've been training\n"
+	.string "hard and I think I'm ready for another\l"
+	.string "battle!\p"
+	.string "Will you battle me before you take on\n"
+	.string "the PETALBURG GYM?\p"
+	.string "I want to show you how much I've grown!$"
+
+PetalburgCity_Text_WallyAccept:
+	.string "Great! Thanks, {PLAYER}{KUN}! I'm excited\n"
+	.string "to see how much we’ve both grown!\p"
+	.string "Here I come!$"
+
+PetalburgCity_Text_WallyWaitInHouse:
+	.string "Oh, that’s okay!\p"
+	.string "Good luck with the GYM, {PLAYER}{KUN}!\n"
+	.string "I know you can do it!$"
+
+PetalburgCity_Text_WallyDefeat:
+    .string "I’ve still got a lot to learn…$"
+
+PetalburgCity_Text_WallyPostBattle:
+    .string "You’re still amazing, {PLAYER}{KUN}!\n"
+    .string "I’ll keep getting stronger. Maybe next\l"
+	.string "time.\p"
+    .string "Good luck with your GYM battle!$"
+
+PetalburgCity_Text_WallyAfterSurf:
+    .string "Hi, {PLAYER}{KUN}! Great job at the GYM!\p"
+    .string "I was just about to head back to\n"
+	.string "MAUVILLE.\p"
+    .string "Would you like to come with me?\n"
+    .string "It would be nice to travel together!$"
+
+PetalburgCity_Text_WallyGoToMauville:
+	.string "Awesome! Let’s go!$"
+
+PetalburgCity_Text_WallyLeaves:
+	.string "That’s okay!\n"
+	.string "Take care, {PLAYER}{KUN}!\p"
+	.string "I’m sure you’ve got more adventures\n"
+	.string "ahead!$"
 
 PetalburgCity_EventScript_MoveGymBoyToWestEntrance::
 	setobjectxyperm LOCALID_GYM_BOY, 5, 11
@@ -27,6 +260,8 @@ PetalburgCity_EventScript_SetGymDoorsUnlocked::
 PetalburgCity_OnFrame:
 	map_script_2 VAR_PETALBURG_CITY_STATE, 2, PetalburgCity_EventScript_WallyTutorial
 	map_script_2 VAR_PETALBURG_CITY_STATE, 4, PetalburgCity_EventScript_WalkToWallyHouse
+	map_script_2 VAR_PETALBURG_CITY_STATE, 6, PetalburgCity_OnWarp
+	map_script_2 VAR_PETALBURG_CITY_STATE, 7, PetalburgCity_RecievedSurfWallyFastTravel
 	.2byte 0
 
 PetalburgCity_EventScript_WallyTutorial::

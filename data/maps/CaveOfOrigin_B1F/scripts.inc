@@ -1,5 +1,159 @@
+.set LOCALID_WALLACE, 1
+.set LOCALID_CRAIG, 2
+.set LOCALID_SMITH, 3
+.set LOCALID_WEEBRA, 4
+
 CaveOfOrigin_B1F_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, CaveOfOrigin_B1F_OnFrame
 	.byte 0
+
+CaveOfOrigin_B1F_OnFrame:
+	map_script_2 VAR_TEMP_1, 1, CaveOfOrigin_B1F_EventScript_CheckBeatSmith
+	map_script_2 VAR_TEMP_1, 2, CaveOfOrigin_B1F_EventScript_CheckBeatCraig
+	map_script_2 VAR_TEMP_1, 3, CaveOfOrigin_B1F_EventScript_CheckBeatWeebra
+	.2byte 0
+
+CaveOfOrigin_B1F_EventScript_Smith::
+	setvar VAR_TEMP_1, 1
+	trainerbattle_single TRAINER_SMITH, CaveOfOrigin_B1F_Text_SmithIntro, CaveOfOrigin_B1F_Text_SmithDefeated
+CaveOfOrigin_B1F_EventScript_SmithPostBattle::
+	msgbox CaveOfOrigin_B1F_Text_SmithPostBattle, MSGBOX_DEFAULT
+	setflag FLAG_DEFEATED_SMITH
+	goto_if_set FLAG_RECEIVED_REGIROCK_DOLL CaveOfOrigin_B1F_EventScript_End
+	givedecoration DECOR_REGIROCK_DOLL
+	goto_if_eq VAR_RESULT, FALSE, CaveOfOrigin_B1F_EventScript_NoRoomForDeco
+	msgbox CaveOfOrigin_B1F_Text_SmithPostBattle2, MSGBOX_DEFAULT
+	setflag FLAG_RECEIVED_REGIROCK_DOLL
+	fadescreen FADE_TO_BLACK
+	special Script_FadeOutMapMusic
+	removeobject LOCALID_SMITH
+	setflag FLAG_HIDE_SMITH
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+CaveOfOrigin_B1F_EventScript_CheckBeatSmith::
+	setvar VAR_TEMP_1, 0
+	goto_if_set FLAG_DEFEATED_SMITH, CaveOfOrigin_B1F_EventScript_End
+	setvar 0x8005, TRAINER_SMITH
+	special HasRematchBeenFought
+	goto_if_eq VAR_RESULT, TRUE, CaveOfOrigin_B1F_EventScript_SmithPostBattle
+	release
+	end
+
+CaveOfOrigin_B1F_EventScript_Craig::
+	setvar VAR_TEMP_1, 2
+	trainerbattle_single TRAINER_CRAIG, CaveOfOrigin_B1F_Text_CraigIntro, CaveOfOrigin_B1F_Text_CraigDefeated
+CaveOfOrigin_B1F_EventScript_CraigPostBattle::
+	msgbox CaveOfOrigin_B1F_Text_CraigPostBattle, MSGBOX_DEFAULT
+	setflag FLAG_DEFEATED_CRAIG
+	goto_if_set FLAG_RECEIVED_REGISTEEL_DOLL CaveOfOrigin_B1F_EventScript_End
+	givedecoration DECOR_REGISTEEL_DOLL
+	goto_if_eq VAR_RESULT, FALSE, CaveOfOrigin_B1F_EventScript_NoRoomForDeco
+	setflag FLAG_RECEIVED_REGISTEEL_DOLL
+	fadescreen FADE_TO_BLACK
+	special Script_FadeOutMapMusic
+	removeobject LOCALID_CRAIG
+	setflag FLAG_HIDE_CRAIG
+	addobject LOCALID_WEEBRA
+	clearflag FLAG_HIDE_WEEBRA
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+CaveOfOrigin_B1F_EventScript_CheckBeatCraig::
+	setvar VAR_TEMP_1, 0
+	goto_if_set FLAG_DEFEATED_CRAIG, CaveOfOrigin_B1F_EventScript_End
+	setvar 0x8005, TRAINER_CRAIG
+	special HasRematchBeenFought
+	goto_if_eq VAR_RESULT, TRUE, CaveOfOrigin_B1F_EventScript_CraigPostBattle
+	release
+	end
+
+CaveOfOrigin_B1F_EventScript_Weebra::
+	setvar VAR_TEMP_1, 3
+	trainerbattle_single TRAINER_WEEBRA, CaveOfOrigin_B1F_Text_WeebraIntro, CaveOfOrigin_B1F_Text_WeebraDefeated
+CaveOfOrigin_B1F_EventScript_WeebraPostBattle::
+	msgbox CaveOfOrigin_B1F_Text_WeebraPostBattle, MSGBOX_DEFAULT
+	setflag FLAG_DEFEATED_WEEBRA
+	goto_if_set FLAG_RECEIVED_REGICE_DOLL CaveOfOrigin_B1F_EventScript_End
+	givedecoration DECOR_REGICE_DOLL
+	goto_if_eq VAR_RESULT, FALSE, CaveOfOrigin_B1F_EventScript_NoRoomForDeco
+	setflag FLAG_RECEIVED_REGICE_DOLL
+	fadescreen FADE_TO_BLACK
+	special Script_FadeOutMapMusic
+	removeobject LOCALID_WEEBRA
+	setflag FLAG_HIDE_WEEBRA
+	addobject LOCALID_SMITH
+	clearflag FLAG_HIDE_SMITH
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+CaveOfOrigin_B1F_EventScript_CheckBeatWeebra::
+	setvar VAR_TEMP_1, 0
+	goto_if_set FLAG_DEFEATED_WEEBRA, CaveOfOrigin_B1F_EventScript_End
+	setvar 0x8005, TRAINER_WEEBRA
+	special HasRematchBeenFought
+	goto_if_eq VAR_RESULT, TRUE, CaveOfOrigin_B1F_EventScript_WeebraPostBattle
+	release
+	end
+
+CaveOfOrigin_B1F_EventScript_NoRoomForDeco::
+	msgbox CaveOfOrigin_B1F_Text_NoRoomForDeco, MSGBOX_DEFAULT
+CaveOfOrigin_B1F_EventScript_End::
+	release
+	end
+
+CaveOfOrigin_B1F_Text_SmithIntro:
+	.string "Hey! What's up?\n"
+	.string "Let me see how much zest you've got!$"
+
+CaveOfOrigin_B1F_Text_SmithDefeated:
+	.string "You're a zest god!$"
+
+CaveOfOrigin_B1F_Text_SmithPostBattle:
+	.string "I'm impressed! You beat me with all my\n"
+	.string "favorites!\p"
+	.string "As a token of respect, I want you to\n"
+	.string "have this. It doesn't do anything, but\l"
+	.string "it looks cool!$"
+
+CaveOfOrigin_B1F_Text_SmithPostBattle2:
+	.string "Peace out, nerd!$"
+
+CaveOfOrigin_B1F_Text_CraigIntro:
+	.string "They say only a few can enter here, yet\n"
+	.string "somehow… I was permitted.\p"
+	.string "Why, you ask?\n"
+	.string "Well, that's a secret.\p"
+	.string "Instead, let's battle. I think I can\n"
+	.string "gather some interesting data from you.$"
+
+CaveOfOrigin_B1F_Text_CraigDefeated:
+	.string "This is good data!\n"
+	.string "I can use this.$"
+
+CaveOfOrigin_B1F_Text_CraigPostBattle:
+	.string "You know, most people wouldn't believe\n"
+	.string "I was allowed in here.\p"
+	.string "Here, take this as a token of our match.\n"
+	.string "A little something from… places unseen.$"
+
+CaveOfOrigin_B1F_Text_WeebraIntro:
+	.string "Intruders! Sound the alarm! That's the\n"
+	.string "line, right?$"
+
+CaveOfOrigin_B1F_Text_WeebraDefeated:
+	.string "Guess someone finally busted outta\n"
+	.string "their cage…$"
+
+CaveOfOrigin_B1F_Text_WeebraPostBattle:
+	.string "Anyway - a cool cat like you is gonna\n"
+	.string "need something fitting…$"
+
+CaveOfOrigin_B1F_Text_NoRoomForDeco:
+	.string "Looks like you don't have space for any\n"
+	.string "more decorations right now.\p"
+	.string "Better make some room and come back\n"
+	.string "later!$"
 
 CaveOfOrigin_B1F_EventScript_Wallace::
 	lock
@@ -17,36 +171,6 @@ CaveOfOrigin_B1F_EventScript_Wallace::
 	delay 30
 	applymovement LOCALID_CAVE_OF_ORIGIN_WALLACE, Common_Movement_FacePlayer
 	waitmovement 0
-	message CaveOfOrigin_B1F_Text_WhereIsRayquaza
-	waitmessage
-	goto CaveOfOrigin_B1F_EventScript_WheresRayquaza
-
-CaveOfOrigin_B1F_EventScript_WheresRayquaza::
-	multichoice 0, 0, MULTI_WHERES_RAYQUAZA, FALSE
-	switch VAR_RESULT
-	case 0, CaveOfOrigin_B1F_EventScript_AtCaveOfOrigin
-	case 1, CaveOfOrigin_B1F_EventScript_AtMtPyre
-	case 2, CaveOfOrigin_B1F_EventScript_AtSkyPillar
-	case 3, CaveOfOrigin_B1F_EventScript_DontRemember
-	goto CaveOfOrigin_B1F_EventScript_DontRemember
-	end
-
-CaveOfOrigin_B1F_EventScript_AtCaveOfOrigin::
-	message CaveOfOrigin_B1F_Text_ButWereInCaveOfOrigin
-	waitmessage
-	goto CaveOfOrigin_B1F_EventScript_WheresRayquaza
-
-CaveOfOrigin_B1F_EventScript_AtMtPyre::
-	message CaveOfOrigin_B1F_Text_OldLadyDidntMentionThat
-	waitmessage
-	goto CaveOfOrigin_B1F_EventScript_WheresRayquaza
-
-CaveOfOrigin_B1F_EventScript_DontRemember::
-	message CaveOfOrigin_B1F_Text_CantYouRememberSomehow
-	waitmessage
-	goto CaveOfOrigin_B1F_EventScript_WheresRayquaza
-
-CaveOfOrigin_B1F_EventScript_AtSkyPillar::
 	msgbox CaveOfOrigin_B1F_Text_WellHeadToSkyPillar, MSGBOX_DEFAULT
 	closemessage
 	playse SE_EXIT
@@ -60,59 +184,43 @@ CaveOfOrigin_B1F_EventScript_AtSkyPillar::
 	end
 
 CaveOfOrigin_B1F_Text_WallaceStory:
-	.string "Ah, so you are {PLAYER}{KUN}?\n"
-	.string "I've heard tales of your exploits.\p"
+	.string "Ah, so you are {PLAYER}{KUN}?\p"
+	.string "I've heard such marvelous tales of your\n"
+	.string "exploits.\p"
 	.string "My name is WALLACE.\p"
-	.string "I was once the GYM LEADER of\n"
-	.string "SOOTOPOLIS, but something came up.\p"
-	.string "So now, I've entrusted my mentor JUAN\n"
-	.string "with the GYM's operation.\p"
+	.string "As the GYM LEADER of SOOTOPOLIS, I've\n"
+	.string "spent my life immersed in its mysteries,\l"
+	.string "its beauty.\p"
+	.string "And now, here we are…\n"
+	.string "standing amidst a legend.\p"
 	.string "… … … … … …\n"
 	.string "… … … … … …\p"
-	.string "GROUDON and KYOGRE, the two POKéMON\n"
-	.string "wreaking havoc here, are considered\l"
-	.string "to be super-ancient POKéMON.\p"
-	.string "But there aren't just two super-\n"
-	.string "ancient POKéMON.\p"
-	.string "There is one more somewhere.\p"
-	.string "Somewhere, there is a super-\n"
-	.string "ancient POKéMON named RAYQUAZA.\p"
-	.string "It's said that it was RAYQUAZA that\n"
-	.string "becalmed the two combatants in\l"
-	.string "the distant past.\p"
-	.string "But even I have no clue as to\n"
-	.string "RAYQUAZA's whereabouts…$"
-
-CaveOfOrigin_B1F_Text_WhereIsRayquaza:
-	.string "WALLACE: {PLAYER}{KUN}, do you perhaps\n"
-	.string "know where RAYQUAZA is now?\p"
-	.string "If you do, please tell me.$"
-
-CaveOfOrigin_B1F_Text_ButWereInCaveOfOrigin:
-	.string "WALLACE: The CAVE OF ORIGIN?\p"
-	.string "But that's right here!\n"
-	.string "I need you to do better than that!\p"
-	.string "Please, I need you to think about\n"
-	.string "where RAYQUAZA might be right now.$"
-
-CaveOfOrigin_B1F_Text_OldLadyDidntMentionThat:
-	.string "WALLACE: MT. PYRE?\p"
-	.string "But when I met the old lady there\n"
-	.string "earlier, she made no mention of it.\p"
-	.string "I very much doubt that the old lady\n"
-	.string "would try to hide something from me…\p"
-	.string "{PLAYER}{KUN}, could you think about this\n"
-	.string "more carefully for me?$"
-
-CaveOfOrigin_B1F_Text_CantYouRememberSomehow:
-	.string "WALLACE: Huh? You don't remember?\n"
-	.string "Hmm… That's a problem…\p"
-	.string "Can't you remember somehow?$"
+	.string "GROUDON and KYOGRE… such power.\p"
+	.string "But according to the ancient carvings\n"
+	.string "here in the CAVE OF ORIGIN, there is yet\l"
+	.string "another being.\p"
+	.string "A sacred POKéMON, known in legends\n"
+	.string "as the DRAGON LORD.\p"
+	.string "It is said that in times of strife, this\n"
+	.string "ethereal being descended from the\l"
+	.string "heavens to quell the chaos below.\p"
+	.string "I believe that seeking out this\n"
+	.string "DRAGON LORD may be our only hope.\p"
+	.string "The SKY PILLAR, a monument to its\n"
+	.string "majesty, lies waiting on ROUTE 131.\p"
+	.string "I trust that we will find the answers we\n"
+	.string "seek there.\p"
+	.string "I've studied the carvings, and at long\n"
+	.string "last…\p"
+	.string "I believe I know how to unlock its\n"
+	.string "secrets.$"
 
 CaveOfOrigin_B1F_Text_WellHeadToSkyPillar:
-	.string "WALLACE: The SKY PILLAR?\p"
-	.string "That's it!\n"
-	.string "It must be the SKY PILLAR!\p"
-	.string "{PLAYER}{KUN}, there's not a moment to lose!\n"
-	.string "We'll head to the SKY PILLAR right away!$"
-
+	.string "WALLACE: {PLAYER}{KUN}, will you\n"
+	.string "accompany me?\p"
+	.string "There's not a moment to lose!\p"
+	.string "Let us make haste to the SKY PILLAR.\n"
+	.string "Time is of the essence!\p"
+	.string "I will go ahead and prepare to open\n"
+	.string "its entrance.\p"
+	.string "Please meet me there as soon as you can.$"

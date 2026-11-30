@@ -1,7 +1,23 @@
 FortreeCity_Gym_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, FortreeCity_Gym_OnTransition
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, FortreeCity_Gym_OnWarp
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, FortreeCity_Gym_OnFrame
 	.byte 0
+
+FortreeCity_Gym_OnFrame:
+	map_script_2 VAR_TEMP_1, 1, FortreeCity_Gym_EventScript_TryRematchReward
+	.2byte 0
+
+FortreeCity_Gym_EventScript_TryRematchReward::
+	setvar VAR_TEMP_1, 0
+	goto_if_set FLAG_GOT_WINONA_REMATCH_REWARD, FortreeCity_Gym_EventScript_TryRematchRewardEnd
+	setvar 0x8005, TRAINER_WINONA_3
+	special HasRematchBeenFought
+	goto_if_eq VAR_RESULT, TRUE, FortreeCity_Gym_EventScript_GiveRematchReward
+FortreeCity_Gym_EventScript_TryRematchRewardEnd::
+	ClearTrainerFlag TRAINER_WINONA_5
+	releaseall
+	end
 
 FortreeCity_Gym_OnTransition:
 	special RotatingGate_InitPuzzle
@@ -65,9 +81,52 @@ FortreeCity_Gym_EventScript_GiveAerialAce::
 	return
 
 FortreeCity_Gym_EventScript_WinonaRematch::
+	goto_if_set FLAG_GOT_WINONA_REMATCH_REWARD, FortreeCity_Gym_EventScript_WinonaRematchContinue
+	setvar 0x8005, TRAINER_WINONA_3
+	special HasRematchBeenFought
+	goto_if_eq VAR_RESULT, TRUE, FortreeCity_Gym_EventScript_GiveRematchReward
+FortreeCity_Gym_EventScript_WinonaRematchContinue::
+	setvar VAR_TEMP_1, 1
 	trainerbattle_rematch_double TRAINER_WINONA_1, FortreeCity_Gym_Text_WinonaPreRematch, FortreeCity_Gym_Text_WinonaRematchDefeat, FortreeCity_Gym_Text_WinonaRematchNeedTwoMons
 	msgbox FortreeCity_Gym_Text_WinonaPostRematch, MSGBOX_AUTOCLOSE
+	release
 	end
+FortreeCity_Gym_EventScript_GiveRematchReward::
+	msgbox FortreeCity_Gym_Text_WinonaGiveRematchReward, MSGBOX_DEFAULT
+	getpartysize
+	goto_if_eq VAR_RESULT, PARTY_SIZE, FortreeCity_Gym_EventScript_NoRoom
+	playfanfare MUS_OBTAIN_ITEM
+	message LavaridgeTown_Text_ReceivedTheEgg
+	waitfanfare
+	giveegg SPECIES_TOGEPI
+	msgbox FortreeCity_Gym_Text_GaveReward, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_GOT_WINONA_REMATCH_REWARD
+	release
+	end
+FortreeCity_Gym_EventScript_NoRoom::
+	msgbox FortreeCity_Gym_Text_NoRoomForReward, MSGBOX_DEFAULT
+	closemessage
+	release
+	end
+
+FortreeCity_Gym_Text_WinonaGiveRematchReward:
+	.string "Your performance in battle was truly\n"
+	.string "breathtaking, {PLAYER}.\p"
+	.string "To honor your graceful strength, I wish\n"
+	.string "to present you with a most cherished\l"
+	.string "gift.$"
+
+FortreeCity_Gym_Text_NoRoomForReward:
+	.string "Ah, it seems your party is full.\n"
+	.string "Clear some space, and I shall keep\l"
+	.string "this EGG safe for you until then.$"
+
+FortreeCity_Gym_Text_GaveReward:
+	.string "Please accept this TOGEPI EGG.\p"
+	.string "It embodies the hope and wonder of\n"
+	.string "new beginnings and the sky's limitless\l"
+	.string "potential.$"
 
 FortreeCity_Gym_EventScript_Jared::
 	trainerbattle_single TRAINER_JARED, FortreeCity_Gym_Text_JaredIntro, FortreeCity_Gym_Text_JaredDefeat
@@ -139,11 +198,15 @@ FortreeCity_Gym_Text_GymGuideAdvice:
 	.string "bound {PLAYER}?\p"
 	.string "FORTREE GYM LEADER WINONA is\n"
 	.string "a master of FLYING-type POKéMON.\p"
-	.string "She's waiting at the back of this GYM,\n"
-	.string "behind the rotating doors.\p"
-	.string "She's waiting for new challengers\n"
-	.string "who are trying to take wing!\p"
-	.string "Okay, go for it!$"
+	.string "Every member of her team has a\n"
+	.string "different secondary type!\p"
+	.string "Her GRASS-type flier seems to\n"
+	.string "resist the cold and heat better\l"
+	.string "than you might expect.\p"
+	.string "Watch out for her ace, too.\p"
+	.string "It might look cute, but when\n"
+	.string "that thing sets up…\p"
+	.string "Ah, who am I kidding? You got this!$"
 
 FortreeCity_Gym_Text_GymGuidePostVictory:
 	.string "You did it!\n"
@@ -289,8 +352,6 @@ FortreeCity_Gym_Text_WinonaPreRematch:
 	.string "gravity's pull on the ground.\p"
 	.string "But by striving for excellence,\n"
 	.string "we have the power to soar!\p"
-	.string "You have scaled the pinnacle as\n"
-	.string "the reigning CHAMPION.\p"
 	.string "Please, allow me to see your power\n"
 	.string "at full flight!$"
 

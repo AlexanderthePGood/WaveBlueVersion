@@ -1,3 +1,8 @@
+.set LOCALID_RIVAL, 16
+.set LOCALID_RIVAL_ON_BIKE, 25
+.set LOCALID_SCOTT, 43
+.set LOCALID_RAIKOU, 44
+
 Route119_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, Route119_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, Route119_OnTransition
@@ -5,6 +10,7 @@ Route119_MapScripts::
 
 Route119_OnResume:
 	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, Route119_EventScript_TryRemoveKecleon
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, Route119_EventScript_TryRemoveRaikou
 	end
 
 Route119_EventScript_TryRemoveKecleon::
@@ -13,7 +19,16 @@ Route119_EventScript_TryRemoveKecleon::
 	removeobject VAR_LAST_TALKED
 	return
 
+Route119_EventScript_TryRemoveRaikou::
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Common_EventScript_NopReturn
+	removeobject LOCALID_RAIKOU
+	return
+
 Route119_OnTransition:
+	call_if_unset FLAG_CAUGHT_RAIKOU, Route119_EventScript_TryShowRaikou
+	call_if_set FLAG_CAUGHT_RAIKOU, Route119_EventScript_HideRaikou
+	call_if_unset FLAG_STARTED_FINAL_LIGHTNING_SEARCH, Route119_EventScript_HideRaikou
 	call Common_EventScript_SetupRivalGfxId
 	call Common_EventScript_SetupRivalOnBikeGfxId
 	call_if_eq VAR_WEATHER_INSTITUTE_STATE, 1, Route119_EventScript_MoveInstituteWorkersDownstairs
@@ -24,6 +39,15 @@ Route119_EventScript_MoveInstituteWorkersDownstairs::
 	setflag FLAG_HIDE_WEATHER_INSTITUTE_2F_WORKERS
 	clearflag FLAG_HIDE_WEATHER_INSTITUTE_1F_WORKERS
 	setvar VAR_WEATHER_INSTITUTE_STATE, 2
+	return
+
+Route119_EventScript_HideRaikou::
+	setflag FLAG_HIDE_RAIKOU3
+	return
+
+Route119_EventScript_TryShowRaikou::
+	goto_if_set FLAG_DEFEATED_RAIKOU, Common_EventScript_NopReturn
+	clearflag FLAG_HIDE_RAIKOU3
 	return
 
 Route119_EventScript_RivalTrigger1::
@@ -475,9 +499,41 @@ Route119_EventScript_ScottWonAtFortreeGymCall::
 	releaseall
 	end
 
+Route119_EventScript_Raikou::
+	faceplayer
+	playmoncry SPECIES_RAIKOU, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setvar VAR_LAST_TALKED, LOCALID_RAIKOU
+	seteventmon SPECIES_RAIKOU, 40
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	special BattleSetup_StartLegendaryBattle
+	waitstate
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, Route119_EventScript_DefeatedRaikou
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, Route119_EventScript_RanFromRaikou
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, Route119_EventScript_RanFromRaikou
+	setflag FLAG_CAUGHT_RAIKOU
+	releaseall
+	end
+
+Route119_EventScript_DefeatedRaikou::
+	setflag FLAG_DEFEATED_RAIKOU
+	setvar VAR_0x8004, SPECIES_RAIKOU
+	goto Common_EventScript_LegendaryRanAway
+	end
+
+Route119_EventScript_RanFromRaikou::
+	setvar VAR_0x8004, SPECIES_RAIKOU
+	goto Common_EventScript_LegendaryRanAway
+	end
 Route119_Text_MayIntro:
 	.string "MAY: {PLAYER}{KUN}!\n"
 	.string "Where were you? I was looking for you!\p"
+	.string "I've been so busy lately… You won't\n"
+	.string "believe the amazing POKéMON I found!\l"
+	.string "But enough about that for now!\p"
 	.string "How much stronger have you gotten?\n"
 	.string "Let me check for you!\p"
 	.string "Ready with your POKéMON?\n"
@@ -486,13 +542,19 @@ Route119_Text_MayIntro:
 Route119_Text_MayDefeat:
 	.string "Achah!\n"
 	.string "{PLAYER}{KUN}, you're strong!\p"
-	.string "I was worried that you might be\n"
-	.string "struggling with your training.$"
+	.string "I guess I shouldn't be surprised.\n"
+	.string "You've always been so focused.$"
 
 Route119_Text_MayPresentForYou:
-	.string "MAY: But I had absolutely nothing to\n"
-	.string "worry about! Keep it up!\p"
-	.string "And, here! I have a present for you.$"
+	.string "MAY: Hey, you know…\n"
+	.string "I ran into some rare POKéMON while\l"
+	.string "training nearby.\p"
+	.string "I couldn't help but take notes on\n"
+	.string "them!\p"
+	.string "There's so much to learn beyond just\n"
+	.string "fighting hard, you know?\p"
+	.string "Oh, right! I almost forgot!\n"
+	.string "Here! I have a present for you.$"
 
 Route119_Text_MayExplainFly:
 	.string "MAY: Use FLY, and your POKéMON will\n"
@@ -510,6 +572,9 @@ Route119_Text_MayExplainFly:
 Route119_Text_BrendanIntro:
 	.string "BRENDAN: {PLAYER}! So this is where\n"
 	.string "you've been looking for POKéMON?\p"
+	.string "I've been so busy lately… You won't\n"
+	.string "believe the amazing POKéMON I found!\l"
+	.string "But enough about that for now!\p"
 	.string "Let me see how good you got.\n"
 	.string "I'll test you!\p"
 	.string "Now!\n"
@@ -517,12 +582,20 @@ Route119_Text_BrendanIntro:
 
 Route119_Text_BrendanDefeat:
 	.string "Hmm…\n"
-	.string "You've gotten pretty darn decent.$"
+	.string "You've gotten pretty darn decent.\p"
+	.string "I guess I shouldn't be surprised.\n"
+	.string "You've always been so focused.$"
 
 Route119_Text_BrendanIllGiveYouThis:
-	.string "BRENDAN: I'd say you're good enough\n"
-	.string "to search for POKéMON anywhere.\p"
-	.string "Here, I'll give you this.\n"
+	.string "BRENDAN: Hey, you know…\n"
+	.string "I ran into some rare POKéMON while\l"
+	.string "training nearby.\p"
+	.string "I couldn't help but take notes on\n"
+	.string "them!\p"
+	.string "There's so much to learn beyond just\n"
+	.string "fighting hard, you know?\p"
+	.string "Oh, right! I almost forgot!\n"
+	.string "Here, I'll give you this.\p"
 	.string "Try it out.$"
 
 Route119_Text_BrendanExplainFly:
@@ -602,9 +675,9 @@ Route119_Text_WeatherInstitute:
 
 Route119_Text_TrainerTipsDecoration:
 	.string "TRAINER TIPS\p"
-	.string "Up to sixteen decorations and\n"
-	.string "furniture items can be placed in\l"
-	.string "a SECRET BASE.\p"
-	.string "Pick your favorite items and create\n"
-	.string "your very own SECRET BASE exactly the\l"
-	.string "way you want.$"
+	.string "Some POKéMON find better cover in\n"
+	.string "certain weather.\p"
+	.string "A SANDSTORM increases the SP. DEF of a\n"
+	.string "ROCK type POKéMON and those with SAND\l"
+	.string "VEIL, while HAIL gives extra DEFENSE to\l"
+	.string "ICE types.$"
