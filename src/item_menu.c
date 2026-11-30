@@ -1616,6 +1616,14 @@ static void CancelItemSwap(u8 taskId)
     gTasks[taskId].func = Task_BagMenu_HandleInput;
 }
 
+// Emerald Legacy hard mode: only Poke Balls can be used from the bag in battle
+static bool32 IsHardModeBattleItemBlocked(void)
+{
+    return FlagGet(FLAG_HARD)
+        && gBagPosition.location == ITEMMENULOCATION_BATTLE
+        && gBagPosition.pocket != POCKET_POKE_BALLS;
+}
+
 static void OpenContextMenu(u8 taskId)
 {
     switch (gBagPosition.location)
@@ -1623,7 +1631,7 @@ static void OpenContextMenu(u8 taskId)
     case ITEMMENULOCATION_BATTLE:
     case ITEMMENULOCATION_WALLY:
     case ITEMMENULOCATION_RAIDEND:
-        if (GetItemBattleUsage(gSpecialVar_ItemId))
+        if (GetItemBattleUsage(gSpecialVar_ItemId) && !IsHardModeBattleItemBlocked())
         {
             gBagMenu->contextMenuItemsPtr = sContextMenuItems_BattleUse;
             gBagMenu->contextMenuNumItems = ARRAY_COUNT(sContextMenuItems_BattleUse);
@@ -1743,7 +1751,10 @@ static void OpenContextMenu(u8 taskId)
     {
         u8 *end = CopyItemName(gSpecialVar_ItemId, gStringVar1);
         WrapFontIdToFit(gStringVar1, end, FONT_NORMAL, WindowWidthPx(WIN_DESCRIPTION) - 10 - 6);
-        StringExpandPlaceholders(gStringVar4, gText_Var1IsSelected);
+        if (GetItemBattleUsage(gSpecialVar_ItemId) && IsHardModeBattleItemBlocked())
+            StringExpandPlaceholders(gStringVar4, gText_CantUseHere);
+        else
+            StringExpandPlaceholders(gStringVar4, gText_Var1IsSelected);
         FillWindowPixelBuffer(WIN_DESCRIPTION, PIXEL_FILL(0));
         BagMenu_Print(WIN_DESCRIPTION, FONT_NORMAL, gStringVar4, 3, 1, 0, 0, 0, COLORID_NORMAL);
     }

@@ -32,6 +32,12 @@ extern const u8 gText_Smart[];
 extern const u8 gText_Tough[];
 
 extern const u8 gText_Normal[];
+extern const u8 gText_Hard[];
+extern const u8 gText_Hardcore[];
+extern const u8 gText_Birch_Nuzlocke[];
+extern const u8 gText_Birch_AreYouSure_Normal[];
+extern const u8 gText_Birch_AreYouSure_Hard[];
+extern const u8 gText_Birch_AreYouSure_Hardcore[];
 
 extern const u8 gText_Single[];
 extern const u8 gText_Double[];

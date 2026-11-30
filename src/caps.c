@@ -3,6 +3,52 @@
 #include "event_data.h"
 #include "caps.h"
 #include "pokemon.h"
+#include "data.h"
+#include "constants/opponents.h"
+
+static u32 GetLegacyHardModeLevelCap(void)
+{
+    u32 i, levelCap = 0;
+    u16 nextLeader;
+    const struct TrainerMon *party;
+
+    if (!FlagGet(FLAG_HARD) || FlagGet(FLAG_IS_CHAMPION))
+        return MAX_LEVEL;
+
+    if (!FlagGet(FLAG_BADGE01_GET))
+        nextLeader = TRAINER_ROXANNE_1;
+    else if (!FlagGet(FLAG_BADGE02_GET))
+    {
+        if (FlagGet(FLAG_BADGE04_GET))
+            nextLeader = TRAINER_FLANNERY_1;
+        else if (FlagGet(FLAG_BADGE03_GET))
+            nextLeader = TRAINER_WATTSON_1;
+        else
+            nextLeader = TRAINER_BRAWLY_1;
+    }
+    else if (!FlagGet(FLAG_BADGE03_GET))
+        nextLeader = TRAINER_WATTSON_1;
+    else if (!FlagGet(FLAG_BADGE04_GET))
+        nextLeader = TRAINER_FLANNERY_1;
+    else if (!FlagGet(FLAG_BADGE05_GET))
+        nextLeader = TRAINER_NORMAN_1;
+    else if (!FlagGet(FLAG_BADGE06_GET))
+        nextLeader = TRAINER_WINONA_1;
+    else if (!FlagGet(FLAG_BADGE07_GET))
+        nextLeader = TRAINER_TATE_AND_LIZA_1;
+    else if (!FlagGet(FLAG_BADGE08_GET))
+        nextLeader = TRAINER_WALLACE; // Legacy uses Wallace (TRAINER_WALLACE_1 there)
+    else
+        nextLeader = TRAINER_STEVEN;
+
+    party = GetTrainerPartyFromId(nextLeader);
+    for (i = 0; i < GetTrainerPartySizeFromId(nextLeader); i++)
+    {
+        if (party[i].lvl > levelCap)
+            levelCap = party[i].lvl;
+    }
+    return levelCap;
+}
 
 
 u32 GetCurrentLevelCap(void)
@@ -21,6 +67,10 @@ u32 GetCurrentLevelCap(void)
     };
 
     u32 i;
+
+    // Emerald Legacy hard mode: cap at the ace level of the next gym leader / champion
+    if (B_LEVEL_CAP_TYPE == LEVEL_CAP_FLAG_LIST)
+        return GetLegacyHardModeLevelCap();
 
     if (B_LEVEL_CAP_TYPE == LEVEL_CAP_FLAG_LIST)
     {
