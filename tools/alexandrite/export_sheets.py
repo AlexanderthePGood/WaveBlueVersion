@@ -34,7 +34,8 @@ def main():
     dump(wb['Type Chart Changes'], os.path.join(OUT, 'type_chart_changes.csv'))
     dump(wb['Change Log'], os.path.join(OUT, 'change_log.csv'))
     wb = openpyxl.load_workbook(movepools, data_only=True)
-    dump(wb['Retyped Learnsets'], os.path.join(OUT, 'pending_retyped_learnsets.csv'))
+    dump(wb['Retyped Gen 9'], os.path.join(OUT, 'retyped_gen9.csv'))
+    dump(wb['Gen 9 Holes & Fixes'], os.path.join(OUT, 'move_fixes.csv'))
     dump(wb['Fairy TMs'], os.path.join(OUT, 'pending_fairy_tms.csv'), header_row=2)
 
 

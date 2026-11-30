@@ -1,6 +1,4 @@
 Dex,Name,Vanilla Type,Vanilla Type 2,Alexandrite Type,Alexandrite Type 2
-9,Blastoise,Water,,Water,Steel
-22,Fearow,Normal,Flying,Flying,Dark
 35,Clefairy,Normal,,Normal,Fairy
 36,Clefable,Normal,,Normal,Fairy
 37,Vulpix,Fire,,Fire,Ghost
@@ -41,8 +39,6 @@ Dex,Name,Vanilla Type,Vanilla Type 2,Alexandrite Type,Alexandrite Type 2
 142,Aerodactyl,Rock,Flying,Rock,Dragon
 151,Mew,Psychic,,Psychic,Fairy
 154,Meganium,Grass,,Grass,Fairy
-157,Typhlosion,Fire,,Fire,Ground
-160,Feraligatr,Water,,Water,Dark
 164,Noctowl,Normal,Flying,Flying,Psychic
 175,Togepi,Normal,,Normal,Fairy
 176,Togetic,Normal,Flying,Fairy,Flying
@@ -57,7 +53,6 @@ Dex,Name,Vanilla Type,Vanilla Type 2,Alexandrite Type,Alexandrite Type 2
 238,Smoochum,Ice,Psychic,Ice,
 241,Miltank,Normal,,Normal,Fairy
 242,Blissey,Normal,,Normal,Fairy
-254,Sceptile,Grass,,Grass,Dragon
 274,Nuzleaf,Grass,Dark,Grass,Fighting
 275,Shiftry,Grass,Dark,Grass,Fighting
 282,Gardevoir,Psychic,,Psychic,Fairy

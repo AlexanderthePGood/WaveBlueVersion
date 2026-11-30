@@ -11,8 +11,10 @@ Inputs:
 Rewrites, for national dex #1-386 only:
   - src/data/pokemon/species_info/gen_{1,2,3}_families.h
       .baseHP .. .baseSpDefense, .types, .abilities, .evolutions
-  - src/data/pokemon/level_up_learnsets/gen_3.h   (Legacy level-up sets)
-  - src/data/pokemon/egg_moves.h                  (Legacy egg moves)
+  - src/data/pokemon/level_up_learnsets/gen_9.h   (official Gen 9 sets; the
+      retyped Pokemon get the 'Retyped Gen 9' proposals from the movepools workbook)
+  - src/data/moves_info.h                         (agreed move fixes, 'Gen 9 Holes & Fixes')
+Egg moves stay expansion's modern ones (baseline switched from Legacy to Gen 9 on 2026-11-30).
 
 The script is idempotent: run it on a clean tree, or re-run it after the
 sheets change. Rows still pending review (docs/alexandrite/data/pending_*)
@@ -30,7 +32,7 @@ LEGACY_COMMIT = '6465639'
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 DATA = os.path.join(ROOT, 'docs', 'alexandrite', 'data')
 SPECIES_FILES = ['src/data/pokemon/species_info/gen_%d_families.h' % g for g in (1, 2, 3)]
-LEARNSET_FILE = 'src/data/pokemon/level_up_learnsets/gen_3.h'
+LEARNSET_FILE = 'src/data/pokemon/level_up_learnsets/gen_9.h'
 EGG_FILE = 'src/data/pokemon/egg_moves.h'
 
 STAT_FIELDS = [('baseHP', 'HP'), ('baseAttack', 'Attack'), ('baseDefense', 'Defense'),
@@ -334,6 +336,74 @@ def patch_learnsets(dex_sp, legacy_levelup, legacy_egg):
     write(EGG_FILE, egg_text)
 
 
+def move_constants():
+    text = read('src/data/moves_info.h')
+    out = {}
+    for m in re.finditer(r'\n    \[(MOVE_\w+)\] =\s*\{.*?\.name = (?:COMPOUND_STRING|HANDLE_EXPANDED_MOVE_NAME)\("([^"]*)"', text, re.S):
+        out.setdefault(re.sub(r'[^A-Z0-9]', '', m.group(2).upper()), m.group(1))
+    return out
+
+
+def patch_retyped_learnsets(dex_sp):
+    """Write the 'Retyped Gen 9' proposals (docs/alexandrite/data/retyped_gen9.csv) into gen_9.h."""
+    names = move_constants()
+    info = '\n'.join(read(p) for p in SPECIES_FILES)
+    ls_text = read(LEARNSET_FILE)
+    with open(os.path.join(DATA, 'retyped_gen9.csv'), encoding='utf-8') as f:
+        rows = list(csv.DictReader(f))
+    col = next(c for c in rows[0] if c.startswith('Proposed level-up'))
+    for r in rows:
+        sp = dex_sp.get(int(r['Dex']))
+        loc = re.search(r'\[%s\]\s*=\s*\{(.*?)\n    \},' % sp, info, re.S)
+        lsname = re.search(r'\.levelUpLearnset = (s\w+)', loc.group(1) if loc else '')
+        if not lsname:
+            warnings.append('%s: no level-up array' % sp)
+            continue
+        items = []
+        for entry in r[col].split(', '):
+            m = re.match(r'(Evo|\d+) (.+?)[~*!]?$', entry.strip())
+            lvl = 0 if m.group(1) == 'Evo' else int(m.group(1))
+            key = re.sub(r'[^A-Z0-9]', '', m.group(2).upper())
+            if key not in names:
+                raise SystemExit('%s: unknown move %r' % (sp, m.group(2)))
+            items.append('    LEVEL_UP_MOVE(%2d, %s),' % (lvl, names[key]))
+        ls_text = replace_array(ls_text, lsname.group(1), 'struct LevelUpMove', items + ['    LEVEL_UP_END'])
+    write(LEARNSET_FILE, ls_text)
+
+
+# Agreed in the movepools workbook, tab 'Gen 9 Holes & Fixes' (2026-11-30).
+MOVE_FIXES = {
+    'MOVE_FAIRY_WIND': {'power': 50, 'category': 'DAMAGE_CATEGORY_PHYSICAL'},
+    'MOVE_FEINT_ATTACK': {'power': 50, 'category': 'DAMAGE_CATEGORY_SPECIAL'},
+    'MOVE_ASTONISH': {'category': 'DAMAGE_CATEGORY_SPECIAL'},
+    'MOVE_OMINOUS_WIND': {'power': 90},
+    'MOVE_HEART_STAMP': {'power': 50, 'chance': 33},
+    'MOVE_ANCIENT_POWER': {'power': 50, 'chance': 15},
+    'MOVE_MIRROR_SHOT': {'power': 50, 'accuracy': 100, 'chance': 33},
+}
+
+
+def patch_moves():
+    path = 'src/data/moves_info.h'
+    text = read(path)
+    for mv, fields in MOVE_FIXES.items():
+        m = re.search(r'\n    \[%s\] =\s*\{.*?\n    \},' % mv, text, re.S)
+        if not m:
+            raise SystemExit('move %s not found' % mv)
+        block = m.group(0)
+        for k, v in fields.items():
+            if k == 'chance':
+                block, n = re.subn(r'(\.chance = )\d+', r'\g<1>%d' % v, block, count=1)
+            elif k == 'accuracy':
+                block, n = re.subn(r'(\n        \.accuracy = )[^,]+', r'\g<1>%d' % v, block, count=1)
+            else:
+                block, n = re.subn(r'(\.%s = )[^,]+' % k, r'\g<1>%s' % v, block, count=1)
+            if n != 1:
+                raise SystemExit('%s: field %s not found' % (mv, k))
+        text = text[:m.start()] + block + text[m.end():]
+    write(path, text)
+
+
 def patch_type_chart():
     path = 'src/data/types_info.h'
     text = read(path)
@@ -353,7 +423,7 @@ def patch_type_chart():
 
 
 def patch_config():
-    for path, key, val in [('include/config/pokemon.h', 'P_LVL_UP_LEARNSETS', 'GEN_3'),
+    for path, key, val in [('include/config/pokemon.h', 'P_LVL_UP_LEARNSETS', 'GEN_9'),
                            ('include/config/item.h', 'I_USE_EVO_HELD_ITEMS_FROM_BAG', 'TRUE')]:
         text = read(path)
         text, n = re.subn(r'(#define %s\s+)\w+' % key, r'\g<1>%s' % val, text)
@@ -367,7 +437,8 @@ def main():
     dex_sp = dex_to_species()
     abilities, levelup, egg = load_legacy(legacy)
     patch_species(sheet, dex_sp, abilities)
-    patch_learnsets(dex_sp, levelup, egg)
+    patch_retyped_learnsets(dex_sp)
+    patch_moves()
     patch_type_chart()
     patch_config()
     for w in warnings:
