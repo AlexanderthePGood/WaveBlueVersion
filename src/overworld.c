@@ -393,6 +393,8 @@ static void (*const sMovementStatusHandler[])(struct LinkPlayerObjectEvent *, st
 void DoWhiteOut(void)
 {
     RunScriptImmediately(EventScript_WhiteOut);
+    if (FlagGet(FLAG_NUZLOCKE)) // Emerald Legacy Hardcore: a whiteout ends the run
+        DoSoftReset();
     HealPlayerParty();
     Overworld_ResetStateAfterWhiteOut();
     SetWarpDestinationToLastHealLocation();

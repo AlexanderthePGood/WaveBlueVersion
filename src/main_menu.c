@@ -42,8 +42,8 @@
 #include "mystery_gift_menu.h"
 #include "constants/flags.h"
 
-// Emerald Legacy's Hardcore (Nuzlocke) difficulty; off until that mode is ported
-#define ALEXANDRITE_HARDCORE_NUZLOCKE FALSE
+// Emerald Legacy's Hardcore (Nuzlocke) difficulty in Birch's menu
+#define ALEXANDRITE_HARDCORE_NUZLOCKE TRUE
 
 /*
  * Main menu state machine

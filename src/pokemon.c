@@ -2492,6 +2492,9 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
         case MON_DATA_DAYS_SINCE_FORM_CHANGE:
             retVal = boxMon->daysSinceFormChange;
             break;
+        case MON_DATA_DEAD:
+            retVal = boxMon->dead;
+            break;
         default:
             break;
         }
@@ -2925,6 +2928,9 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
         }
         case MON_DATA_DAYS_SINCE_FORM_CHANGE:
             SET8(boxMon->daysSinceFormChange);
+            break;
+        case MON_DATA_DEAD:
+            SET8(boxMon->dead);
             break;
         }
     }
@@ -3415,6 +3421,9 @@ void PokemonToBattleMon(struct Pokemon *src, struct BattlePokemon *dst)
 
 bool8 ExecuteTableBasedItemEffect(struct Pokemon *mon, enum Item item, u8 partyIndex, u8 moveIndex)
 {
+    // Emerald Legacy Hardcore: no healing, reviving or Rare Candy on a Pokemon that has fallen
+    if (IsNuzlockeDead(&mon->box))
+        return TRUE;
     return PokemonUseItemEffects(mon, item, partyIndex, moveIndex, FALSE);
 }
 
@@ -6466,9 +6475,34 @@ void UpdateMonPersonality(struct BoxPokemon *boxMon, u32 personality)
     SetBoxMonData(boxMon, MON_DATA_TERA_TYPE, &teraType);
 }
 
+// Emerald Legacy Hardcore Nuzlocke: a Pokemon that fainted after the Pokedex
+// was obtained stays fainted. Outside Hardcore the mark is simply cleared.
+bool32 IsNuzlockeDead(struct BoxPokemon *boxMon)
+{
+    u32 dead = FALSE;
+
+    if (!GetBoxMonData(boxMon, MON_DATA_DEAD))
+        return FALSE;
+    if (FlagGet(FLAG_NUZLOCKE) && FlagGet(FLAG_SYS_POKEDEX_GET))
+        return TRUE;
+    SetBoxMonData(boxMon, MON_DATA_DEAD, &dead);
+    return FALSE;
+}
+
+void MarkNuzlockeDeadIfHardcore(struct Pokemon *mon)
+{
+    u32 dead = TRUE;
+
+    if (FlagGet(FLAG_NUZLOCKE) && FlagGet(FLAG_SYS_POKEDEX_GET))
+        SetMonData(mon, MON_DATA_DEAD, &dead);
+}
+
 void HealPokemon(struct Pokemon *mon)
 {
     u32 data;
+
+    if (IsNuzlockeDead(&mon->box))
+        return;
 
     data = GetMonData(mon, MON_DATA_MAX_HP);
     SetMonData(mon, MON_DATA_HP, &data);
@@ -6482,6 +6516,9 @@ void HealPokemon(struct Pokemon *mon)
 void HealBoxPokemon(struct BoxPokemon *boxMon)
 {
     u32 data;
+
+    if (IsNuzlockeDead(boxMon))
+        return;
 
     data = 0;
     SetBoxMonData(boxMon, MON_DATA_HP_LOST, &data);

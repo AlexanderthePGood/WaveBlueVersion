@@ -11218,6 +11218,9 @@ void SetValuesOnFaint(enum BattlerId battler)
     if (IsOnPlayerSide(battler))
     {
         gHitMarker |= HITMARKER_PLAYER_FAINTED;
+        if (GetBattlerMon(battler) >= &gParties[B_TRAINER_PLAYER][0]
+         && GetBattlerMon(battler) < &gParties[B_TRAINER_PLAYER][PARTY_SIZE])
+            MarkNuzlockeDeadIfHardcore(GetBattlerMon(battler));
         if (gBattleResults.playerFaintCounter < 255)
             gBattleResults.playerFaintCounter++;
         AdjustFriendshipOnBattleFaint(battler);

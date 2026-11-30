@@ -3089,6 +3089,9 @@ static void TradeMons(u8 playerPartyIdx, u8 partnerPartyIdx)
     else
         playerMon = &gParties[B_TRAINER_PLAYER][playerPartyIdx];
 
+    u32 dead = FALSE; // Emerald Legacy: a traded Pokemon loses its Hardcore fainted mark
+    SetMonData(playerMon, MON_DATA_DEAD, &dead);
+
     u16 playerMail = GetMonData(playerMon, MON_DATA_MAIL);
     partnerMon = &gParties[B_TRAINER_OPPONENT_A][partnerPartyIdx];
     u16 partnerMail = GetMonData(partnerMon, MON_DATA_MAIL);
