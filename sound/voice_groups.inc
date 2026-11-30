@@ -201,3 +201,6 @@
 .include "sound/voicegroups/rg_sevii_45.inc"
 .include "sound/voicegroups/rg_sevii_67.inc"
 .include "sound/voicegroups/drumsets/rg_credits.inc"
+.include "sound/voicegroups/legacy_drumset.inc"
+.include "sound/voicegroups/legacy_zinnia.inc"
+.include "sound/voicegroups/legacy_wally.inc"
