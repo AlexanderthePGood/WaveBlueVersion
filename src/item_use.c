@@ -776,6 +776,18 @@ void ItemUseOutOfBattle_PowderJar(u8 taskId)
     }
 }
 
+// Emerald Legacy: the Soot Sack shows how much ash has been gathered
+void ItemUseOutOfBattle_SootSack(u8 taskId)
+{
+    ConvertIntToDecimalStringN(gStringVar1, VarGet(VAR_ASH_GATHER_COUNT), STR_CONV_MODE_LEFT_ALIGN, 4);
+    StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("ASH QTY:\n{STR_VAR_1}{PAUSE_UNTIL_PRESS}"));
+
+    if (!gTasks[taskId].tUsingRegisteredKeyItem)
+        DisplayItemMessage(taskId, FONT_NORMAL, gStringVar4, CloseItemMessage);
+    else
+        DisplayItemMessageOnField(taskId, gStringVar4, Task_CloseCantUseKeyItemMessage);
+}
+
 void ItemUseOutOfBattle_Berry(u8 taskId)
 {
     if (IsPlayerFacingEmptyBerryTreePatch() == TRUE)

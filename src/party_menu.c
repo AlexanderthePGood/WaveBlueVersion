@@ -185,7 +185,7 @@ struct PartyMenuInternal
     u32 spriteIdCancelPokeball:7;
     u32 messageId:14;
     u8 windowId[3];
-    u8 actions[8];
+    u8 actions[10]; // Alexandrite: room for optional HM field moves (9 shown at most)
     u8 numActions;
     // In vanilla Emerald, only the first 0xB0 hwords (0x160 bytes) are actually used.
     // However, a full 0x100 hwords (0x200 bytes) are allocated.
@@ -2970,6 +2970,18 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
         }
     }
 
+    // Alexandrite optional HMs: also list HM field moves the Pokemon could learn
+    for (j = 0; j != FIELD_MOVES_COUNT; j++)
+    {
+        enum Move fieldMove = FieldMove_GetMoveId(j);
+
+        if (!FieldMove_IsVisible(j) || MonKnowsMove(&mons[slotId], fieldMove))
+            continue;
+        if (MonCanUseFieldMove(&mons[slotId], fieldMove)
+         && sPartyMenuInternal->numActions < 6) // keep room for Switch/Item/Cancel; window fits 9 rows
+            AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
+    }
+
     if (!InBattlePike())
     {
         if (GetMonData(&mons[1], MON_DATA_SPECIES) != SPECIES_NONE)
@@ -5530,6 +5542,26 @@ bool8 MonKnowsMove(struct Pokemon *mon, enum Move move)
     {
         if (GetMonData(mon, MON_DATA_MOVE1 + i) == move)
             return TRUE;
+    }
+    return FALSE;
+}
+
+// Alexandrite: HMs are optional. A Pokemon that could learn an HM can use its
+// field move without knowing it, as long as the player owns that HM.
+bool32 MonCanUseFieldMove(struct Pokemon *mon, enum Move move)
+{
+    u32 i;
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+
+    if (species == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
+        return FALSE;
+    if (MonKnowsMove(mon, move))
+        return TRUE;
+
+    for (i = NUM_TECHNICAL_MACHINES + 1; i <= NUM_ALL_MACHINES; i++)
+    {
+        if (gTMHMItemMoveIds[i].moveId == move)
+            return CheckBagHasItem(gTMHMItemMoveIds[i].itemId, 1) && CanLearnTeachableMove(species, move);
     }
     return FALSE;
 }
