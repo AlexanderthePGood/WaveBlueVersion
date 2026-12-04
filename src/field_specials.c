@@ -5846,7 +5846,7 @@ bool8 CheckAddCoins(void)
 // Changes a Deoxys' form
 void TryChangeDeoxysForm(void)
 {
-    u16 baseSpecies = GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_SPECIES);
+    u16 baseSpecies = GetMonData(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], MON_DATA_SPECIES);
     u16 targetSpecies;
 
     if (baseSpecies == SPECIES_DEOXYS)
@@ -5870,8 +5870,8 @@ void TryChangeDeoxysForm(void)
          gSpecialVar_Result = FALSE;
          return;
     }
-    SetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_SPECIES, &targetSpecies);
-    CalculateMonStats(&gPlayerParty[gSpecialVar_0x8004]);
+    SetMonData(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], MON_DATA_SPECIES, &targetSpecies);
+    CalculateMonStats(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004]);
     gSpecialVar_Result = TRUE;
     return;
 }
@@ -5883,7 +5883,7 @@ void CheckSpecies(void)
     struct Pokemon *pokemon;
     for (i = 0; i < CalculatePlayerPartyCount(); i++)
     {
-        pokemon = &gPlayerParty[i];
+        pokemon = &gParties[B_TRAINER_PLAYER][i];
         if (GetMonData(pokemon, MON_DATA_SANITY_HAS_SPECIES) && !GetMonData(pokemon, MON_DATA_IS_EGG))
         {
             species = GetMonData(pokemon, MON_DATA_SPECIES);
