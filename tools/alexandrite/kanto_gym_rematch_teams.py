@@ -14,7 +14,7 @@ BLOCK_RE = re.compile(r'\n=== TRAINER_LEADER_(?:BROCK|MISTY|LT_SURGE|ERIKA|KOGA|
 
 # Ace (last mon) item, type item for the rest.
 ITEMS = {
-    'BROCK': ('ITEM_EVIOLITE', 'ITEM_HARD_STONE'),
+    'BROCK': ('ITEM_LEFTOVERS', 'ITEM_HARD_STONE'),
     'MISTY': ('ITEM_LEFTOVERS', 'ITEM_MYSTIC_WATER'),
     'LT_SURGE': ('ITEM_LEFTOVERS', 'ITEM_MAGNET'),
     'ERIKA': ('ITEM_LEFTOVERS', 'ITEM_MIRACLE_SEED'),
@@ -27,10 +27,10 @@ ITEMS = {
 # tier -> list of (species, level); levels for tiers 3-5 are the tier level.
 TEAMS = {
     'BROCK': {
-        2: [('OMANYTE', 24), ('KABUTO', 24), ('GRAVELER', 25), ('ONIX', 25)],
-        3: ['GOLEM', 'OMASTAR', 'KABUTOPS', 'AERODACTYL', 'ONIX'],
-        4: ['TYRANITAR', 'GOLEM', 'KABUTOPS', 'OMASTAR', 'AERODACTYL', 'ONIX'],
-        5: ['TYRANITAR', 'AERODACTYL', 'GOLEM', 'ARMALDO', 'CRADILY', 'ONIX'],
+        2: [('OMANYTE', 24), ('KABUTO', 24), ('GRAVELER', 25), ('STEELIX', 25)],
+        3: ['RHYDON', 'OMASTAR', 'KABUTOPS', 'AERODACTYL', 'STEELIX'],
+        4: ['TYRANITAR', 'RHYDON', 'KABUTOPS', 'OMASTAR', 'AERODACTYL', 'STEELIX'],
+        5: ['TYRANITAR', 'AERODACTYL', 'OMASTAR', 'ARMALDO', 'CRADILY', 'STEELIX'],
     },
     'MISTY': {
         2: [('TENTACOOL', 29), ('AZUMARILL', 29), ('VAPOREON', 29), ('STARMIE', 30)],
