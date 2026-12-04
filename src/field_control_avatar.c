@@ -242,6 +242,7 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
         return TRUE;
 
     // Emerald Legacy: R switches between Mach and Acro Bike once unlocked
+#if !IS_FRLG
     if (input->pressedRButton && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE) && FlagGet(FLAG_UNLOCKED_BIKE_SWITCHING))
     {
         if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_MACH_BIKE)
@@ -259,6 +260,7 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
             PlaySE(SE_BIKE_BELL);
         }
     }
+#endif
 
     if (input->input_field_1_2 && DEBUG_OVERWORLD_MENU && !DEBUG_OVERWORLD_IN_MENU)
     {

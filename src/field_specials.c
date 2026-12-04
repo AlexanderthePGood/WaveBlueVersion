@@ -503,6 +503,9 @@ bool32 ShouldDoRoxanneCall(void)
 
 bool32 ShouldDoNormanRematchCall(void)
 {
+#if IS_FRLG
+    return FALSE; // Hoenn-only (Emerald Legacy Norman rematch call)
+#else
     if (FlagGet(FLAG_ENABLE_NORMAN_REMATCH_CALL))
     {
         switch (gMapHeader.mapType)
@@ -524,6 +527,7 @@ bool32 ShouldDoNormanRematchCall(void)
     }
 
     return TRUE;
+#endif
 }
 
 bool32 ShouldUpdateGymLeaderRematches(void)
@@ -5961,6 +5965,7 @@ void CheckFoundAllKecleon(void)
 
 void CheckGotAllKantoStarters(void)
 {
+#if !IS_FRLG // Hoenn-only (Emerald Legacy rival starter gifts)
     if (FlagGet(FLAG_RIVAL_GOT_BULBASAUR) &&
         FlagGet(FLAG_RIVAL_GOT_CHARMANDER) &&
         FlagGet(FLAG_RIVAL_GOT_SQUIRTLE))
@@ -5968,4 +5973,5 @@ void CheckGotAllKantoStarters(void)
         FlagSet(FLAG_RIVAL_GOT_ALL_KANTO_MONS);
         return;
     }
+#endif
 }

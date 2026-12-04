@@ -110,7 +110,11 @@ enum Language
 #define ROAMER_COUNT 1 // Number of maximum concurrent active roamers
 
 // Bag constants
+#if IS_FRLG
+#define BAG_ITEMS_COUNT 58 // Alexandrite FireRed: FRLG's SaveBlock1 has 168 fewer free bytes, so 58 is the most that fits
+#else
 #define BAG_ITEMS_COUNT 100 // Emerald Legacy uses 120; 100 is the most that fits expansion's save block
+#endif
 #define BAG_KEYITEMS_COUNT 30
 #define BAG_POKEBALLS_COUNT 16
 #define BAG_TMHM_COUNT 64

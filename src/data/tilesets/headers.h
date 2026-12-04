@@ -1542,6 +1542,7 @@ const struct Tileset gTileset_HallOfFame =
 
 #endif // IS_FRLG
 
+#if !IS_FRLG
 const struct Tileset gTileset_EliteFour_Steven =
 {
     .isCompressed = TRUE,
@@ -1552,3 +1553,4 @@ const struct Tileset gTileset_EliteFour_Steven =
     .metatileAttributes = gMetatileAttributes_EliteFour,
     .callback = InitTilesetAnim_EliteFour,
 };
+#endif // !IS_FRLG

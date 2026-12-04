@@ -15,6 +15,7 @@
 #include "scanline_effect.h"
 #include "sound.h"
 #include "strings.h"
+#include "event_data.h"
 #include "string_util.h"
 #include "task.h"
 #include "text_window.h"
@@ -32,6 +33,7 @@ enum
     WIN_INTRO_BOYGIRL,
     WIN_INTRO_YESNO,
     WIN_INTRO_NAMES,
+    WIN_INTRO_DIFFICULTY, // Alexandrite FireRed: Legacy difficulty menu
     NUM_INTRO_WINDOWS,
 };
 
@@ -75,6 +77,10 @@ static void Task_OakSpeech_TellMeALittleAboutYourself(u8);
 static void Task_OakSpeech_FadeOutOak(u8);
 static void Task_OakSpeech_AskPlayerGender(u8);
 static void Task_OakSpeech_ShowGenderOptions(u8);
+static void Task_OakSpeech_ShowDifficultyOptions(u8);
+static void Task_OakSpeech_HandleDifficultyInput(u8);
+static void Task_OakSpeech_ConfirmDifficulty(u8);
+static void Task_OakSpeech_HandleConfirmDifficultyInput(u8);
 static void Task_OakSpeech_HandleGenderInput(u8);
 static void Task_OakSpeech_ClearGenderWindows(u8);
 static void Task_OakSpeech_LoadPlayerPic(u8);
@@ -329,6 +335,16 @@ static const struct WindowTemplate sIntro_WindowTemplates[NUM_INTRO_WINDOWS + 1]
         .height = 10,
         .paletteNum = 15,
         .baseBlock = 1
+    },
+    [WIN_INTRO_DIFFICULTY] =
+    {
+        .bg = 0,
+        .tilemapLeft = 17,
+        .tilemapTop = 7,
+        .width = 10,
+        .height = 7,
+        .paletteNum = 15,
+        .baseBlock = 0x230 // past the textbox and the window frame tiles (0x200-0x21C)
     },
     DUMMY_WIN_TEMPLATE
 };
@@ -1283,9 +1299,89 @@ static void Task_OakSpeech_AskPlayerGender(u8 taskId)
         {
             tTrainerPicPosX = -60;
             ClearTrainerPic();
-            OakSpeechPrintMessage(gOakSpeech_Text_AskPlayerGender, sOakSpeechResources->textSpeed, FALSE);
-            gTasks[taskId].func = Task_OakSpeech_ShowGenderOptions;
+            // Alexandrite FireRed: Emerald Legacy difficulty choice before the gender question
+            OakSpeechPrintMessage(gText_Birch_Nuzlocke, sOakSpeechResources->textSpeed, FALSE);
+            gTasks[taskId].func = Task_OakSpeech_ShowDifficultyOptions;
         }
+    }
+}
+
+static void Task_OakSpeech_ShowDifficultyOptions(u8 taskId)
+{
+    if (!IsTextPrinterActiveOnWindow(WIN_INTRO_TEXTBOX))
+    {
+        u32 lineHeight = GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT) + 2;
+        u8 color[3] = {1, 2, 3};
+        u8 windowId = AddWindow(&sIntro_WindowTemplates[WIN_INTRO_DIFFICULTY]);
+
+        gTasks[taskId].tMenuWindowId = windowId;
+        PutWindowTilemap(windowId);
+        DrawStdFrameWithCustomTileAndPalette(windowId, TRUE, STD_WINDOW_BASE_TILE_NUM, 14);
+        FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
+        AddTextPrinterParameterized3(windowId, FONT_NORMAL, 8, 1, color, 0, gText_Normal);
+        AddTextPrinterParameterized3(windowId, FONT_NORMAL, 8, 1 + lineHeight, color, 0, gText_Hard);
+        AddTextPrinterParameterized3(windowId, FONT_NORMAL, 8, 1 + lineHeight * 2, color, 0, gText_Hardcore);
+        InitMenuNormal(windowId, FONT_NORMAL, 0, 1, lineHeight, 3, 0);
+        CopyWindowToVram(windowId, COPYWIN_FULL);
+        gTasks[taskId].func = Task_OakSpeech_HandleDifficultyInput;
+    }
+}
+
+static void Task_OakSpeech_HandleDifficultyInput(u8 taskId)
+{
+    const u8 *confirmText;
+
+    switch (Menu_ProcessInputNoWrap())
+    {
+    case 0: // NORMAL
+        FlagClear(FLAG_HARD);
+        FlagClear(FLAG_NUZLOCKE);
+        confirmText = gText_Birch_AreYouSure_Normal;
+        break;
+    case 1: // HARD
+        FlagSet(FLAG_HARD);
+        FlagClear(FLAG_NUZLOCKE);
+        confirmText = gText_Birch_AreYouSure_Hard;
+        break;
+    case 2: // HARDCORE (Nuzlocke)
+        FlagSet(FLAG_HARD);
+        FlagSet(FLAG_NUZLOCKE);
+        confirmText = gText_Birch_AreYouSure_Hardcore;
+        break;
+    default:
+        return;
+    }
+    PlaySE(SE_SELECT);
+    ClearStdWindowAndFrameToTransparent(gTasks[taskId].tMenuWindowId, TRUE);
+    RemoveWindow(gTasks[taskId].tMenuWindowId);
+    OakSpeechPrintMessage(confirmText, sOakSpeechResources->textSpeed, FALSE);
+    gTasks[taskId].func = Task_OakSpeech_ConfirmDifficulty;
+}
+
+static void Task_OakSpeech_ConfirmDifficulty(u8 taskId)
+{
+    if (!IsTextPrinterActiveOnWindow(WIN_INTRO_TEXTBOX))
+    {
+        CreateYesNoMenuAtPos(&sIntro_WindowTemplates[WIN_INTRO_YESNO], FONT_NORMAL, 0, 2, STD_WINDOW_BASE_TILE_NUM, 14, 0);
+        gTasks[taskId].func = Task_OakSpeech_HandleConfirmDifficultyInput;
+    }
+}
+
+static void Task_OakSpeech_HandleConfirmDifficultyInput(u8 taskId)
+{
+    switch (Menu_ProcessInputNoWrapClearOnChoose())
+    {
+    case 0: // YES
+        PlaySE(SE_SELECT);
+        OakSpeechPrintMessage(gOakSpeech_Text_AskPlayerGender, sOakSpeechResources->textSpeed, FALSE);
+        gTasks[taskId].func = Task_OakSpeech_ShowGenderOptions;
+        break;
+    case 1: // NO
+    case MENU_B_PRESSED:
+        PlaySE(SE_SELECT);
+        OakSpeechPrintMessage(gText_Birch_Nuzlocke, sOakSpeechResources->textSpeed, FALSE);
+        gTasks[taskId].func = Task_OakSpeech_ShowDifficultyOptions;
+        break;
     }
 }
 

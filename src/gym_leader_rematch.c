@@ -4,6 +4,7 @@
 #include "battle_setup.h"
 #include "gym_leader_rematch.h"
 
+#if FREE_MATCH_CALL == FALSE && !IS_FRLG // Hoenn gym leader rematches (Emerald Legacy)
 static s32 GetRematchIndex(u32 trainerIdx);
 bool32 AllFourthFightsCompleted(void);
 static void TryReleaseBirds(void);
@@ -30,7 +31,6 @@ static const u16 GymLeaderRematchesTrainers[] = {
     TRAINER_JUAN_1
 };
 
-#if FREE_MATCH_CALL == FALSE
 void UpdateGymLeaderRematch(void)
 {
     u32 i;
