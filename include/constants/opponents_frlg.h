@@ -628,11 +628,45 @@
 #define TRAINER_CHAMPION_REMATCH_CHARMANDER        622
 #define TRAINER_CUE_BALL_PAXTON                    623
 
+// Alexandrite FireRed: Kanto gym leader rematches (VS Seeker)
+#define TRAINER_LEADER_BROCK_2                     624
+#define TRAINER_LEADER_BROCK_3                     625
+#define TRAINER_LEADER_BROCK_4                     626
+#define TRAINER_LEADER_BROCK_5                     627
+#define TRAINER_LEADER_MISTY_2                     628
+#define TRAINER_LEADER_MISTY_3                     629
+#define TRAINER_LEADER_MISTY_4                     630
+#define TRAINER_LEADER_MISTY_5                     631
+#define TRAINER_LEADER_LT_SURGE_2                  632
+#define TRAINER_LEADER_LT_SURGE_3                  633
+#define TRAINER_LEADER_LT_SURGE_4                  634
+#define TRAINER_LEADER_LT_SURGE_5                  635
+#define TRAINER_LEADER_ERIKA_2                     636
+#define TRAINER_LEADER_ERIKA_3                     637
+#define TRAINER_LEADER_ERIKA_4                     638
+#define TRAINER_LEADER_ERIKA_5                     639
+#define TRAINER_LEADER_KOGA_2                      640
+#define TRAINER_LEADER_KOGA_3                      641
+#define TRAINER_LEADER_KOGA_4                      642
+#define TRAINER_LEADER_KOGA_5                      643
+#define TRAINER_LEADER_SABRINA_2                   644
+#define TRAINER_LEADER_SABRINA_3                   645
+#define TRAINER_LEADER_SABRINA_4                   646
+#define TRAINER_LEADER_SABRINA_5                   647
+#define TRAINER_LEADER_BLAINE_2                    648
+#define TRAINER_LEADER_BLAINE_3                    649
+#define TRAINER_LEADER_BLAINE_4                    650
+#define TRAINER_LEADER_BLAINE_5                    651
+#define TRAINER_LEADER_GIOVANNI_2                  652
+#define TRAINER_LEADER_GIOVANNI_3                  653
+#define TRAINER_LEADER_GIOVANNI_4                  654
+#define TRAINER_LEADER_GIOVANNI_5                  655
+
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is
 //       only space for 25 additional trainers before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT_FRLG can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_FRLG                      624
+#define TRAINERS_COUNT_FRLG                      656
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

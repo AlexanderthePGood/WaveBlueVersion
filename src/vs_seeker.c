@@ -575,6 +575,8 @@ u16 GetRematchTrainerIdVSSeeker(u16 trainerId)
         return 0;
     if (tableId >= REMATCH_ELITE_FOUR_ENTRIES)
         return 0;
+    if (IS_FRLG) // Alexandrite FireRed: only the Kanto gym leaders rematch, on their own schedule
+        return (tableId > REMATCH_SPECIAL_TRAINER_START) ? GetKantoGymLeaderRematchTrainer(tableId) : 0;
     if (tableId >= REMATCH_SPECIAL_TRAINER_START)
         return GetCurrentGymLeaderRematchLevel();
 

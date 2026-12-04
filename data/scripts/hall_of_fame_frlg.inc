@@ -1,4 +1,5 @@
 EventScript_SetDefeatedEliteFourFlagsVars::
+	clearflag FLAG_HIDE_VIRIDIAN_GIOVANNI @ Alexandrite FireRed: Giovanni returns to his gym for rematches
 	clearflag FLAG_HIDE_POSTGAME_GOSSIPERS
 	call EventScript_ResetEliteFour
 	special Script_UpdateTrainerFanClubGameClear
