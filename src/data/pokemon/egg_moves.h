@@ -1376,7 +1376,6 @@ static const u16 sEeveeEggMoveLearnset[] = {
 
 #if P_FAMILY_OMANYTE
 static const u16 sOmanyteEggMoveLearnset[] = {
-    MOVE_BUBBLE_BEAM,
     MOVE_AURORA_BEAM,
     MOVE_SLAM,
     MOVE_SUPERSONIC,
@@ -1385,11 +1384,12 @@ static const u16 sOmanyteEggMoveLearnset[] = {
     MOVE_KNOCK_OFF,
     MOVE_WRING_OUT,
     MOVE_TOXIC_SPIKES,
-    MOVE_MUDDY_WATER,
     MOVE_BIDE,
-    MOVE_WATER_PULSE,
     MOVE_WHIRLPOOL,
     MOVE_REFLECT_TYPE,
+    MOVE_FROST_BREATH,
+    MOVE_ICE_SHARD,
+    MOVE_MIST,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_OMANYTE

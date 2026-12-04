@@ -14,6 +14,9 @@ Rewrites, for national dex #1-386 only:
   - src/data/pokemon/level_up_learnsets/gen_9.h   (official Gen 9 sets; the
       retyped Pokemon get the 'Retyped Gen 9' proposals from the movepools workbook)
   - src/data/moves_info.h                         (agreed move fixes, 'Gen 9 Holes & Fixes')
+  - src/data/pokemon/all_learnables.json, egg_moves.h  (per-Pokemon additions/removals from the
+      movepools workbook tab 'Learnable Overrides'; all_learnables.json is the pool the TM/HM/tutor
+      teachable learnsets are built from)
 Egg moves stay expansion's modern ones (baseline switched from Legacy to Gen 9 on 2026-11-30).
 
 The script is idempotent: run it on a clean tree, or re-run it after the
@@ -371,6 +374,53 @@ def patch_retyped_learnsets(dex_sp):
     write(LEARNSET_FILE, ls_text)
 
 
+def patch_learnable_overrides(dex_sp):
+    """Apply 'Learnable Overrides' (docs/alexandrite/data/learnable_overrides.csv).
+
+    Teachable rows edit the species' list in all_learnables.json (TM/HM/tutor pool);
+    egg rows edit the species' egg move array."""
+    path = os.path.join(DATA, 'learnable_overrides.csv')
+    if not os.path.exists(path):
+        return
+    import json
+    names = move_constants()
+
+    def moves(cell, sp):
+        out = []
+        for name in filter(None, (x.strip() for x in (cell or '').split(','))):
+            key = re.sub(r'[^A-Z0-9]', '', name.upper())
+            if key not in names:
+                raise SystemExit('%s: unknown move %r' % (sp, name))
+            out.append(names[key])
+        return out
+
+    with open(path, encoding='utf-8') as f:
+        rows = list(csv.DictReader(f))
+    lpath = 'src/data/pokemon/all_learnables.json'
+    learnables = json.loads(read(lpath))
+    info = '\n'.join(read(p) for p in SPECIES_FILES)
+    egg_text = read(EGG_FILE)
+    for r in rows:
+        sp = dex_sp.get(int(r['Dex']))
+        add, remove = moves(r['Add'], sp), moves(r['Remove'], sp)
+        if r['Learnset'].startswith('Teachable'):
+            key = sp[len('SPECIES_'):]
+            cur = set(learnables[key]) - set(remove) | set(add)
+            learnables[key] = sorted(cur)
+        elif r['Learnset'].startswith('Egg'):
+            loc = re.search(r'\[%s\]\s*=\s*\{(.*?)\n    \},' % sp, info, re.S)
+            eggname = re.search(r'\.eggMoveLearnset = (s\w+)', loc.group(1)).group(1)
+            m = re.search(r'%s\[\] = \{\n(.*?)\n    MOVE_UNAVAILABLE,' % eggname, egg_text, re.S)
+            cur = re.findall(r'MOVE_\w+', m.group(1))
+            cur = [mv for mv in cur if mv not in remove] + [mv for mv in add if mv not in cur]
+            egg_text = replace_array(egg_text, eggname, 'u16',
+                                     ['    %s,' % mv for mv in cur] + ['    MOVE_UNAVAILABLE,'])
+        else:
+            raise SystemExit('unknown Learnset %r' % r['Learnset'])
+    write(lpath, json.dumps(learnables, indent=2))
+    write(EGG_FILE, egg_text)
+
+
 # Agreed in the movepools workbook, tab 'Gen 9 Holes & Fixes' (2026-11-30).
 MOVE_FIXES = {
     'MOVE_FAIRY_WIND': {'power': 50, 'category': 'DAMAGE_CATEGORY_PHYSICAL'},
@@ -438,6 +488,7 @@ def main():
     abilities, levelup, egg = load_legacy(legacy)
     patch_species(sheet, dex_sp, abilities)
     patch_retyped_learnsets(dex_sp)
+    patch_learnable_overrides(dex_sp)
     patch_moves()
     patch_type_chart()
     patch_config()

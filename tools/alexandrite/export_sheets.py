@@ -36,6 +36,7 @@ def main():
     wb = openpyxl.load_workbook(movepools, data_only=True)
     dump(wb['Retyped Gen 9'], os.path.join(OUT, 'retyped_gen9.csv'))
     dump(wb['Gen 9 Holes & Fixes'], os.path.join(OUT, 'move_fixes.csv'))
+    dump(wb['Learnable Overrides'], os.path.join(OUT, 'learnable_overrides.csv'))
     dump(wb['Fairy TMs'], os.path.join(OUT, 'pending_fairy_tms.csv'), header_row=2)
 
 
