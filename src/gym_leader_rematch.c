@@ -36,7 +36,6 @@ void UpdateGymLeaderRematch(void)
     u32 i;
     s32 rematchIndex;
     s32 tableId;
-    bool32 hasUnlockedAnyRematches = FALSE;
 
     // Loop through all gym leaders and check conditions for each rematch stage
     for (i = 0; i < ARRAY_COUNT(GymLeaderRematches_AfterNewMauville); i++)
