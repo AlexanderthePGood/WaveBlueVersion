@@ -45,3 +45,5 @@ Date,Pokémon,Change,Reason
 2026-12-04,Omanyte,Type order: Ice/Rock -> Rock/Ice (primary Rock like the other fossils),Alexander
 2026-12-04,Omastar,Type order: Ice/Rock -> Rock/Ice (primary Rock like the other fossils),Alexander
 2026-12-04,Kabutops,"Stats: Def 105 -> 85, Spe 80 -> 100 (BST 495 unchanged)",Alexander (faster fossil sweeper niche)
+2026-12-04,Kabuto,Type: Rock/Water -> Rock/Bug; Water level-up/egg/TM moves swapped for Bug (movepools workbook),Alexander
+2026-12-04,Kabutops,"Type: Rock/Water -> Rock/Steel; Water moves swapped for Steel, Bug moves kept from Kabuto (movepools workbook)",Alexander

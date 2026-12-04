@@ -1396,7 +1396,6 @@ static const u16 sOmanyteEggMoveLearnset[] = {
 
 #if P_FAMILY_KABUTO
 static const u16 sKabutoEggMoveLearnset[] = {
-    MOVE_BUBBLE_BEAM,
     MOVE_AURORA_BEAM,
     MOVE_RAPID_SPIN,
     MOVE_FLAIL,
@@ -1408,6 +1407,7 @@ static const u16 sKabutoEggMoveLearnset[] = {
     MOVE_GIGA_DRAIN,
     MOVE_FORESIGHT,
     MOVE_TAKE_DOWN,
+    MOVE_LUNGE,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_KABUTO
