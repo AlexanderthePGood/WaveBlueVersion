@@ -645,3 +645,5 @@ gSpecials::
 	def_special CheckFoundAllHeartScales
 	def_special CheckFoundAllKecleon
 	def_special CheckGotAllKantoStarters
+	def_special CheckBeatAllKanto2ndRematches
+	def_special HasBeatenKantoLeader2ndRematch

@@ -151,3 +151,5 @@
     - [Release Schedule and Process](team_procedures/schedule.md)
     - [Merge Checklist](team_procedures/merge_checklist.md)
     - [Scope Guidelines](team_procedures/scope.md)
+- [Pokémon Alexandrite](alexandrite/README.md)
+    - [Emerald Legacy trainer port](alexandrite/legacy_trainers_port.md)

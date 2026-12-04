@@ -36,7 +36,6 @@ void UpdateGymLeaderRematch(void)
     u32 i;
     s32 rematchIndex;
     s32 tableId;
-    bool32 hasUnlockedAnyRematches = FALSE;
 
     // Loop through all gym leaders and check conditions for each rematch stage
     for (i = 0; i < ARRAY_COUNT(GymLeaderRematches_AfterNewMauville); i++)
@@ -191,3 +190,105 @@ s32 GetCurrentGymLeaderRematchLevel(void)
     }
     return maxLevel;
 }
+
+#if IS_FRLG
+// Alexandrite FireRed: Kanto gym leader rematches, modelled on Emerald Legacy's Hoenn schedule.
+// The leaders sit in the Hoenn leader slots of gRematchTable (see battle_setup.c), and
+// trainerIds[0..4] are the gym battle and the 1st..4th rematch.
+//
+//   1st rematch: a story point per leader (below), before the Hall of Fame only.
+//   2nd rematch: Hall of Fame. Any unplayed 1st rematch is skipped.
+//   3rd rematch: Sapphire delivered to Celio (the end of the Sevii Islands story).
+//   4th rematch: every leader's 3rd rematch beaten. Repeatable forever.
+
+#define KANTO_LEADER_COUNT (REMATCH_JUAN - REMATCH_ROXANNE + 1)
+
+static bool32 HasBeatenRoute22LateRival(void)
+{
+    return HasTrainerBeenFought(TRAINER_RIVAL_ROUTE22_LATE_SQUIRTLE)
+        || HasTrainerBeenFought(TRAINER_RIVAL_ROUTE22_LATE_BULBASAUR)
+        || HasTrainerBeenFought(TRAINER_RIVAL_ROUTE22_LATE_CHARMANDER);
+}
+
+static bool32 IsKantoFirstRematchUnlocked(u32 tableId)
+{
+    switch (tableId)
+    {
+    case REMATCH_ROXANNE:       // Brock: badge 3 (Lt. Surge)
+        return FlagGet(FLAG_BADGE03_GET);
+    case REMATCH_BRAWLY:        // Misty: badge 4 (Erika)
+        return FlagGet(FLAG_BADGE04_GET);
+    case REMATCH_WATTSON:       // Lt. Surge: Zapdos beaten or caught in the Power Plant
+        return FlagGet(FLAG_FOUGHT_ZAPDOS);
+    case REMATCH_FLANNERY:      // Erika: Secret Key picked up in the Pokemon Mansion
+        return FlagGet(FLAG_HIDE_POKEMON_MANSION_B1F_SECRET_KEY);
+    case REMATCH_NORMAN:        // Koga: badge 8 (Giovanni)
+        return FlagGet(FLAG_BADGE08_GET);
+    case REMATCH_WINONA:        // Sabrina: rival beaten on Route 22 after badge 8
+    case REMATCH_TATE_AND_LIZA: // Blaine: same
+        return HasBeatenRoute22LateRival();
+    default:                    // Giovanni: no 1st rematch, as Juan in Legacy
+        return FALSE;
+    }
+}
+
+static bool32 HasBeatenAllKantoRematchesOfTier(u32 tier)
+{
+    u32 i;
+    for (i = REMATCH_ROXANNE; i <= REMATCH_JUAN; i++)
+    {
+        if (!HasTrainerBeenFought(gRematchTable[i].trainerIds[tier]))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+// The team the leader would use if challenged now, or TRAINER_NONE if no rematch is open.
+u16 GetKantoGymLeaderRematchTrainer(u32 tableId)
+{
+    const u16 *ids;
+
+    if (tableId < REMATCH_ROXANNE || tableId > REMATCH_JUAN)
+        return TRAINER_NONE;
+    ids = gRematchTable[tableId].trainerIds;
+    if (!HasTrainerBeenFought(ids[0]))
+        return TRAINER_NONE;
+
+    if (!FlagGet(FLAG_SYS_GAME_CLEAR))
+    {
+        if (IsKantoFirstRematchUnlocked(tableId) && !HasTrainerBeenFought(ids[1]))
+            return ids[1];
+        return TRAINER_NONE;
+    }
+
+    if (!HasTrainerBeenFought(ids[2]))
+        return ids[2];
+    if (!HasTrainerBeenFought(ids[3]))
+        return (VarGet(VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F) >= 6) ? ids[3] : TRAINER_NONE;
+    if (HasBeatenAllKantoRematchesOfTier(3))
+        return ids[4];
+    return TRAINER_NONE;
+}
+
+// Special: VAR_RESULT = TRUE once every leader's 2nd rematch is beaten (sets FLAG_BEAT_ALL_KANTO_2ND_REMATCHES).
+bool8 CheckBeatAllKanto2ndRematches(void)
+{
+    if (!FlagGet(FLAG_BEAT_ALL_KANTO_2ND_REMATCHES) && HasBeatenAllKantoRematchesOfTier(2))
+        FlagSet(FLAG_BEAT_ALL_KANTO_2ND_REMATCHES);
+    return FlagGet(FLAG_BEAT_ALL_KANTO_2ND_REMATCHES);
+}
+
+// Special: VAR_RESULT = TRUE if the leader in VAR_0x8004 (first-battle trainer id) has beaten
+// their 2nd rematch, i.e. their one-time prize is due.
+bool8 HasBeatenKantoLeader2ndRematch(void)
+{
+    s32 tableId = FirstBattleTrainerIdToRematchTableId(gRematchTable, gSpecialVar_0x8004);
+    if (tableId < REMATCH_ROXANNE || tableId > REMATCH_JUAN)
+        return FALSE;
+    return HasTrainerBeenFought(gRematchTable[tableId].trainerIds[2]);
+}
+#else
+u16 GetKantoGymLeaderRematchTrainer(u32 tableId) { return TRAINER_NONE; }
+bool8 CheckBeatAllKanto2ndRematches(void) { return FALSE; }
+bool8 HasBeatenKantoLeader2ndRematch(void) { return FALSE; }
+#endif // IS_FRLG

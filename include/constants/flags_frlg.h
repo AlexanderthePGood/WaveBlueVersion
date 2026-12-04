@@ -1214,21 +1214,21 @@
 #define FLAG_DEFEATED_CHAMP           0x4BC
 
 // Unused?
-#define FLAG_0x4BD               0x4BD
-#define FLAG_0x4BE               0x4BE
-#define FLAG_0x4BF               0x4BF
-#define FLAG_0x4C0               0x4C0
-#define FLAG_0x4C1               0x4C1
-#define FLAG_0x4C2               0x4C2
-#define FLAG_0x4C3               0x4C3
-#define FLAG_0x4C4               0x4C4
-#define FLAG_0x4C5               0x4C5
-#define FLAG_0x4C6               0x4C6
-#define FLAG_0x4C7               0x4C7
-#define FLAG_0x4C8               0x4C8
-#define FLAG_0x4C9               0x4C9
-#define FLAG_0x4CA               0x4CA
-#define FLAG_0x4CB               0x4CB
+#define FLAG_GOT_BROCK_REMATCH_PRIZE 0x4BD // Alexandrite FireRed: Kanto gym rematches
+#define FLAG_GOT_MISTY_REMATCH_PRIZE 0x4BE // Alexandrite FireRed: Kanto gym rematches
+#define FLAG_GOT_LT_SURGE_REMATCH_PRIZE 0x4BF // Alexandrite FireRed: Kanto gym rematches
+#define FLAG_GOT_ERIKA_REMATCH_PRIZE 0x4C0 // Alexandrite FireRed: Kanto gym rematches
+#define FLAG_GOT_KOGA_REMATCH_PRIZE 0x4C1 // Alexandrite FireRed: Kanto gym rematches
+#define FLAG_GOT_SABRINA_REMATCH_PRIZE 0x4C2 // Alexandrite FireRed: Kanto gym rematches
+#define FLAG_GOT_BLAINE_REMATCH_PRIZE 0x4C3 // Alexandrite FireRed: Kanto gym rematches
+#define FLAG_GOT_GIOVANNI_REMATCH_PRIZE 0x4C4 // Alexandrite FireRed: Kanto gym rematches
+#define FLAG_BEAT_ALL_KANTO_2ND_REMATCHES 0x4C5 // Alexandrite FireRed: Kanto gym rematches
+#define FLAG_HIDE_KANTO_RAIKOU   0x4C6 // Alexandrite FireRed: Kanto beast reward
+#define FLAG_HIDE_KANTO_ENTEI    0x4C7 // Alexandrite FireRed: Kanto beast reward
+#define FLAG_HIDE_KANTO_SUICUNE  0x4C8 // Alexandrite FireRed: Kanto beast reward
+#define FLAG_FOUGHT_KANTO_RAIKOU 0x4C9 // Alexandrite FireRed: Kanto beast reward
+#define FLAG_FOUGHT_KANTO_ENTEI  0x4CA // Alexandrite FireRed: Kanto beast reward
+#define FLAG_FOUGHT_KANTO_SUICUNE 0x4CB // Alexandrite FireRed: Kanto beast reward
 #define FLAG_0x4CC               0x4CC
 #define FLAG_0x4CD               0x4CD
 #define FLAG_0x4CE               0x4CE

@@ -158,6 +158,23 @@ static const u8 sBattleTransitionTable_BattleDome[] =
     .mapNum = MAP_NUM(map),                                             \
 }
 
+#if IS_FRLG
+// Alexandrite FireRed: only the Kanto gym leaders have rematches, reached with the VS Seeker.
+// They reuse the Hoenn gym leader slots (Brock = Roxanne's slot ... Giovanni = Juan's slot),
+// so every "special trainer" check keeps working. All other slots are empty.
+#define KANTO_LEADER_REMATCH(leader, map) REMATCH(TRAINER_LEADER_##leader, TRAINER_LEADER_##leader##_2, TRAINER_LEADER_##leader##_3, TRAINER_LEADER_##leader##_4, TRAINER_LEADER_##leader##_5, map)
+const struct RematchTrainer gRematchTable[REMATCH_TABLE_ENTRIES] =
+{
+    [REMATCH_ROXANNE]       = KANTO_LEADER_REMATCH(BROCK,    MAP_PEWTER_CITY_GYM),
+    [REMATCH_BRAWLY]        = KANTO_LEADER_REMATCH(MISTY,    MAP_CERULEAN_CITY_GYM),
+    [REMATCH_WATTSON]       = KANTO_LEADER_REMATCH(LT_SURGE, MAP_VERMILION_CITY_GYM),
+    [REMATCH_FLANNERY]      = KANTO_LEADER_REMATCH(ERIKA,    MAP_CELADON_CITY_GYM),
+    [REMATCH_NORMAN]        = KANTO_LEADER_REMATCH(KOGA,     MAP_FUCHSIA_CITY_GYM),
+    [REMATCH_WINONA]        = KANTO_LEADER_REMATCH(SABRINA,  MAP_SAFFRON_CITY_GYM),
+    [REMATCH_TATE_AND_LIZA] = KANTO_LEADER_REMATCH(BLAINE,   MAP_CINNABAR_ISLAND_GYM),
+    [REMATCH_JUAN]          = KANTO_LEADER_REMATCH(GIOVANNI, MAP_VIRIDIAN_CITY_GYM),
+};
+#else
 const struct RematchTrainer gRematchTable[REMATCH_TABLE_ENTRIES] =
 {
     [REMATCH_ROSE] = REMATCH(TRAINER_ROSE_1, TRAINER_ROSE_2, TRAINER_ROSE_3, TRAINER_ROSE_4, TRAINER_ROSE_5, MAP_ROUTE118),
@@ -239,6 +256,7 @@ const struct RematchTrainer gRematchTable[REMATCH_TABLE_ENTRIES] =
     [REMATCH_DRAKE] = REMATCH(TRAINER_DRAKE, TRAINER_DRAKE, TRAINER_DRAKE, TRAINER_DRAKE, TRAINER_DRAKE, MAP_EVER_GRANDE_CITY),
     [REMATCH_WALLACE] = REMATCH(TRAINER_WALLACE_2, TRAINER_WALLACE_2, TRAINER_WALLACE_2, TRAINER_WALLACE_2, TRAINER_WALLACE_2, MAP_EVER_GRANDE_CITY),
 };
+#endif // IS_FRLG
 
 #define tState data[0]
 #define tTransition data[1]
@@ -2145,6 +2163,8 @@ static bool32 IsRematchStepCounterMaxed(void)
 
 void TryUpdateRandomTrainerRematches(u16 mapGroup, u16 mapNum)
 {
+    if (IS_FRLG) // Alexandrite FireRed: no Match Call; Kanto rematches come only from the VS Seeker
+        return;
     if (IsRematchStepCounterMaxed() && UpdateRandomTrainerRematches(gRematchTable, mapGroup, mapNum) == TRUE)
         gSaveBlock1Ptr->trainerRematchStepCounter = 0;
 }
