@@ -1223,12 +1223,12 @@
 #define FLAG_GOT_BLAINE_REMATCH_PRIZE 0x4C3 // Alexandrite FireRed: Kanto gym rematches
 #define FLAG_GOT_GIOVANNI_REMATCH_PRIZE 0x4C4 // Alexandrite FireRed: Kanto gym rematches
 #define FLAG_BEAT_ALL_KANTO_2ND_REMATCHES 0x4C5 // Alexandrite FireRed: Kanto gym rematches
-#define FLAG_0x4C6               0x4C6
-#define FLAG_0x4C7               0x4C7
-#define FLAG_0x4C8               0x4C8
-#define FLAG_0x4C9               0x4C9
-#define FLAG_0x4CA               0x4CA
-#define FLAG_0x4CB               0x4CB
+#define FLAG_HIDE_KANTO_RAIKOU   0x4C6 // Alexandrite FireRed: Kanto beast reward
+#define FLAG_HIDE_KANTO_ENTEI    0x4C7 // Alexandrite FireRed: Kanto beast reward
+#define FLAG_HIDE_KANTO_SUICUNE  0x4C8 // Alexandrite FireRed: Kanto beast reward
+#define FLAG_FOUGHT_KANTO_RAIKOU 0x4C9 // Alexandrite FireRed: Kanto beast reward
+#define FLAG_FOUGHT_KANTO_ENTEI  0x4CA // Alexandrite FireRed: Kanto beast reward
+#define FLAG_FOUGHT_KANTO_SUICUNE 0x4CB // Alexandrite FireRed: Kanto beast reward
 #define FLAG_0x4CC               0x4CC
 #define FLAG_0x4CD               0x4CD
 #define FLAG_0x4CE               0x4CE
