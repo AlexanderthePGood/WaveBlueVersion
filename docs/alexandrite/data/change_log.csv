@@ -42,3 +42,9 @@ Date,Pokémon,Change,Reason
 2026-12-01,(wild encounters),"Full encounter map implemented in the ROM (doc: claude.ai/artifact/DZhXCcFnp2wubqAXTKmfou). Grass/cave, surf and fishing for every area; no Rock Smash; no postgame second table set (Jirachi event kept); Altering Cave rotation, Helix/Dome fossils, Porygon prize and Old Amber (Meteor Falls item) available before the League. Pseudos 3%: Dratini+Bagon Meteor Falls 1F, Beldum Granite Cave Steven's room, Larvitar+Trapinch Route 111 desert, Trapinch Jagged Pass; Horsea 4% Route 104. Route 103: Hoenn starters 5%, Kanto/Johto starters 2%, Eevee/Pikachu 3%. Late-game 1% extreme rares only.",Alexander
 2026-12-04,Omanyte,"Type: Rock/Water -> Ice/Rock; abilities Swift Swim/Shell Armor -> Slush Rush/Shell Armor; level-up, egg and TM/tutor moves reworked for Ice (movepools workbook)",Alexander (unique type combination)
 2026-12-04,Omastar,"Type: Rock/Water -> Ice/Rock; abilities Swift Swim/Shell Armor -> Slush Rush/Shell Armor; level-up, egg and TM/tutor moves reworked for Ice (movepools workbook)",Alexander (unique type combination)
+2026-12-04,Omanyte,Type order: Ice/Rock -> Rock/Ice (primary Rock like the other fossils),Alexander
+2026-12-04,Omastar,Type order: Ice/Rock -> Rock/Ice (primary Rock like the other fossils),Alexander
+2026-12-04,Kabutops,"Stats: Def 105 -> 85, Spe 80 -> 100 (BST 495 unchanged)",Alexander (faster fossil sweeper niche)
+2026-12-04,Kabuto,Type: Rock/Water -> Rock/Bug; Water level-up/egg/TM moves swapped for Bug (movepools workbook),Alexander
+2026-12-04,Kabutops,"Type: Rock/Water -> Rock/Steel; Water moves swapped for Steel, Bug moves kept from Kabuto (movepools workbook)",Alexander
+2026-12-04,Aerodactyl,Type: Rock/Dragon -> Rock/Flying (vanilla); level-up: Gen 9 set with 40 Take Down -> Brave Bird (Rock Head blocks recoil),Alexander (keeps it out of Flygon's fast Dragon niche)

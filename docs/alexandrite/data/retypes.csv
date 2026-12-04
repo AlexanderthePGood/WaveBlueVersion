@@ -36,9 +36,10 @@ Dex,Name,Vanilla Type,Vanilla Type 2,Alexandrite Type,Alexandrite Type 2
 126,Magmar,Fire,,Fire,Psychic
 127,Pinsir,Bug,,Bug,Fighting
 130,Gyarados,Water,Flying,Water,Dragon
-138,Omanyte,Rock,Water,Ice,Rock
-139,Omastar,Rock,Water,Ice,Rock
-142,Aerodactyl,Rock,Flying,Rock,Dragon
+138,Omanyte,Rock,Water,Rock,Ice
+139,Omastar,Rock,Water,Rock,Ice
+140,Kabuto,Rock,Water,Rock,Bug
+141,Kabutops,Rock,Water,Rock,Steel
 151,Mew,Psychic,,Psychic,Fairy
 154,Meganium,Grass,,Grass,Fairy
 164,Noctowl,Normal,Flying,Flying,Psychic
